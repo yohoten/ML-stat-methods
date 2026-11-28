@@ -10,9 +10,9 @@
     <meta name="lecture" content="L06">
     <meta name="source" content="OracleWDP·华育兴业">
     <meta name="copyright" content="北京华育兴业科技有限公司">
-    <link rel="stylesheet" href="../assets/css/lecture.css">
-    <link rel="stylesheet" href="../assets/css/reader.css">
-    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+    <link rel="stylesheet" href="assets/css/lecture.css">
+    <link rel="stylesheet" href="assets/css/reader.css">
+    <link rel="stylesheet" href="assets/css/print.css" media="print">
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -108,13 +108,13 @@
               <p>我们的任务是寻找一个判定准则(h:\ X \longmapsto Y)以最小化总体风险</p>
               <p>贝叶斯判定准则（Bayes decision rule）： 为最小化总体风险，只需在每个样本上选择那个能使条件风险R(c │ x)最小的类别标记，即</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/e1d5a7c2-af29-474e-9870-6b7d0391982a.png" alt="贝叶斯分类器 插图 1" loading="lazy" decoding="async" width="857" height="149">
+                <img src="assets/img/L06/e1d5a7c2-af29-474e-9870-6b7d0391982a.png" alt="贝叶斯分类器 插图 1" loading="lazy" decoding="async" width="857" height="149">
               </figure>
               <p>此时，(h^{\ast})被称为贝叶斯最优分类器(Bayes optimal classifier)，与之对应的总体风险R((h^{\ast}))称为贝叶斯风险 (Bayes risk)</p>
               <p>1−R((h^{\ast}))反映了分类起所能达到的最好性能，即通过机器学习所能产生的模型精度的理论上限。</p>
               <p>最小化分类错误率的贝叶斯最优分类器为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/da2414ae-1e94-4340-8e47-117143908906.png" alt="贝叶斯分类器 插图 2" loading="lazy" decoding="async" width="423" height="72">
+                <img src="assets/img/L06/da2414ae-1e94-4340-8e47-117143908906.png" alt="贝叶斯分类器 插图 2" loading="lazy" decoding="async" width="423" height="72">
               </figure>
               <p>即对每个样本x，选择能使后验概率P(c │ x)最大的类别标记。</p>
               <p>欲使用贝叶斯判定准则来最小化决策风险，首先要获取后延概率P(c │ x)。然而，在现实任务中这通常难以直接获取。</p>
@@ -126,7 +126,7 @@
                 生成式模型</h3>
               <p>生成式模型通过建立联合概率分布对数据进行建模，包括估计类别的先验概率和每个类别下的条件概率分布。求解后验概率时，可以使用贝叶斯定理结合先验概率和条件概率来计算后验概率。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/image5.png" alt="贝叶斯分类器 插图 3" loading="lazy" decoding="async" width="2072" height="958">
+                <img src="assets/img/L06/image5.png" alt="贝叶斯分类器 插图 3" loading="lazy" decoding="async" width="2072" height="958">
               </figure>
               <h3 id="sec-参数估计">
                 参数估计</h3>
@@ -140,12 +140,12 @@
               <p>令(D_{c})表示训练集中第c类样本的组合的集合，假设这些样本是独立的，则参数(\theta_{c})对于数据集(D_{c})的似然是：</p>
               <p>上式的连乘操作易造成下溢，通常使用对数似然(log-likelihood)：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/image7.png" alt="贝叶斯分类器 插图 4" loading="lazy" decoding="async" width="606" height="216">
+                <img src="assets/img/L06/image7.png" alt="贝叶斯分类器 插图 4" loading="lazy" decoding="async" width="606" height="216">
               </figure>
               <p>此时参数(\theta_{c})的极大似然估计({\widehat{\theta}}_{c})为</p>
               <p>在连续属性情形下，假设概率密度函数(p(x\ │\ c)\ \sim\ N(\mu_{c}\ ,\sigma_{c}^{2})) ，则参数(\mu_{c})和(\sigma_{c}^{2})的极大似然估计为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/image9.png" alt="贝叶斯分类器 插图 5" loading="lazy" decoding="async" width="1050" height="624">
+                <img src="assets/img/L06/image9.png" alt="贝叶斯分类器 插图 5" loading="lazy" decoding="async" width="1050" height="624">
               </figure>
               <p>也就是说，通过极大似然法得到的正态分布均值就是样本均值，方差就是的均值，这显然是一个符合直觉的结果。</p>
               <p>需注意的是，这种参数化的方法虽能使类条件概率估计变得相对简单，但估计结果的准确性严重依赖于所假设的概率分布形式是否符合潜在的真实数据分布。</p>
@@ -154,7 +154,7 @@
               <p>本知识点主要教学目的：让学生了解朴素贝叶斯分类器。</p>
               <p>朴素贝叶斯分类器采用了“属性条件独立性假设”：每个属性独立地对分类结果发生影响。</p>
               <p>其中d为属性数目，(x_{i})为x在第i个属性上的取值。</p>
-              <p>由于对所有类别来说P(x)相同，因此基于 <img src="../assets/img/L06/e1d5a7c2-af29-474e-9870-6b7d0391982a.png" alt="贝叶斯分类器 插图 6" loading="lazy" decoding="async" width="857" height="149"> 的贝叶斯判定准则有：</p>
+              <p>由于对所有类别来说P(x)相同，因此基于 <img src="assets/img/L06/e1d5a7c2-af29-474e-9870-6b7d0391982a.png" alt="贝叶斯分类器 插图 6" loading="lazy" decoding="async" width="857" height="149"> 的贝叶斯判定准则有：</p>
               <p>这就是朴素贝叶斯分类器的表达式。</p>
               <p>朴素贝叶斯分类器的训练器的训练过程就是基于训练集D估计类先验概率P©并为每个属性估计条件概率P((x_{i})│ c)。</p>
               <p>令(D_{c})表示训练集D中第c类样本组合的集合，若有充足的独立同分布样本，则可容易地估计出类先验概率</p>
@@ -164,7 +164,7 @@
                 具体例子</h3>
               <p>用西瓜数据集3.0训练一个朴素贝叶斯分类器，对测试例“测1”进行分类。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/06d80afe-64ed-4a3a-8bf3-474385e89272.png" alt="贝叶斯分类器 插图 7" loading="lazy" decoding="async" width="720" height="502">
+                <img src="assets/img/L06/06d80afe-64ed-4a3a-8bf3-474385e89272.png" alt="贝叶斯分类器 插图 7" loading="lazy" decoding="async" width="720" height="502">
               </figure>
               <p>首先估计类先验概率P©：</p>
               <p>[P(好瓜 = 是)\  = \ 8/17 \approx 0.471；]</p>
@@ -182,7 +182,7 @@
               <p>在概率估计中，如果某个事件在训练数据中没有出现过，那么在频率派的观点下，其概率将被估计为0，这会导致后续计算中出现问题。</p>
               <p>为了避免其他属性携带的信息被训练集中未出现的属性值“抹去”，在估计概率值时通常要进行“拉普拉斯修正”（Laplacian correction）</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/image16.png" alt="贝叶斯分类器 插图 8" loading="lazy" decoding="async" width="1488" height="244">
+                <img src="assets/img/L06/image16.png" alt="贝叶斯分类器 插图 8" loading="lazy" decoding="async" width="1488" height="244">
               </figure>
               <p>N表示训练集D中可能的类别数，(N_{i})表示第i个属性可能的取值数。</p>
               <h2 id="sec-半朴素贝叶斯分类器">
@@ -198,7 +198,7 @@
                 <a id="SPODETAN_164"></a>SPODE&amp;TAN</h3>
               <p>最直接的做法是假设所有属性都依赖于同一属性，称为“超父” (super-parenet)，然后通过交叉验证等模型选择方法来确定超父属性，由此形成了SPODE (Super-Parent ODE)方法。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/image18.png" alt="贝叶斯分类器 插图 9" loading="lazy" decoding="async" width="1636" height="396">
+                <img src="assets/img/L06/image18.png" alt="贝叶斯分类器 插图 9" loading="lazy" decoding="async" width="1636" height="396">
               </figure>
               <p>TAN通过构建一个树状结构来表示特征之间的依赖关系，其中树的每个节点代表一个特征，节点之间的边表示特征之间的相关性。这个树状结构可以使用最大生成树算法（如Kruskal算法或Prim算法）来构建。</p>
               <h2 id="sec-贝叶斯网">
@@ -206,7 +206,7 @@
               <p>本知识点主要教学目的：让学生了解贝叶斯网。</p>
               <p>贝叶斯网 (Bayesian network)亦称“信念网”(brief network)，它借助有向无环图 (Directed Acyclic Graph, DAG)来刻画属性间的依赖关系，并使用条件概率表 (Conditional Probability Table, CPT)来表述属性的联合概率分布。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/image19.png" alt="贝叶斯分类器 插图 10" loading="lazy" decoding="async" width="1400" height="348">
+                <img src="assets/img/L06/image19.png" alt="贝叶斯分类器 插图 10" loading="lazy" decoding="async" width="1400" height="348">
               </figure>
               <p>网络图结构可以看出 -&gt; “色泽”直接依赖于“好瓜”和“甜度”</p>
               <p>从条件概率表可以得到 -&gt; “根蒂”对“甜度”的量化依赖关系 P(根蒂＝硬挺|甜度＝高)＝0.1</p>
@@ -216,19 +216,19 @@
               <p>将属性B = 〈G,Θ〉将属性(x_{1}),(x_{2}),…,(x_{d})的联合概率分布定义为：</p>
               <p>下图的联合概率分布定义为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/image21.png" alt="贝叶斯分类器 插图 11" loading="lazy" decoding="async" width="828" height="314">
+                <img src="assets/img/L06/image21.png" alt="贝叶斯分类器 插图 11" loading="lazy" decoding="async" width="828" height="314">
               </figure>
               <p>显然，(x_{3})和(x_{4})在给定(x_{1})的取值时独立，(x_{4})和(x_{5})在给定(x_{2})的取值时独立，记为(x_{3})⊥(x_{4})|(x_{1})和(x_{4})⊥(x_{5})|(x_{2})。</p>
               <p>贝叶斯网中三个变量之间的典型依赖关系：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L06/image23.png" alt="贝叶斯分类器 插图 12" loading="lazy" decoding="async" width="1012" height="326">
+                <img src="assets/img/L06/image23.png" alt="贝叶斯分类器 插图 12" loading="lazy" decoding="async" width="1012" height="326">
               </figure>
               <p>分析有向图中变量间的条件独立性，可使用“有向分离”(D-separation)</p>
               <p>V型结构父结点相连</p>
               <p>有向边变成无向边</p>
               <p>由此产生的图称为道德图(moral graph)</p>
               <p>
-                <img src="../assets/img/L06/e08cb359-c8a3-42c0-aeee-163a7d9615d6.png" alt="贝叶斯分类器 插图 13" loading="lazy" decoding="async" width="398" height="149">.</p>
+                <img src="assets/img/L06/e08cb359-c8a3-42c0-aeee-163a7d9615d6.png" alt="贝叶斯分类器 插图 13" loading="lazy" decoding="async" width="398" height="149">.</p>
               <h3 id="sec-学习">
                 学习</h3>
               <p>学习（Learning）：贝叶斯网络的学习任务是从给定的数据中学习网络的结构和参数。学习过程中，通常需要解决两个子任务：结构学习和参数学习。</p>

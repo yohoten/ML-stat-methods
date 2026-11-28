@@ -10,9 +10,9 @@
     <meta name="lecture" content="L08">
     <meta name="source" content="OracleWDP·华育兴业">
     <meta name="copyright" content="北京华育兴业科技有限公司">
-    <link rel="stylesheet" href="../assets/css/lecture.css">
-    <link rel="stylesheet" href="../assets/css/reader.css">
-    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+    <link rel="stylesheet" href="assets/css/lecture.css">
+    <link rel="stylesheet" href="assets/css/reader.css">
+    <link rel="stylesheet" href="assets/css/print.css" media="print">
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -104,12 +104,12 @@
                 <a id="vs__22"></a>分类任务vs. 聚类任务</h3>
               <p>分类问题是机器学习中最常见的一类问题，它的目标是确定一个物体所属的类别。例如，我们要判定一个水果是苹果、杏，还是桃。解决这类问题的办法是先给一些各种类型的水果让算法学习，然后根据学习得到的经验对一个水果的类型做出判定。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/0ae6382c-309f-4c59-84e2-546fa8f8448e.png" alt="聚类 插图 1" loading="lazy" decoding="async" width="862" height="527">
+                <img src="assets/img/L08/0ae6382c-309f-4c59-84e2-546fa8f8448e.png" alt="聚类 插图 1" loading="lazy" decoding="async" width="862" height="527">
               </figure>
               <p>这就像一个幼儿园的小朋友，老师先拿各种水果教他们，告诉每种水果是什么样子的，接下来这些孩子就会认这些类型的水果了。这种做法称为有监督学习，它有训练和预测两个过程，在训练阶段，我们用大量的样本进行学习，得到一个判定水果类型的模型。接下来，在预测阶段，给一个水果，就可以用这个模型预测出它的类别。</p>
               <p>聚类也是要确定一个物体的类别，但和分类问题不同的是，这里没有事先定义好的类别，聚类算法要自己想办法把一批样本分开，分成多个类，保证每一个类中的样本之间是相似的，而不同类的样本之间是不同的。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/b0f378f7-9302-44e3-898f-7d7b9ac6b691.png" alt="聚类 插图 2" loading="lazy" decoding="async" width="745" height="437">
+                <img src="assets/img/L08/b0f378f7-9302-44e3-898f-7d7b9ac6b691.png" alt="聚类 插图 2" loading="lazy" decoding="async" width="745" height="437">
               </figure>
               <p>在这里，类型被称为“簇”（cluster）。以左面的图为例，这里有一堆水果，但我们事先没有告诉你有哪些水果，也没有一个训练好的判定各种水果的模型，聚类算法要自动将这堆水果进行归类。聚类算法没有训练过程，这是和分类算法最本质的区别，算法要根据自己定义的规则，将相似的样本划分在一起，不相似的样本分成不同的类。</p>
               <h3 id="sec-聚类任务">
@@ -136,7 +136,7 @@
               <p>我们希望“物以类聚”，即同一簇的样本尽可能彼此相似，不同簇的样本尽可能不同。换言之，聚类结果的“簇内相似度”（intra-cluster similarity）高，且“簇间相似度”（inter-cluster similarity）低，这样的聚类效果较好。</p>
               <p>对数据集(D\  = \ { x_{1},x_{2},…,x_{m}})，假定通过聚类得到的簇划分为C = ({ C_{1},C_{2},…,C_{k}})，参考模型给出的簇划分为(C^{\ast}\  = \ { C_{1}<sup>{\ast},C_{2}</sup>{\ast},…,C_{s}<sup>{\ast}})。相应地，令λ与(\lambda</sup>{\ast})分别表示与C和(C^{\ast})对应的簇标记向量。我们将样本两两配对考虑，定义：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/292e4178-3f68-4ea3-a3c2-d30e327f80b0.png" alt="聚类 插图 3" loading="lazy" decoding="async" width="595" height="202">
+                <img src="assets/img/L08/292e4178-3f68-4ea3-a3c2-d30e327f80b0.png" alt="聚类 插图 3" loading="lazy" decoding="async" width="595" height="202">
               </figure>
               <h3 id="sec-性能度量---外部指标">
                 <a id="___76"></a>性能度量 - 外部指标</h3>
@@ -195,17 +195,17 @@
                 <a id="k_170"></a>k均值算法实例</h3>
               <p>接下来下表的西瓜数据集4.0为例，来演示k均值算法的学习过程。将编号为i的样本称为(x_{i})。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/903dfbfc-1c6c-4b24-9255-82939f37b6c3.png" alt="聚类 插图 4" loading="lazy" decoding="async" width="834" height="358">
+                <img src="assets/img/L08/903dfbfc-1c6c-4b24-9255-82939f37b6c3.png" alt="聚类 插图 4" loading="lazy" decoding="async" width="834" height="358">
               </figure>
               <p>假定聚类簇数k =3，算法开始时，随机选择3个样本(x_{6}),(x_{12}),(x_{27})作为初始均值向量，即(\mu_{1}) = (0.403;0.237),(\mu_{2}) = (0.343;0.099),(\mu_{3})= (0.533;0.472)。</p>
               <p>考察样本(x_{1}) = (0.697;0.460)，它与当前均值向量(\mu_{1}),(\mu_{2}),(\mu_{3})的距离分别为0.369，0.506，0.166，因此(x_{1})将被划入簇(C_{3})中。类似的，对数据集中的所有样本考察一遍后，可得当前簇划分为</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/image16.png" alt="聚类 插图 5" loading="lazy" decoding="async" width="1488" height="244">
+                <img src="assets/img/L08/image16.png" alt="聚类 插图 5" loading="lazy" decoding="async" width="1488" height="244">
               </figure>
               <p>于是，可以从分别求得新的均值向量(\mu_{1}^{’}) = (0.473;0.214),(\mu_{2}^{’}) = (0.394;0.066),(\mu_{3}^{’})= (0.623;0.388)不断重复上述过程。</p>
               <p>聚类结果：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/image17.png" alt="聚类 插图 6" loading="lazy" decoding="async" width="1156" height="984">
+                <img src="assets/img/L08/image17.png" alt="聚类 插图 6" loading="lazy" decoding="async" width="1156" height="984">
               </figure>
               <p>k均值算法（k=3）在各轮迭代后的结果，样本点由圆圈表示，均值向量由加号表示，红色虚线显示出簇划分</p>
               <h3 id="sec-学习向量量化">
@@ -303,7 +303,7 @@
                 <a id="DBSCAN_258"></a>DBSCAN聚类</h3>
               <p>DBSCAN一个比较有代表性的基于密度的聚类算法。与层次聚类方法不同，它将簇定义为密度相连的点的最大集合，能够把具有足够高密度的区域划分为簇，并可在有“噪声”的空间数据库中发现任意形状的聚类。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/a4a90d6f-c103-4abf-a503-e4aaf3993415.png" alt="聚类 插图 7" loading="lazy" decoding="async" width="599" height="343">
+                <img src="assets/img/L08/a4a90d6f-c103-4abf-a503-e4aaf3993415.png" alt="聚类 插图 7" loading="lazy" decoding="async" width="599" height="343">
               </figure>
               <p>ϵ邻域：对样本(x_{j})∈D ，其ϵ邻域包含样本集D中与(x_{j})的距离不大于ϵ的样本；</p>
               <p>核心对象：若样本(x_{j})的ϵ邻域至少包含MinPts个样本，则该样本点为一个核心对象；</p>
@@ -316,7 +316,7 @@
               <p>(x_{3})由(x_{1})密度可达</p>
               <p>(x_{3})与(x_{4})密度相连</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/ef32d666-a459-4be3-aac4-ced8c3692f99.png" alt="聚类 插图 8" loading="lazy" decoding="async" width="553" height="261">
+                <img src="assets/img/L08/ef32d666-a459-4be3-aac4-ced8c3692f99.png" alt="聚类 插图 8" loading="lazy" decoding="async" width="553" height="261">
               </figure>
               <p>以西瓜数据集4.0为例，来演示DBSCAN算法的学习过程。</p>
               <p>假定领域参数(ϵ,MinPts)，设置ϵ=0.11，MinPts=5。</p>
@@ -325,10 +325,10 @@
               <p>(C_{1}) = {(x_{6}),(x_{7}),(x_{8}),(x_{10}),(x_{12}),(x_{18}),(x_{20}),(x_{23})}</p>
               <p>将(C_{1})中包含的核心对象从Ω中去除，再从更新后的集合中随机选取一个核心对象，不断重复，直至Ω为空。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/8847fc83-425b-4e3d-9853-dfc349102d23.png" alt="聚类 插图 9" loading="lazy" decoding="async" width="464" height="131">
+                <img src="assets/img/L08/8847fc83-425b-4e3d-9853-dfc349102d23.png" alt="聚类 插图 9" loading="lazy" decoding="async" width="464" height="131">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/9b1e4d28-65f7-478b-af6d-f9bb64e9e3d7.jpeg" alt="聚类 插图 10" loading="lazy" decoding="async" width="1135" height="977">
+                <img src="assets/img/L08/9b1e4d28-65f7-478b-af6d-f9bb64e9e3d7.jpeg" alt="聚类 插图 10" loading="lazy" decoding="async" width="1135" height="977">
               </figure>
               <h2 id="sec-层次聚类">
                 层次聚类</h2>
@@ -343,10 +343,10 @@
               <h3 id="sec-agnes算法树状图">
                 <a id="AGNES_320"></a>AGNES算法树状图</h3>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/b999acb2-4249-420b-924a-f0262be59aa9.png" alt="聚类 插图 11" loading="lazy" decoding="async" width="637" height="479">
+                <img src="assets/img/L08/b999acb2-4249-420b-924a-f0262be59aa9.png" alt="聚类 插图 11" loading="lazy" decoding="async" width="637" height="479">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L08/60fa4d4c-8606-4262-bf03-e00d988d529e.png" alt="聚类 插图 12" loading="lazy" decoding="async" width="1049" height="932">
+                <img src="assets/img/L08/60fa4d4c-8606-4262-bf03-e00d988d529e.png" alt="聚类 插图 12" loading="lazy" decoding="async" width="1049" height="932">
               </figure>
             </main>
             <footer class="doc-footer">

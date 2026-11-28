@@ -10,9 +10,9 @@
     <meta name="lecture" content="L07">
     <meta name="source" content="OracleWDP·华育兴业">
     <meta name="copyright" content="北京华育兴业科技有限公司">
-    <link rel="stylesheet" href="../assets/css/lecture.css">
-    <link rel="stylesheet" href="../assets/css/reader.css">
-    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+    <link rel="stylesheet" href="assets/css/lecture.css">
+    <link rel="stylesheet" href="assets/css/reader.css">
+    <link rel="stylesheet" href="assets/css/print.css" media="print">
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -104,7 +104,7 @@
                 <a id="Ensemble_Learning_22"></a>集成学习（Ensemble Learning）</h3>
               <p>集成学习（Ensemble Learning）指通过构建并结合多个学习器来完成学习任务。和传统学习方法训练一个学习器不同，集成学习方法训练多个学习器并结合它们来解决一个问题。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/5c473976-a505-47c4-8ed7-20d5574a2f83.png" alt="集成学习 插图 1" loading="lazy" decoding="async" width="671" height="284">
+                <img src="assets/img/L07/5c473976-a505-47c4-8ed7-20d5574a2f83.png" alt="集成学习 插图 1" loading="lazy" decoding="async" width="671" height="284">
               </figure>
               <p>集成学习的一般结构如下：先产生一组“个体学习器”，再用某种策略将它们结合起来。个体学习器通常由一个现有的学习算法从训练数据产生。</p>
               <p>同质集成中的个体学习器亦称“基学习器”，相应的学习算法称为“基学习算法”。</p>
@@ -112,15 +112,15 @@
               <p>上图给出了一个通用的集成学习框架，一个集成由多个基学习器构成，而及学习器由基学习算法在训练数据上训练获得，它们可以是决策树、神经网络或其他学习算法。</p>
               <p>考虑一个简单的例子，在二分类问题中，假定3个分类器在三个样本中的表现如下图所示，其中√ 表示分类正确，X 号表示分类错误，集成的结果通过投票产生。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/fc27f673-57e2-4fc9-88d7-2fd2208bc992.png" alt="集成学习 插图 2" loading="lazy" decoding="async" width="727" height="166">
+                <img src="assets/img/L07/fc27f673-57e2-4fc9-88d7-2fd2208bc992.png" alt="集成学习 插图 2" loading="lazy" decoding="async" width="727" height="166">
               </figure>
               <p>例如，这里有一个二分类问题，用于测试的样本数据正确分类如下图所示。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/79190f68-8219-42b3-b846-62719eca2f22.png" alt="集成学习 插图 3" loading="lazy" decoding="async" width="508" height="182">
+                <img src="assets/img/L07/79190f68-8219-42b3-b846-62719eca2f22.png" alt="集成学习 插图 3" loading="lazy" decoding="async" width="508" height="182">
               </figure>
               <p>假设有三个机器学习分类器在样本中的表现如下图所示。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/363ce70e-3ea2-42d6-9eb1-3739ae132409.png" alt="集成学习 插图 4" loading="lazy" decoding="async" width="1366" height="549">
+                <img src="assets/img/L07/363ce70e-3ea2-42d6-9eb1-3739ae132409.png" alt="集成学习 插图 4" loading="lazy" decoding="async" width="1366" height="549">
               </figure>
               <p>个体学习器应该“好而不同”，即个体学习器要有一定的“准确性”，即学习器不能太坏，并且要有“多样性”，即学习器间具有差异。</p>
               <p>既然多个个体的集成比单个个体更好，那么是不是个体越多越好？</p>
@@ -179,7 +179,7 @@
                 <a id="Boosting_88"></a>Boosting概述</h3>
               <p>Boosting集成学习的过程不能并行，它的计算过程会先从原始样本集中训练出一个个体学习器，然后对该学习器中做错的训练样本进行关注，通过改变训练样本权重，依次学习多个分类器并进行一些线性组合，达到将原本较弱的个体学习器提升为强学习器的目的。最著名的就是Adaboost算法。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/c12134fd-39f8-489d-934c-cbd2dac2343d.png" alt="集成学习 插图 5" loading="lazy" decoding="async" width="627" height="391">
+                <img src="assets/img/L07/c12134fd-39f8-489d-934c-cbd2dac2343d.png" alt="集成学习 插图 5" loading="lazy" decoding="async" width="627" height="391">
               </figure>
               <h3 id="sec-boosting算法步骤">
                 <a id="Boosting_94"></a>Boosting算法步骤</h3>
@@ -205,7 +205,7 @@
                 <a id="AdaBoost_130"></a>AdaBoost（自适应提升算法）</h3>
               <p>AdaBoost（Adaptive Boosting，自适应提升算法法）是当代Boosting领域的开山鼻祖，是首个成功将boosting思想发扬光大的算法。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/bbaf4e54-7355-451d-8b62-77ff87bb95ca.png" alt="集成学习 插图 6" loading="lazy" decoding="async" width="857" height="396">
+                <img src="assets/img/L07/bbaf4e54-7355-451d-8b62-77ff87bb95ca.png" alt="集成学习 插图 6" loading="lazy" decoding="async" width="857" height="396">
               </figure>
               <p>首先我们有一个巨大的数据集，在建第一棵树时，我们对数据进行初次有放回抽样，然后建模。</p>
               <p>建模完毕后，我们对模型进行一个评估，然后将模型预测错误的样本反馈给我们的数据集，一次迭代就算完成。紧接着，我们要建立第二棵决策树，于是开始进行第二次又放回抽样。 但这次有放回抽样，和初次的随机有放回抽样就不同了，在这次的抽样中，我们加大了被第一棵树判断错误的样本的权重。 也就是说，被第一棵树判断错误的样本，更有可能被我们抽中。 基于这个有权重的训练集来建模，我们新建的决策树就会更加倾向于这些权重更大的，很容易被判错的样本。 建模完毕之后，我们又将判错的样本反馈给原始数据集。</p>
@@ -218,14 +218,14 @@
               <p>偏差Bias：描述的是预测值和真实值之差。偏差越大，越偏离真实数据。要想偏差表现的好，就需要复杂化模型，容易过拟合。</p>
               <p>方差Variance：描述的是预测值的离散程度，也就是离其期望值的距离。方差越大，数据的分布越分散。描述样本上训练出来的模型在测试集上的表现，要想方差表现的好，需要简化模型，容易欠拟合。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/f7f3b678-6a4c-4cc8-9061-76f46f6c382a.png" alt="集成学习 插图 7" loading="lazy" decoding="async" width="499" height="321">
+                <img src="assets/img/L07/f7f3b678-6a4c-4cc8-9061-76f46f6c382a.png" alt="集成学习 插图 7" loading="lazy" decoding="async" width="499" height="321">
               </figure>
               <p>Boosting主要关注降低偏差</p>
               <p>- 偏差刻画了学习算法本身的拟合能力</p>
               <p>- Boosting思想，对判断错误的样本不停的加大权重，为了更好地拟合当前数据，所以降低了偏差，因此</p>
               <p>Boosting能基于泛化性能相当弱的学习器构建出很强的集成。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/981ed535-e346-4df5-a2d9-a307d23c2c3d.png" alt="集成学习 插图 8" loading="lazy" decoding="async" width="861" height="244">
+                <img src="assets/img/L07/981ed535-e346-4df5-a2d9-a307d23c2c3d.png" alt="集成学习 插图 8" loading="lazy" decoding="async" width="861" height="244">
               </figure>
               <p>我们以决策树桩为基学习器，在西瓜数据3.0α上运行AdaBoost算法，不同的规模的集成及基学习器所对应的分类边界如上图。</p>
               <h2 id="sec-bagging与随机森林">
@@ -236,7 +236,7 @@
               <p>Bagging全称是Bootstrap Aggregating，思想是从全体样本中随机取一部分进行模型训练，通过多次这样的训练，对模型结果取均值或投票作为结果的最终输出。</p>
               <p>形象的比喻来说，Bagging相当于并联电路 ，而Boosting相当于串联电路。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/image9.png" alt="集成学习 插图 9" loading="lazy" decoding="async" width="1050" height="624">
+                <img src="assets/img/L07/image9.png" alt="集成学习 插图 9" loading="lazy" decoding="async" width="1050" height="624">
               </figure>
               <p>Bagging算法个体学习器之间不存在强依赖关系，,一系列个体学习器可以并行生成。</p>
               <p>将多个个体学习模型，结合一定策略，将它们结合在一起，从而形成一个强学习器。</p>
@@ -249,7 +249,7 @@
               <p>对于分类问题：由投票表决产生分类结果；</p>
               <p>对于回归问题：由k个模型预测结果的均值作为最后预测结果。（所有模型的重要性相同）</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/image10.png" alt="集成学习 插图 10" loading="lazy" decoding="async" width="1632" height="554">
+                <img src="assets/img/L07/image10.png" alt="集成学习 插图 10" loading="lazy" decoding="async" width="1632" height="554">
               </figure>
               <h3 id="sec-数据采样-bootstrap">
                 <a id="Bootstrap_200"></a>数据采样-Bootstrap</h3>
@@ -258,7 +258,7 @@
               <p>这样，由于训练数据不同，我们获得基学习器可望具有比较大的差异，然而，我们同时还希望个体学习器不能太差。若每个子集完全不同，则每个基学习器只用到一小部分训练数据，甚至不足以进行有效学习，无法保证产生好的学习器。所以，我们考虑使用相互有交叠的采样子集。</p>
               <p>例如，对于一个包含m个样本的数据集，基学习器（Base Learner）有k个，进行m次有放回的随机采样，这样得到k个大小为m的采样集分别给k个基学习模型进行训练。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/image11.png" alt="集成学习 插图 11" loading="lazy" decoding="async" width="1050" height="666">
+                <img src="assets/img/L07/image11.png" alt="集成学习 插图 11" loading="lazy" decoding="async" width="1050" height="666">
               </figure>
               <p>因为是有放回的采样，所以采样到的样本有可能有重复样本。</p>
               <p>假设一个样本被抽取到的概率是1/m，则抽样次数足够大时，一个样本不被抽到的概率为：(\lim_{m \rightarrow \infty}{\left( 1 + \frac{1}{m} \right)^{m} = 0.368})</p>
@@ -269,7 +269,7 @@
               <p>其性能依赖于基分类器的稳定性；如果基分类器不稳定，bagging有助于降低训练数据的随机波动导致的误差；如果稳定，则集成分类器的误差主要由基分类器的偏倚引起。</p>
               <p>由于每个样本被选中的概率相同，因此bagging并不侧重于训练数据集中的任何特定实例</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/image12.png" alt="集成学习 插图 12" loading="lazy" decoding="async" width="1722" height="532">
+                <img src="assets/img/L07/image12.png" alt="集成学习 插图 12" loading="lazy" decoding="async" width="1722" height="532">
               </figure>
               <p>对于那些容易受样本影响的学习器，它们在不同的训练集上可能会产生差异较大的预测结果。这种差异可能是由于样本的随机性引起的。而Bagging算法通过构建多个子训练集，让每个基学习器在不同的训练集上进行训练，从而减少了样本的随机性对最终预测结果的影响。</p>
               <p>对于不剪枝的决策树、神经网络等学习器，它们通常具有较高的方差，即对训练数据的变化较为敏感，容易出现过拟合的问题。而Bagging算法通过构建多个基学习器并对它们的预测结果进行平均或投票，可以降低模型的方差，减少过拟合的风险。</p>
@@ -286,7 +286,7 @@
               <p>4.重复第2步和第3步多次，每一次输入数据对应一颗决策树，这样就得到了一个随机森林，用于对预测数据进行决策。</p>
               <p>5.对待预测数据进行预测时，多棵决策树同时进行决策，采用多数投票的方式产生最终决策结果。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/image13.png" alt="集成学习 插图 13" loading="lazy" decoding="async" width="1172" height="816">
+                <img src="assets/img/L07/image13.png" alt="集成学习 插图 13" loading="lazy" decoding="async" width="1172" height="816">
               </figure>
               <p>随机森林回归算法策略一般为求均值的方式</p>
               <p>随机森林分类算法策略一般为少数服从多数的投票方式</p>
@@ -294,7 +294,7 @@
                 <a id="Bagging_258"></a>Bagging与随机森林</h3>
               <p>随机森林的收敛性与Bagging相似，如下图所示，随机森林的起始性能往往相对较差，特别是在集成中只包含一个基学习器时。然而随着个体学习器数目的增加，随机森林通常会收敛到更低的泛化误差。值得一提的是，随机森林的训练效率常由于Bagging，因为在个体决策树的构建过程中，Bagging是哪个的是“确定型”决策树，在选择划分属性时要对结点的所有属性进行考察，而随机森林使用的“随机型”决策树则只需考察一个属性子集。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/e6a4f1d9-c682-4b90-930f-8ec01d24ddc2.png" alt="集成学习 插图 14" loading="lazy" decoding="async" width="901" height="386">
+                <img src="assets/img/L07/e6a4f1d9-c682-4b90-930f-8ec01d24ddc2.png" alt="集成学习 插图 14" loading="lazy" decoding="async" width="901" height="386">
               </figure>
               <h2 id="sec-结合策略">
                 结合策略</h2>
@@ -312,7 +312,7 @@
                 </li>
               </ol>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/image15.png" alt="集成学习 插图 15" loading="lazy" decoding="async" width="1600" height="680">
+                <img src="assets/img/L07/image15.png" alt="集成学习 插图 15" loading="lazy" decoding="async" width="1600" height="680">
               </figure>
               <h3 id="sec-平均法">
                 平均法</h3>
@@ -326,11 +326,11 @@
               <p>加权平均法未必一定优于简单平均法</p>
               <p>简单平均法</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/cf2a268a-1e09-499a-9a04-7cae4e88d930.png" alt="集成学习 插图 16" loading="lazy" decoding="async" width="225" height="76">
+                <img src="assets/img/L07/cf2a268a-1e09-499a-9a04-7cae4e88d930.png" alt="集成学习 插图 16" loading="lazy" decoding="async" width="225" height="76">
               </figure>
               <p>加权平均法</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/5d67621a-e4c2-4451-8c42-981d38c8434d.png" alt="集成学习 插图 17" loading="lazy" decoding="async" width="513" height="87">
+                <img src="assets/img/L07/5d67621a-e4c2-4451-8c42-981d38c8434d.png" alt="集成学习 插图 17" loading="lazy" decoding="async" width="513" height="87">
               </figure>
               <h3 id="sec-投票法">
                 投票法</h3>
@@ -338,15 +338,15 @@
               <p>基本思想：多个基分类器都进行分类预测，然后根据分类结果用某种投票的原则进行投票表决，按照投票原则使用不同投票法。</p>
               <p>绝对多数投票法（majority voting）</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/b3906bb4-8d1a-4525-b2de-c764c3d9f95f.png" alt="集成学习 插图 18" loading="lazy" decoding="async" width="562" height="106">
+                <img src="assets/img/L07/b3906bb4-8d1a-4525-b2de-c764c3d9f95f.png" alt="集成学习 插图 18" loading="lazy" decoding="async" width="562" height="106">
               </figure>
               <p>相对多数投票法（plurality voting）</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/3908b0eb-cab0-42e5-b68a-c4adcb1b850c.png" alt="集成学习 插图 19" loading="lazy" decoding="async" width="264" height="61">
+                <img src="assets/img/L07/3908b0eb-cab0-42e5-b68a-c4adcb1b850c.png" alt="集成学习 插图 19" loading="lazy" decoding="async" width="264" height="61">
               </figure>
               <p>加权投票法（weighted voting）</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/29d6fc43-f3eb-4286-ab0f-cd1d90988bfb.png" alt="集成学习 插图 20" loading="lazy" decoding="async" width="297" height="67">
+                <img src="assets/img/L07/29d6fc43-f3eb-4286-ab0f-cd1d90988bfb.png" alt="集成学习 插图 20" loading="lazy" decoding="async" width="297" height="67">
               </figure>
               <h3 id="sec-学习法">
                 学习法</h3>
@@ -361,50 +361,50 @@
                 <a id="___336"></a>多样性 – 误差-分歧分解</h3>
               <p>定义学习器(h_{i})的分歧：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/28ac4b5f-2837-4591-889e-936e1ce56695.png" alt="集成学习 插图 21" loading="lazy" decoding="async" width="327" height="64">
+                <img src="assets/img/L07/28ac4b5f-2837-4591-889e-936e1ce56695.png" alt="集成学习 插图 21" loading="lazy" decoding="async" width="327" height="64">
               </figure>
               <p>集成的分歧：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/6d2c3311-8130-4195-adf8-af7581f5fada.png" alt="集成学习 插图 22" loading="lazy" decoding="async" width="449" height="127">
+                <img src="assets/img/L07/6d2c3311-8130-4195-adf8-af7581f5fada.png" alt="集成学习 插图 22" loading="lazy" decoding="async" width="449" height="127">
               </figure>
               <p>分歧项代表了个体学习器在样本x上的不一致性，即在一定程度上反映了个体学习器的多样性，个体学习器(h_{i})和集成H的平方误差分别为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/c19186b6-83cf-4b03-a244-183bbfd93ce7.png" alt="集成学习 插图 23" loading="lazy" decoding="async" width="327" height="114">
+                <img src="assets/img/L07/c19186b6-83cf-4b03-a244-183bbfd93ce7.png" alt="集成学习 插图 23" loading="lazy" decoding="async" width="327" height="114">
               </figure>
               <p>个体学习器(h_{i})在全样本上的泛化误差和分歧项分别为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/d456cad6-eed0-4de6-9a3e-981d5d8518bb.png" alt="集成学习 插图 24" loading="lazy" decoding="async" width="280" height="157">
+                <img src="assets/img/L07/d456cad6-eed0-4de6-9a3e-981d5d8518bb.png" alt="集成学习 插图 24" loading="lazy" decoding="async" width="280" height="157">
               </figure>
               <p>集成的泛化误差为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/72bd8a7f-cd7d-4f1f-a241-60efa1ea28f7.png" alt="集成学习 插图 25" loading="lazy" decoding="async" width="273" height="67">
+                <img src="assets/img/L07/72bd8a7f-cd7d-4f1f-a241-60efa1ea28f7.png" alt="集成学习 插图 25" loading="lazy" decoding="async" width="273" height="67">
               </figure>
-              <p>令<img src="../assets/img/L07/d17179f8-150a-4484-8f0f-26532b7afac2.png" alt="集成学习 插图 26" loading="lazy" decoding="async" width="177" height="42">表示个体学习器泛化误差的加权均值， <img src="../assets/img/L07/67fa1e01-c806-4387-ab0d-03959eaa302d.png" alt="集成学习 插图 27" loading="lazy" decoding="async" width="181" height="45">表示个体学习器的加权分歧值，有：</p>
+              <p>令<img src="assets/img/L07/d17179f8-150a-4484-8f0f-26532b7afac2.png" alt="集成学习 插图 26" loading="lazy" decoding="async" width="177" height="42">表示个体学习器泛化误差的加权均值， <img src="assets/img/L07/67fa1e01-c806-4387-ab0d-03959eaa302d.png" alt="集成学习 插图 27" loading="lazy" decoding="async" width="181" height="45">表示个体学习器的加权分歧值，有：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/e832fec3-060b-4b8e-b5e6-08a4431d7910.png" alt="集成学习 插图 28" loading="lazy" decoding="async" width="138" height="46">
+                <img src="assets/img/L07/e832fec3-060b-4b8e-b5e6-08a4431d7910.png" alt="集成学习 插图 28" loading="lazy" decoding="async" width="138" height="46">
               </figure>
               <h3 id="sec-多样性-误差-分歧分解-2">
                 <a id="___362"></a>多样性 – 误差-分歧分解</h3>
               <p>多样性度量(diversity measure)用于度量集成中个体学习器的多样性</p>
               <p>对于二分类问题，分类器(h_{i})与(h_{j})的预测结果联立表为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/29a3d7fa-6164-4052-993f-51004c01eeb3.png" alt="集成学习 插图 29" loading="lazy" decoding="async" width="387" height="247">
+                <img src="assets/img/L07/29a3d7fa-6164-4052-993f-51004c01eeb3.png" alt="集成学习 插图 29" loading="lazy" decoding="async" width="387" height="247">
               </figure>
               <p>不合度量(Disagreement Measure)</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/5d969492-d735-43b4-8d10-cd396fccf29d.png" alt="集成学习 插图 30" loading="lazy" decoding="async" width="153" height="75">
+                <img src="assets/img/L07/5d969492-d735-43b4-8d10-cd396fccf29d.png" alt="集成学习 插图 30" loading="lazy" decoding="async" width="153" height="75">
               </figure>
               <p>相关系数(Correlation Coefficient)</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/64a8dc9e-6698-42c4-b6d4-efdf3443a390.png" alt="集成学习 插图 31" loading="lazy" decoding="async" width="413" height="78">
+                <img src="assets/img/L07/64a8dc9e-6698-42c4-b6d4-efdf3443a390.png" alt="集成学习 插图 31" loading="lazy" decoding="async" width="413" height="78">
               </figure>
               <p>Q-统计量(Q-Statistic)</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/2676130a-6fec-4736-bb6a-2b7912660857.png" alt="集成学习 插图 32" loading="lazy" decoding="async" width="396" height="69">
+                <img src="assets/img/L07/2676130a-6fec-4736-bb6a-2b7912660857.png" alt="集成学习 插图 32" loading="lazy" decoding="async" width="396" height="69">
               </figure>
               <p>K-统计量(Kappa-Statistic)</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L07/image33.png" alt="集成学习 插图 33" loading="lazy" decoding="async" width="1230" height="226">
+                <img src="assets/img/L07/image33.png" alt="集成学习 插图 33" loading="lazy" decoding="async" width="1230" height="226">
               </figure>
               <h3 id="sec-多样性增强">
                 多样性增强</h3>

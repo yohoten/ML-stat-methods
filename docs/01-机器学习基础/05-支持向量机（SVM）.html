@@ -10,9 +10,9 @@
     <meta name="lecture" content="L05">
     <meta name="source" content="OracleWDP·华育兴业">
     <meta name="copyright" content="北京华育兴业科技有限公司">
-    <link rel="stylesheet" href="../assets/css/lecture.css">
-    <link rel="stylesheet" href="../assets/css/reader.css">
-    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+    <link rel="stylesheet" href="assets/css/lecture.css">
+    <link rel="stylesheet" href="assets/css/reader.css">
+    <link rel="stylesheet" href="assets/css/print.css" media="print">
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -108,11 +108,11 @@
               <p>线性模型是机器学习中常用的一类模型，它通过线性函数对输入特征进行加权组合来进行预测或分类。</p>
               <p>线性模型：在样本空间中寻找一个超平面, 将不同类别的样本分开。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image1.png" alt="支持向量机 插图 1" loading="lazy" decoding="async" width="836" height="710">
+                <img src="assets/img/L05/image1.png" alt="支持向量机 插图 1" loading="lazy" decoding="async" width="836" height="710">
               </figure>
               <p>分类学习最基本的想法就是基于训练集在样本空间中找到一个划分超平面。将不同类别的样本分开。但能将训练样本分类的划分超平面可能有很多，如下图所示，我们应该努力去找到哪一个呢？</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image2.png" alt="支持向量机 插图 2" loading="lazy" decoding="async" width="836" height="710">
+                <img src="assets/img/L05/image2.png" alt="支持向量机 插图 2" loading="lazy" decoding="async" width="836" height="710">
               </figure>
               <p>直观上看，应该取找位于两类训练样本“正中间”的划分超平面，如上图中红色的线，因为该划分超平面对训练样本局部扰动的“容忍”性最好。</p>
               <p>例如，由于训练集的局限性或噪声的因素，训练集外的样本可能比上图中的训练雅本更接近两个类的分隔界，这将使许多划分超平面出现错误，而红色的超平面受影响最小。换言之，这个划分超平面所产生的分类结果是最鲁棒的，对未见示例的泛化能力最强。</p>
@@ -120,7 +120,7 @@
               <h3 id="sec-间隔与支持向量">
                 间隔与支持向量</h3>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image3.png" alt="支持向量机 插图 3" loading="lazy" decoding="async" width="1430" height="802">
+                <img src="assets/img/L05/image3.png" alt="支持向量机 插图 3" loading="lazy" decoding="async" width="1430" height="802">
               </figure>
               <p>在支持向量机（Support Vector Machine，SVM）中，支持向量（Support Vectors）是离决策边界最近的训练样本点。这些样本点对于确定决策边界起到了关键作用。</p>
               <p>支持向量机的目标是找到一个最优的决策边界，使得两个类别的样本之间的间隔最大化。</p>
@@ -130,29 +130,29 @@
                 支持向量机基本型</h3>
               <p>欲找到具有“最大间隔”的划分超平面，也就是要找到满足下式中约束参数w和b，使得(\Upsilon)最大。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/e74e48b7-e19f-47fb-9f76-9b96ffbaa267.png" alt="支持向量机 插图 4" loading="lazy" decoding="async" width="925" height="201">
+                <img src="assets/img/L05/e74e48b7-e19f-47fb-9f76-9b96ffbaa267.png" alt="支持向量机 插图 4" loading="lazy" decoding="async" width="925" height="201">
               </figure>
               <p>显然，为了最大化间隔，仅需最大化(\left| w \right|^{- 1})，这等价于最小化(\left| w \right|^{2})，于是，上式可重写为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/e1c94b2d-c0aa-4ccc-b3de-9c2897ba7435.png" alt="支持向量机 插图 5" loading="lazy" decoding="async" width="915" height="201">
+                <img src="assets/img/L05/e1c94b2d-c0aa-4ccc-b3de-9c2897ba7435.png" alt="支持向量机 插图 5" loading="lazy" decoding="async" width="915" height="201">
               </figure>
               <p>这就是支持向量机的基本型。</p>
               <h3 id="sec-对偶问题">
                 对偶问题</h3>
               <p>通过引入拉格朗日函数将上述最优化问题转化为其对偶问题，则可以得到：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/375017f5-8a80-43c4-a0ca-bee52e005388.jpeg" alt="支持向量机 插图 6" loading="lazy" decoding="async" width="553" height="186">
+                <img src="assets/img/L05/375017f5-8a80-43c4-a0ca-bee52e005388.jpeg" alt="支持向量机 插图 6" loading="lazy" decoding="async" width="553" height="186">
               </figure>
               <h3 id="sec-kkt条件">
                 <a id="KKT_88"></a>KKT条件</h3>
               <p>最终模型：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/a3e5b5f5-17c4-41cf-baeb-601622f617f0.png" alt="支持向量机 插图 7" loading="lazy" decoding="async" width="801" height="63">
+                <img src="assets/img/L05/a3e5b5f5-17c4-41cf-baeb-601622f617f0.png" alt="支持向量机 插图 7" loading="lazy" decoding="async" width="801" height="63">
               </figure>
               <p>KKT条件是用于非线性规划问题和支持向量机优化问题的一组约束最优化条件。</p>
               <p>从对偶问题解出的(\alpha_{i})是朗格朗日乘子，它恰对应着训练样本((x_{i},y_{i}))。所以以上问题需满足KKT条件，即要求：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/dff96ba0-d21b-4c72-9075-3741d9539267.png" alt="支持向量机 插图 8" loading="lazy" decoding="async" width="463" height="218">
+                <img src="assets/img/L05/dff96ba0-d21b-4c72-9075-3741d9539267.png" alt="支持向量机 插图 8" loading="lazy" decoding="async" width="463" height="218">
               </figure>
               <p>支持向量机解的稀疏性：训练完成后, 大部分的训练样本都不需保留, 最终模型仅与支持向量有关。</p>
               <p>在SVM中，支持向量是训练样本中与决策边界最靠近的样本点。这些支持向量在训练完成后对模型的决策起关键作用。而大部分的训练样本并不会对最终的模型产生影响。</p>
@@ -167,14 +167,14 @@
               <p>线性可分：</p>
               <p>在线性可分的情况下，存在一个超平面（决策边界），可以将正例和负例完全分开。SVM的目标是找到一个最优的超平面，使得超平面与最近的正例和负例之间的距离最大化。这些最近的样本点被称为支持向量。通过最大化间隔，SVM能够获得较好的分类性能。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image9.png" alt="支持向量机 插图 9" loading="lazy" decoding="async" width="1050" height="624">
+                <img src="assets/img/L05/image9.png" alt="支持向量机 插图 9" loading="lazy" decoding="async" width="1050" height="624">
               </figure>
               <h3 id="sec-线性不可分">
                 线性不可分</h3>
               <p>在线性不可分的情况下，正例和负例之间无法通过一个超平面完全分开。</p>
               <p>将样本从原始空间映射到一个更高维的特征空间, 使得样本在这个特征空间内线性可分。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image10.png" alt="支持向量机 插图 10" loading="lazy" decoding="async" width="1632" height="554">
+                <img src="assets/img/L05/image10.png" alt="支持向量机 插图 10" loading="lazy" decoding="async" width="1632" height="554">
               </figure>
               <p>为了处理线性不可分问题，SVM引入了松弛变量（Slack Variables）和软间隔（Soft Margin）的概念。松弛变量允许一些样本点位于错误的一侧或在间隔内部，从而允许一定的分类错误。软间隔允许决策边界在一定程度上偏离支持向量，以提高模型的泛化能力。</p>
               <h3 id="sec-核支持向量机">
@@ -182,11 +182,11 @@
               <p>设样本x映射后的向量为ϕ(x) , 划分超平面为(f(x)\  = w^{T}\phi(x) + b)。</p>
               <p>求解支持向量机的对偶问题，得到：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/7392919e-dbdc-4741-b817-b673482cbdac.png" alt="支持向量机 插图 11" loading="lazy" decoding="async" width="1091" height="266">
+                <img src="assets/img/L05/7392919e-dbdc-4741-b817-b673482cbdac.png" alt="支持向量机 插图 11" loading="lazy" decoding="async" width="1091" height="266">
               </figure>
               <p>由于特征空间维数可能很高，直接计算內积比较困难。为了避开这个障碍，可以设想这样一个函数</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/f74a1e6d-0c2b-4e42-9b7e-a8d96b7b736d.png" alt="支持向量机 插图 12" loading="lazy" decoding="async" width="706" height="176">
+                <img src="assets/img/L05/f74a1e6d-0c2b-4e42-9b7e-a8d96b7b736d.png" alt="支持向量机 插图 12" loading="lazy" decoding="async" width="706" height="176">
               </figure>
               <p>即(x_{i})与(x_{j})在特征空间的內积等于它们在原始样本空间中通过函数κ(∙,∙)计算的结果，有了这样的函数，我们就不必直接去计算高维甚至无穷维特征空间中的內积。</p>
               <h3 id="sec-核函数-2">
@@ -194,7 +194,7 @@
               <p>Mercer定理(充分非必要)：只要一个对称函数所对应的核矩阵半正定, 则它就能作为核函数来使用。</p>
               <p>常用的核函数如下表：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image13.png" alt="支持向量机 插图 13" loading="lazy" decoding="async" width="1172" height="816">
+                <img src="assets/img/L05/image13.png" alt="支持向量机 插图 13" loading="lazy" decoding="async" width="1172" height="816">
               </figure>
               <h3 id="sec-核函数的注意事项">
                 核函数的注意事项</h3>
@@ -215,7 +215,7 @@
               <p>Q：现实中, 很难确定合适的核函数使得训练样本在特征空间中线性可分; 同时一个线性可分的结果也很难断定是否是有过拟合造成的。</p>
               <p>A：引入”软间隔”的概念, 允许支持向量机在一些样本上不满足约束。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image15.png" alt="支持向量机 插图 14" loading="lazy" decoding="async" width="1600" height="680">
+                <img src="assets/img/L05/image15.png" alt="支持向量机 插图 14" loading="lazy" decoding="async" width="1600" height="680">
               </figure>
               <p>在标准的支持向量机中，假设训练数据是线性可分的，即存在一个超平面可以完全将正例和负例分开。这种情况下，我们可以使用硬间隔（Hard Margin）来构建支持向量机，即要求所有的训练样本都位于正确的一侧，没有任何样本落在超平面或者错误的一侧。</p>
               <p>然而，当数据集中存在噪声、异常样本或重叠的情况时，使用硬间隔可能会导致过拟合，即模型过于关注训练样本的准确分类，而对新样本的泛化能力较差。为了解决这个问题，引入了软间隔的概念。</p>
@@ -223,35 +223,35 @@
                 损失函数</h3>
               <p>基本想法：最大化间隔的同时, 让不满足约束的样本应尽可能少。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/7840c974-a9d5-4dc8-8254-ba83c2864677.png" alt="支持向量机 插图 15" loading="lazy" decoding="async" width="981" height="142">
+                <img src="assets/img/L05/7840c974-a9d5-4dc8-8254-ba83c2864677.png" alt="支持向量机 插图 15" loading="lazy" decoding="async" width="981" height="142">
               </figure>
               <p>其中(l_{0/1})是”0/1损失函数”</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/fb323ded-ad9a-461f-924e-bfccb5fcc143.png" alt="支持向量机 插图 16" loading="lazy" decoding="async" width="431" height="148">
+                <img src="assets/img/L05/fb323ded-ad9a-461f-924e-bfccb5fcc143.png" alt="支持向量机 插图 16" loading="lazy" decoding="async" width="431" height="148">
               </figure>
               <p>正则化常数C&gt;0，如果C→∞，则等价于要求所有的样本点都分类正确，否则就允许一部分极少的样本分类错误。</p>
               <h3 id="sec-替代损失">
                 替代损失</h3>
               <p>(l_{0/1})非凸、非连续，数学性质不太好，不易求解。于是，人们通常用其他一些函数来代替(l_{0/1})，称为“替代损失”。替代损失函数一般具有较好的数学性质，如它们通常是凸的连续函数且是(l_{0/1})的上界。下图给出了三种常用的替代损失函数：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image18.png" alt="支持向量机 插图 17" loading="lazy" decoding="async" width="1636" height="396">
+                <img src="assets/img/L05/image18.png" alt="支持向量机 插图 17" loading="lazy" decoding="async" width="1636" height="396">
               </figure>
               <h3 id="sec-松弛变量">
                 松弛变量</h3>
               <p>采用hinge损失的原始问题：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/d6f0954d-f5de-4844-a0dc-e3b8ca4f2966.png" alt="支持向量机 插图 18" loading="lazy" decoding="async" width="960" height="130">
+                <img src="assets/img/L05/d6f0954d-f5de-4844-a0dc-e3b8ca4f2966.png" alt="支持向量机 插图 18" loading="lazy" decoding="async" width="960" height="130">
               </figure>
               <p>引入松弛变量(\xi_{i})≥0，可将上式重写为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/df3e89fa-8386-46b0-a545-b9798a151bcd.png" alt="支持向量机 插图 19" loading="lazy" decoding="async" width="458" height="244">
+                <img src="assets/img/L05/df3e89fa-8386-46b0-a545-b9798a151bcd.png" alt="支持向量机 插图 19" loading="lazy" decoding="async" width="458" height="244">
               </figure>
               <p>注：每一个样本都对应一个松弛变量(\xi_{i})，用以表征该样本不满足约束(y_{i}f(x_{i}) \geq 1)的程度。</p>
               <h3 id="sec-正则化">
                 正则化</h3>
               <p>支持向量机学习模型的更一般形式</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image21.png" alt="支持向量机 插图 20" loading="lazy" decoding="async" width="828" height="314">
+                <img src="assets/img/L05/image21.png" alt="支持向量机 插图 20" loading="lazy" decoding="async" width="828" height="314">
               </figure>
               <p>(L_{p})范数是常用的正则化项，其中</p>
               <p>(L_{2})范数倾向于w的分量取值尽量均衡，即非零分量个数尽量稠密</p>
@@ -261,14 +261,14 @@
               <p>本知识点主要教学目的：让学生了解支持向量回归的基本原理。</p>
               <p>特点: 允许模型输出和实际输出间存在2ϵ的偏差。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image22.png" alt="支持向量机 插图 21" loading="lazy" decoding="async" width="2020" height="762">
+                <img src="assets/img/L05/image22.png" alt="支持向量机 插图 21" loading="lazy" decoding="async" width="2020" height="762">
               </figure>
               <p>对样本(x,y)，传统回归模型通常直接基于模型输出f(x)与真实输出y之间的差别来计算损失，当且仅当f(x)与y完全相同时，损失才为零。与此不同。支持向量回归假设我们能容忍f(x)与y之间最多有ϵ的偏差，即仅当f(x)与y之间的差别绝对值大于ϵ时，才计算损失。这相当于以f(x)为中心，构建了一个宽度为2ϵ的间隔带，若训练样本落入此间隔带，则认为是被预测正确的。</p>
               <h3 id="sec-损失函数-2">
                 损失函数</h3>
               <p>落入中间2ϵ间隔带的样本不计算损失, 从而使得模型获得稀疏性。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image23.png" alt="支持向量机 插图 22" loading="lazy" decoding="async" width="1012" height="326">
+                <img src="assets/img/L05/image23.png" alt="支持向量机 插图 22" loading="lazy" decoding="async" width="1012" height="326">
               </figure>
               <p>在支持向量回归（Support Vector Regression，SVR）中，与传统的最小二乘回归不同，SVR使用了不同的损失函数来进行模型的训练和优化。</p>
               <p>最小二乘回归使用的是最小二乘损失函数，即将预测值与真实值之间的差异平方作为损失，然后通过最小化总体损失来拟合模型。最小二乘回归的目标是使得预测值与真实值的平方差最小化。</p>
@@ -282,11 +282,11 @@
               <p>给定训练样本，若不考虑偏移项b，则无论SVM还是SVR，学得的模型总能表示成核函数(\kappa(x,x_{i}))的线性组合。</p>
               <p>更一般的结论(表示定理): 对于任意单调增函数Ω和任意非负损失函数l, 优化问题：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/de455e36-6a52-469b-9a16-c4077dc02874.png" alt="支持向量机 插图 23" loading="lazy" decoding="async" width="950" height="79">
+                <img src="assets/img/L05/de455e36-6a52-469b-9a16-c4077dc02874.png" alt="支持向量机 插图 23" loading="lazy" decoding="async" width="950" height="79">
               </figure>
               <p>的解总可以写为</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/f23306bf-be0c-4d02-8410-2afe3160eb05.png" alt="支持向量机 插图 24" loading="lazy" decoding="async" width="388" height="144">
+                <img src="assets/img/L05/f23306bf-be0c-4d02-8410-2afe3160eb05.png" alt="支持向量机 插图 24" loading="lazy" decoding="async" width="388" height="144">
               </figure>
               <h3 id="sec-核化线性模型">
                 核化线性模型</h3>
@@ -321,7 +321,7 @@
               <p>LDA是一种经典的监督学习方法，用于降低数据维度并进行分类。它的目标是找到一个投影方向，使得同一类别的样本尽可能地接近，不同类别的样本尽可能地分开。传统的LDA是在原始特征空间中进行线性投影的，但当数据在原始特征空间中无法被线性分割时，LDA的性能会受到限制。</p>
               <p>KLDA通过引入核函数，将数据映射到一个高维特征空间中，然后在该特征空间中进行线性判别分析。具体来说，KLDA首先计算样本之间的核矩阵，该核矩阵表示样本在高维特征空间中的相似度。然后，对核矩阵进行中心化和标准化处理，以便进行后续的特征分析。最后，KLDA通过求解广义特征值问题，找到最佳的投影方向，使得同一类别的样本尽可能地接近，不同类别的样本尽可能地分开。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L05/image26.png" alt="支持向量机 插图 25" loading="lazy" decoding="async" width="1176" height="510">
+                <img src="assets/img/L05/image26.png" alt="支持向量机 插图 25" loading="lazy" decoding="async" width="1176" height="510">
               </figure>
               <p>KLDA的优点在于可以处理非线性问题，并且通过核技巧避免了计算高维特征空间的复杂性。它能够更好地拟合非线性数据，并提高分类的准确性。</p>
             </main>

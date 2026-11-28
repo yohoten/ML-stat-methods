@@ -27,7 +27,7 @@
 ├─ misc/                       # 与主线无关的零散脚本
 ├─ src/mlstat/                 # 路径与工具函数
 ├─ scripts/                    # 检查器、索引生成器、迁移脚本、examples/
-├─ index.html                  # 由 build_index.py 生成的项目导航页
+├─ index.html                  # 由 build_index.py 生成的导航页（notebook 预览、全文检索、PDF 阅读）
 ├─ Makefile
 ├─ pyproject.toml
 ├─ .check_baseline.json        # 已知问题基线

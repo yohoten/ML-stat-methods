@@ -10,9 +10,9 @@
     <meta name="lecture" content="L02">
     <meta name="source" content="OracleWDP·华育兴业">
     <meta name="copyright" content="北京华育兴业科技有限公司">
-    <link rel="stylesheet" href="../assets/css/lecture.css">
-    <link rel="stylesheet" href="../assets/css/reader.css">
-    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+    <link rel="stylesheet" href="assets/css/lecture.css">
+    <link rel="stylesheet" href="assets/css/reader.css">
+    <link rel="stylesheet" href="assets/css/print.css" media="print">
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -104,78 +104,78 @@
                 线性模型</h3>
               <p>线性模型(linear model)试图学得一个通过属性的线性组合来进行预测的函数，即：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/6210291c-a83b-44cc-8f3c-01851037ec8c.png" alt="线性模型 插图 1" loading="lazy" decoding="async" width="503" height="47">
+                <img src="assets/img/L02/6210291c-a83b-44cc-8f3c-01851037ec8c.png" alt="线性模型 插图 1" loading="lazy" decoding="async" width="503" height="47">
               </figure>
-              <p>向量形式：<img src="../assets/img/L02/0b3580cd-3ecf-484d-bc61-49c98b7058d7.png" alt="线性模型 插图 2" loading="lazy" decoding="async" width="227" height="37">
+              <p>向量形式：<img src="assets/img/L02/0b3580cd-3ecf-484d-bc61-49c98b7058d7.png" alt="线性模型 插图 2" loading="lazy" decoding="async" width="227" height="37">
               </p>
               <p>线性模型形式简单、易于建模，但却蕴含着机器学习中一些重要的基本思想。许多功能更为强大的非线性模型可在线性模型的基础上通过引入层级结构或高维映射而得。此外，由于w直观表达了各属性在与测中的重要性，因此线性模型有很好的可解释性。</p>
               <h3 id="sec-线性回归-2">
                 线性回归</h3>
               <p>线性回归(linear regression)试图学得一个线性模型以尽可能准确地预测实值输出标记。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/a4c76dfd-6d4b-42bb-b57d-bbde2bb436a9.png" alt="线性模型 插图 3" loading="lazy" decoding="async" width="439" height="48">
+                <img src="assets/img/L02/a4c76dfd-6d4b-42bb-b57d-bbde2bb436a9.png" alt="线性模型 插图 3" loading="lazy" decoding="async" width="439" height="48">
               </figure>
               <p>如何确定w和b呢？</p>
               <p>均方误差是回归任务中最常用的性能度量，因此我们可视图让均方误差最小化。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/f2e17416-7399-4257-a2c3-6fee221cc1eb.png" alt="线性模型 插图 4" loading="lazy" decoding="async" width="517" height="201">
+                <img src="assets/img/L02/f2e17416-7399-4257-a2c3-6fee221cc1eb.png" alt="线性模型 插图 4" loading="lazy" decoding="async" width="517" height="201">
               </figure>
-              <p>使<img src="../assets/img/L02/fae70d9b-1ba8-40f7-a198-321c83ac4360.png" alt="线性模型 插图 5" loading="lazy" decoding="async" width="398" height="41">最小化的过程，称为线性回归模型的最小二乘参数估计。</p>
+              <p>使<img src="assets/img/L02/fae70d9b-1ba8-40f7-a198-321c83ac4360.png" alt="线性模型 插图 5" loading="lazy" decoding="async" width="398" height="41">最小化的过程，称为线性回归模型的最小二乘参数估计。</p>
               <p>将(E_{(w,b)})分别对w和b求导，得到：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/812d0b7a-5f0e-4a44-aca8-36e85ca59ca3.png" alt="线性模型 插图 6" loading="lazy" decoding="async" width="582" height="235">
+                <img src="assets/img/L02/812d0b7a-5f0e-4a44-aca8-36e85ca59ca3.png" alt="线性模型 插图 6" loading="lazy" decoding="async" width="582" height="235">
               </figure>
               <p>令导数为 0, 得到闭式(closed-form)解：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/5c3c2545-f4f3-4241-b3c1-170940d44dbb.png" alt="线性模型 插图 7" loading="lazy" decoding="async" width="705" height="109">
+                <img src="assets/img/L02/5c3c2545-f4f3-4241-b3c1-170940d44dbb.png" alt="线性模型 插图 7" loading="lazy" decoding="async" width="705" height="109">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/eb03932f-72ce-4633-8242-0a1cf216f3af.png" alt="线性模型 插图 8" loading="lazy" decoding="async" width="367" height="53">
+                <img src="assets/img/L02/eb03932f-72ce-4633-8242-0a1cf216f3af.png" alt="线性模型 插图 8" loading="lazy" decoding="async" width="367" height="53">
               </figure>
               <h3 id="sec-多元线性回归">
                 多元线性回归</h3>
               <p>对于给定(x\  = (x_{1};x_{2};…x_{d}))，其中(x_{i})是在第i个属性上的取值，此时我们试图学得：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/a4c76dfd-6d4b-42bb-b57d-bbde2bb436a9.png" alt="线性模型 插图 9" loading="lazy" decoding="async" width="439" height="48">
+                <img src="assets/img/L02/a4c76dfd-6d4b-42bb-b57d-bbde2bb436a9.png" alt="线性模型 插图 9" loading="lazy" decoding="async" width="439" height="48">
               </figure>
               <p>这称为“多元线性回归“（multivariate linear regression）。</p>
-              <p>把w和b吸收入向量形式<img src="../assets/img/L02/1851f2d0-f572-4054-9b6c-b8c94d094488.png" alt="线性模型 插图 10" loading="lazy" decoding="async" width="147" height="43">
+              <p>把w和b吸收入向量形式<img src="assets/img/L02/1851f2d0-f572-4054-9b6c-b8c94d094488.png" alt="线性模型 插图 10" loading="lazy" decoding="async" width="147" height="43">
               </p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/2d52a462-b073-48a7-8ab9-8595c0984973.png" alt="线性模型 插图 11" loading="lazy" decoding="async" width="822" height="152">
+                <img src="assets/img/L02/2d52a462-b073-48a7-8ab9-8595c0984973.png" alt="线性模型 插图 11" loading="lazy" decoding="async" width="822" height="152">
               </figure>
               <p>同样采用最小二乘法求解，有</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/7e384364-3f3c-48a4-bfb3-1b1a120b1bce.png" alt="线性模型 插图 12" loading="lazy" decoding="async" width="457" height="66">
+                <img src="assets/img/L02/7e384364-3f3c-48a4-bfb3-1b1a120b1bce.png" alt="线性模型 插图 12" loading="lazy" decoding="async" width="457" height="66">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/faa31f6c-7cfc-480e-9c0f-c14a15d11d52.png" alt="线性模型 插图 13" loading="lazy" decoding="async" width="520" height="47">
+                <img src="assets/img/L02/faa31f6c-7cfc-480e-9c0f-c14a15d11d52.png" alt="线性模型 插图 13" loading="lazy" decoding="async" width="520" height="47">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/acb35ac6-8caa-47f7-b1f0-a2cbf82e2799.png" alt="线性模型 插图 14" loading="lazy" decoding="async" width="295" height="84">
+                <img src="assets/img/L02/acb35ac6-8caa-47f7-b1f0-a2cbf82e2799.png" alt="线性模型 插图 14" loading="lazy" decoding="async" width="295" height="84">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/77dfadc7-75fd-4f60-82a9-81869ed12009.png" alt="线性模型 插图 15" loading="lazy" decoding="async" width="621" height="144">
+                <img src="assets/img/L02/77dfadc7-75fd-4f60-82a9-81869ed12009.png" alt="线性模型 插图 15" loading="lazy" decoding="async" width="621" height="144">
               </figure>
               <h3 id="sec-对数线性回归">
                 对数线性回归</h3>
               <p>对于样例((x,y),y \in {\mathbb{R}})若希望线性模型的预测值逼近真实标记，则得到线性回归模型(y\  = \ w^{T}x + b)</p>
               <p>可否令模型预测值逼近y的衍生物呢？譬如说，假设我们认为示例所对应的输出标记是指在指数尺度上变化，那就可将输出标记的对数作为模型逼近的目标，即：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/ac41d98b-9049-4aa0-9ed4-c1a08eb6d760.png" alt="线性模型 插图 16" loading="lazy" decoding="async" width="224" height="41">
+                <img src="assets/img/L02/ac41d98b-9049-4aa0-9ed4-c1a08eb6d760.png" alt="线性模型 插图 16" loading="lazy" decoding="async" width="224" height="41">
               </figure>
               <p>得到对数线性回归(log-linear regression)</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/814d3bc5-7f2c-4d96-b54b-ffc5b9fdfe79.png" alt="线性模型 插图 17" loading="lazy" decoding="async" width="323" height="44">
+                <img src="assets/img/L02/814d3bc5-7f2c-4d96-b54b-ffc5b9fdfe79.png" alt="线性模型 插图 17" loading="lazy" decoding="async" width="323" height="44">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/21274c59-a3d2-483d-8ebd-fb5b16190e3e.jpeg" alt="线性模型 插图 18" loading="lazy" decoding="async" width="471" height="412">
+                <img src="assets/img/L02/21274c59-a3d2-483d-8ebd-fb5b16190e3e.jpeg" alt="线性模型 插图 18" loading="lazy" decoding="async" width="471" height="412">
               </figure>
               <h3 id="sec-广义线性模型">
                 广义线性模型</h3>
               <p>一般形式：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/390f64b7-a3ab-41b7-8219-8555d323d677.png" alt="线性模型 插图 19" loading="lazy" decoding="async" width="267" height="44">
+                <img src="assets/img/L02/390f64b7-a3ab-41b7-8219-8555d323d677.png" alt="线性模型 插图 19" loading="lazy" decoding="async" width="267" height="44">
               </figure>
               <p>g(∙)：单调可微的联系函数</p>
               <p>得到的模型称为广义线性模型(generalized linear model)</p>
@@ -188,20 +188,20 @@
                 二分类任务</h3>
               <p>考虑二分类任务，其输出标记y∈{0,1}，而线性回归模型产生的预测值(z = \ w^{T}x + b)是实值。于是，我们需将实值z转换为0/1值。最理想的是“单位阶跃函数”：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/deacc75b-f635-4ae1-a2b4-2c9a7efb8801.png" alt="线性模型 插图 20" loading="lazy" decoding="async" width="220" height="99">
+                <img src="assets/img/L02/deacc75b-f635-4ae1-a2b4-2c9a7efb8801.png" alt="线性模型 插图 20" loading="lazy" decoding="async" width="220" height="99">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/27641383-484d-45ca-9ece-b6001784ffb7.jpeg" alt="线性模型 插图 21" loading="lazy" decoding="async" width="543" height="290">
+                <img src="assets/img/L02/27641383-484d-45ca-9ece-b6001784ffb7.jpeg" alt="线性模型 插图 21" loading="lazy" decoding="async" width="543" height="290">
               </figure>
               <p>单位阶跃函数不连续，因此不能直接用作联系函数，想要找到在一定程度上近似单位阶跃函数的“替代函数”，并希望它单调可微。对数几率函数正是这样一个常用的替代函数。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/d963992c-46bf-4b82-857a-39f48003f3cd.png" alt="线性模型 插图 22" loading="lazy" decoding="async" width="151" height="53">
+                <img src="assets/img/L02/d963992c-46bf-4b82-857a-39f48003f3cd.png" alt="线性模型 插图 22" loading="lazy" decoding="async" width="151" height="53">
               </figure>
               <h3 id="sec-对数几率回归-2">
                 对数几率回归</h3>
               <p>对数几率函数作为(g^{- 1}( \bullet ))代入y = (g^{- 1})((w^{T}x + b))得：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/62aa25d1-7369-4b00-ae49-f14294b25761.png" alt="线性模型 插图 23" loading="lazy" decoding="async" width="281" height="76">
+                <img src="assets/img/L02/62aa25d1-7369-4b00-ae49-f14294b25761.png" alt="线性模型 插图 23" loading="lazy" decoding="async" width="281" height="76">
               </figure>
               <p>若将y视为样本x作为正例的可能性，则1-y是其反例可能性，两者的比值(\frac{y}{1 - y})称为“几率”，反映了x作为正例的相对可能性。</p>
               <p>对几率取对数则得到“对数几率”</p>
@@ -213,21 +213,21 @@
               <p>如何确定w和b？</p>
               <p>将 y 看作类后验概率估计p(y=1 | x)</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/c4a7461b-dcfb-489a-985c-d47f87f34f9f.png" alt="线性模型 插图 24" loading="lazy" decoding="async" width="617" height="89">
+                <img src="assets/img/L02/c4a7461b-dcfb-489a-985c-d47f87f34f9f.png" alt="线性模型 插图 24" loading="lazy" decoding="async" width="617" height="89">
               </figure>
-              <p>于是，我们可以通过“极大似然法”来估计w和b，给定数据集<img src="../assets/img/L02/20ee7597-3eec-4e0f-a1e8-4079364879fa.png" alt="线性模型 插图 25" loading="lazy" decoding="async" width="132" height="31">，对率回归模型最大化“对数似然”。</p>
+              <p>于是，我们可以通过“极大似然法”来估计w和b，给定数据集<img src="assets/img/L02/20ee7597-3eec-4e0f-a1e8-4079364879fa.png" alt="线性模型 插图 25" loading="lazy" decoding="async" width="132" height="31">，对率回归模型最大化“对数似然”。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/16207e4f-99f1-471b-92e0-47c4d97d3e63.png" alt="线性模型 插图 26" loading="lazy" decoding="async" width="369" height="96">
+                <img src="assets/img/L02/16207e4f-99f1-471b-92e0-47c4d97d3e63.png" alt="线性模型 插图 26" loading="lazy" decoding="async" width="369" height="96">
               </figure>
               <p>令β = (w,b),(\widehat{x} = \ (x;1))，则(w<sup>{T}x)+b可简写为(\beta</sup>{T}x) ̂</p>
-              <p>再令<img src="../assets/img/L02/5d89234b-6ebe-400a-90a8-3da3d1616d9c.png" alt="线性模型 插图 27" loading="lazy" decoding="async" width="823" height="47">
+              <p>再令<img src="assets/img/L02/5d89234b-6ebe-400a-90a8-3da3d1616d9c.png" alt="线性模型 插图 27" loading="lazy" decoding="async" width="823" height="47">
               </p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/2bb429d2-0ec2-40c9-9cd3-ec80e3c8ba68.png" alt="线性模型 插图 28" loading="lazy" decoding="async" width="564" height="209">
+                <img src="assets/img/L02/2bb429d2-0ec2-40c9-9cd3-ec80e3c8ba68.png" alt="线性模型 插图 28" loading="lazy" decoding="async" width="564" height="209">
               </figure>
               <p>最大化似然函数ℓ(w,b)就等价于等价为最小化ℓ(β)</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/963aab1f-fa49-4262-bb70-1c0844f9bc1e.png" alt="线性模型 插图 29" loading="lazy" decoding="async" width="461" height="99">
+                <img src="assets/img/L02/963aab1f-fa49-4262-bb70-1c0844f9bc1e.png" alt="线性模型 插图 29" loading="lazy" decoding="async" width="461" height="99">
               </figure>
               <h2 id="sec-线性判别分析">
                 线性判别分析</h2>
@@ -237,23 +237,23 @@
               <p>线性判别分析（LDA）是一种经典的线性学习方法。</p>
               <p>LDA的思想：给定训练样例集，设法将样例投影到一条直线上，使得同类样例的投影点尽可能接近、异类样例的投影点尽可能远离；再对新样本进行分类时，将其投影到同样的这条直线上，再根据投影点的位置来确定新样本的类别。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/91bcfd61-4796-488f-953b-75bf5a74f1a6.jpeg" alt="线性模型 插图 30" loading="lazy" decoding="async" width="594" height="430">
+                <img src="assets/img/L02/91bcfd61-4796-488f-953b-75bf5a74f1a6.jpeg" alt="线性模型 插图 30" loading="lazy" decoding="async" width="594" height="430">
               </figure>
               <h3 id="sec-求解最佳投影方向w">
                 <a id="w_172"></a>求解最佳投影方向w</h3>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/386361f2-a7bc-486a-818f-e08740fc76ab.png" alt="线性模型 插图 31" loading="lazy" decoding="async" width="866" height="369">
+                <img src="assets/img/L02/386361f2-a7bc-486a-818f-e08740fc76ab.png" alt="线性模型 插图 31" loading="lazy" decoding="async" width="866" height="369">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/f6b1e9cc-debf-4ef1-96f8-19de7144ea83.png" alt="线性模型 插图 32" loading="lazy" decoding="async" width="665" height="357">
+                <img src="assets/img/L02/f6b1e9cc-debf-4ef1-96f8-19de7144ea83.png" alt="线性模型 插图 32" loading="lazy" decoding="async" width="665" height="357">
               </figure>
               <h3 id="sec-推广到多类-n类">
                 <a id="N_178"></a>推广到多类（N类）</h3>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/e13c99a0-0d54-4e60-994b-a722a0e3b356.png" alt="线性模型 插图 33" loading="lazy" decoding="async" width="992" height="428">
+                <img src="assets/img/L02/e13c99a0-0d54-4e60-994b-a722a0e3b356.png" alt="线性模型 插图 33" loading="lazy" decoding="async" width="992" height="428">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/1d597c90-4c37-4146-8e4f-6eaf012eca61.png" alt="线性模型 插图 34" loading="lazy" decoding="async" width="954" height="347">
+                <img src="assets/img/L02/1d597c90-4c37-4146-8e4f-6eaf012eca61.png" alt="线性模型 插图 34" loading="lazy" decoding="async" width="954" height="347">
               </figure>
               <h2 id="sec-多分类学习">
                 多分类学习</h2>
@@ -271,7 +271,7 @@
               <p>OvO：多个二分类器，每个对两个类别进行分类，最终通过投票或集成方法确定类别。</p>
               <p>OvR：多个二分类器，每个对一个类别与其他类别进行分类，选择最高分类概率的类别作为预测结果。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/2e29f874-ede2-4590-b05f-f784f51af0bf.jpeg" alt="线性模型 插图 35" loading="lazy" decoding="async" width="840" height="484">
+                <img src="assets/img/L02/2e29f874-ede2-4590-b05f-f784f51af0bf.jpeg" alt="线性模型 插图 35" loading="lazy" decoding="async" width="840" height="484">
               </figure>
               <p>OvO需训练N(N-1)/2个分类器，而OvR只需训练N个分类器，因此，OvO的存储开销和测试时间通常比OvR更大，但在训练时，OvR的每个分类器均使用全部训练样例，而OvO的每个分类器仅用到两个类别的样例，因此，在类别很多时，OvO的训练时间通常比OvR更小。</p>
               <p>选择使用OvO还是OvR方法取决于具体的问题和数据特点。有些算法（如支持向量机）对于二分类问题更有效，可以使用OvO方法。而有些算法（如逻辑回归）可以直接处理多类分类问题，不需要使用OvO或OvR方法。</p>
@@ -283,7 +283,7 @@
               <p>编码：对N个类别做M次划分，每次划分将一部分类别划为正类，一部分划分为反类，从而形成一个二分类训练集；这样一共产生M个训练集，可训练处M个分类器。</p>
               <p>解码：M个分类器分别对测试样本进行预测，这些预测标记组成一个编码，将这个预测编码与每个类别各自的编码进行比较，返回其中距离最小的类别作为最终预测结果。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/906c9706-e753-47fc-b22f-4738bc10bfa2.png" alt="线性模型 插图 36" loading="lazy" decoding="async" width="956" height="346">
+                <img src="assets/img/L02/906c9706-e753-47fc-b22f-4738bc10bfa2.png" alt="线性模型 插图 36" loading="lazy" decoding="async" width="956" height="346">
               </figure>
               <p>欧氏距离：计算两个点之间的直线距离，通过计算各个维度上对应特征值的差的平方和再开根号。</p>
               <p>海明距离：计算两个等长字符串之间的差异，通过计算对应位置上不同字符的数量来衡量差异。</p>
@@ -293,7 +293,7 @@
               <p>分类学习方法共同的基本假设：不同类别的训练样例数目相当。</p>
               <p>类别不平衡（class-imbalance）：分类任务中不同类别的训练样例数目差别很大。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/5e613c41-9eca-4c36-8ceb-ed8009c956d4.png" alt="线性模型 插图 37" loading="lazy" decoding="async" width="461" height="177">
+                <img src="assets/img/L02/5e613c41-9eca-4c36-8ceb-ed8009c956d4.png" alt="线性模型 插图 37" loading="lazy" decoding="async" width="461" height="177">
               </figure>
               <p>不同类别的样本比例相差很大；“小类”往往更重要</p>
               <p>类别不平衡问题可能导致以下情况：</p>
@@ -303,15 +303,15 @@
                 再缩放</h3>
               <p>某一分类器决策规则变换：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/5600ae3c-3416-4180-b4d8-6fad63ae58d2.png" alt="线性模型 插图 38" loading="lazy" decoding="async" width="312" height="60">
+                <img src="assets/img/L02/5600ae3c-3416-4180-b4d8-6fad63ae58d2.png" alt="线性模型 插图 38" loading="lazy" decoding="async" width="312" height="60">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/f555bb1a-7453-4e2c-a247-c76aa6f84e62.png" alt="线性模型 插图 39" loading="lazy" decoding="async" width="342" height="58">
+                <img src="assets/img/L02/f555bb1a-7453-4e2c-a247-c76aa6f84e62.png" alt="线性模型 插图 39" loading="lazy" decoding="async" width="342" height="58">
               </figure>
               <p>(m<sup>{+})：正例数目；(m</sup>{-})：反例数目</p>
               <p>对预测值调整：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L02/eebd0c39-eb78-4a06-92de-ae4c9c57d7ed.png" alt="线性模型 插图 40" loading="lazy" decoding="async" width="280" height="76">
+                <img src="assets/img/L02/eebd0c39-eb78-4a06-92de-ae4c9c57d7ed.png" alt="线性模型 插图 40" loading="lazy" decoding="async" width="280" height="76">
               </figure>
               <p>基本策略——“再缩放”(rescaling)</p>
               <h3 id="sec-其他策略">

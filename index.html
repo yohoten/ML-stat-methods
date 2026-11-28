@@ -381,6 +381,26 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New R
   .math-tag{right:8px;font-size:10px}
   .math-copy{opacity:1;top:4px;right:4px}
 }
+/* 教材阅读页 */
+.reader{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:14px;align-items:start}
+.reader-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:calc(var(--topbar) + 14px)}
+.reader-item{display:block;width:100%;text-align:left;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:inherit;font:inherit;cursor:pointer}
+.reader-item:hover{border-color:var(--line-strong);box-shadow:var(--shadow-hover)}
+.reader-item strong{display:block;font-size:12.5px;font-weight:600;line-height:1.4}
+.reader-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.reader-item.active{border-color:var(--accent);background:var(--accent-soft)}
+.reader-stage{min-width:0}
+.reader-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.reader-frame{width:100%;height:calc(100vh - var(--topbar) - 168px);min-height:520px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel-2)}
+.reader-empty{border:1px dashed var(--line-strong);border-radius:var(--radius);background:var(--panel-2);padding:34px 22px;text-align:center}
+.reader-empty p{margin:0 0 10px}
+/* 专注模式与回顶 */
+body.focus .sidebar{display:none}
+body.focus .shell{grid-template-columns:minmax(0,1fr)}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:45;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;font-size:16px;opacity:0;pointer-events:none;transition:opacity .18s}
+#toTop.show{opacity:1;pointer-events:auto}
+.md-tools{display:flex;gap:6px;justify-content:flex-end;margin:0 0 4px}
+@media (max-width:900px){.reader{grid-template-columns:1fr}.reader-list{position:static;flex-direction:row;overflow:auto}.reader-item{min-width:200px}.reader-frame{height:70vh}}
 </style>
 </head>
 <body>
@@ -394,6 +414,7 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New R
     <span>搜索 notebook、数据、文档…</span><kbd>Ctrl K</kbd>
   </button>
   <div class="top-actions">
+    <button class="icon-btn" id="focusBtn" aria-label="切换专注模式" title="专注模式（隐藏侧栏）">⛶</button>
     <button class="icon-btn" id="themeBtn" aria-label="切换深浅色">◐</button>
     <a class="btn ghost" id="repoLink" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
   </div>
@@ -405,6 +426,7 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New R
   </aside>
   <main id="main" tabindex="-1"></main>
 </div>
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
 
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
@@ -439,7 +461,7 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New R
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>const DATA = {"generated":"2026-11-28 11:38","repo":{"name":"18-机器学习与统计方法","url":"https://github.com/yohoten/ML-stat-methods","sizeMB":387.7,"counts":{"notebooks":13,"data":5,"docs":57,"ppts":10,"manual":67,"modelit":8,"textbook":19,"modules":5}},"modules":[{"name":"未分类","count":6},{"name":"回归","count":4},{"name":"分类","count":1},{"name":"基础","count":1},{"name":"综合","count":1}],"notebooks":[{"num":0,"title":"机器学习课程笔记","file":"00.机器学习课程笔记.ipynb","path":"notebooks/00.机器学习课程笔记.ipynb","module":"基础","deps":[],"code":5,"unexec":0,"data":[],"sections":[{"level":3,"text":"Machine Learning"}],"summary":"","size":945.5},{"num":1,"title":"人工智能三大概念","file":"01.机器学习概述.ipynb","path":"notebooks/01.机器学习概述.ipynb","module":"未分类","deps":[],"code":0,"unexec":0,"data":[],"sections":[{"level":2,"text":"人工智能（AI）"},{"level":2,"text":"机器学习（ML）"},{"level":2,"text":"深度学习（DL）"},{"level":2,"text":"有监督学习（Supervised Learning）"},{"level":3,"text":"定义"},{"level":3,"text":"如何预测"},{"level":2,"text":"无监督学习（Unsupervised Learning）"},{"level":3,"text":"定义"},{"level":2,"text":"半监督学习（Semi-supervised Learning）"},{"level":3,"text":"工作原理"},{"level":3,"text":"**（纯）半监督学习**"},{"level":3,"text":"直推学习"},{"level":2,"text":"强化学习（Reinforcement Learning）"},{"level":3,"text":"基本原理"},{"level":2,"text":"获取数据"},{"level":2,"text":"数据基本处理"},{"level":2,"text":"特征工程（Feature Engineering）"},{"level":2,"text":"模型训练（机器学习）"},{"level":2,"text":"模型评估"},{"level":2,"text":"基于Python的scikit-learn库"},{"level":2,"text":"环境安装"}],"summary":"","size":6.7},{"num":2,"title":"简单线性回归","file":"02.简单线性回归.ipynb","path":"notebooks/02.简单线性回归.ipynb","module":"回归","deps":[],"code":21,"unexec":0,"data":["population_benefit_data.csv"],"sections":[{"level":2,"text":"使用梯度下降来实现线性回归，从而最小化代价函数"},{"level":2,"text":"初始化变量"},{"level":2,"text":"检验初始化 `特征变量X` `目标变量` 形状是否正确"},{"level":2,"text":"初始化代价函数 w"},{"level":2,"text":"检验所有初始化维度"},{"level":2,"text":"初始化代价函数"},{"level":2,"text":"批量梯度下降算法"},{"level":2,"text":"初始化附加变量-学习速率α和要执行的迭代次数"},{"level":2,"text":"执行梯度下降算法，使得参数θ适合于训练集"},{"level":2,"text":"检验权重向量"},{"level":2,"text":"使用拟合的参数 w 计算训练模型的代价函数（误差）"},{"level":2,"text":"绘制线性模型以及数据，可视化拟合结果"},{"level":2,"text":"可视化模型训练的损失随训练Epoch的变化"}],"summary":"","size":148.1},{"num":3,"title":"多元线性回归","file":"03.多元线性回归.ipynb","path":"notebooks/03.多元线性回归.ipynb","module":"回归","deps":[],"code":19,"unexec":0,"data":["housing_price.csv"],"sections":[{"level":2,"text":"数据标准化"},{"level":2,"text":"确定训练数据X 和 目标变量y"},{"level":2,"text":"初始化 `特征变量X` `目标变量y` `权重w`"},{"level":2,"text":"构建代价函数"},{"level":2,"text":"构建小批量梯度下降算法"},{"level":2,"text":"初始化附加变量-学习率α和要执行的迭代次数"},{"level":2,"text":"执行梯度下降算法，使得参数θ适合于训练集"},{"level":2,"text":"获得权重向量"},{"level":2,"text":"可视化模型训练损失随训练的Epoch变化"}],"summary":"","size":64.9},{"num":4,"title":"KNN算法（K-近邻算法）","file":"04.K近邻算法.ipynb","path":"notebooks/04.K近邻算法.ipynb","module":"分类","deps":[],"code":15,"unexec":0,"data":["handwritten_digits.csv","handwritten_digits.csv，请按 data/README.md 准备数据","demo.png","demo.png，跳过手写图片预测"],"sections":[{"level":2,"text":"样本相似性"},{"level":2,"text":"K值选择"},{"level":3,"text":"K值过小"},{"level":3,"text":"K值过大"},{"level":3,"text":"如何对K超参数进行调优"},{"level":2,"text":"分类流程"},{"level":2,"text":"回归流程"},{"level":2,"text":"K-近邻算法分类代码实现"},{"level":2,"text":"K-近邻算法回归代码实现"},{"level":2,"text":"欧几里得距离（Euclidean Distance）"},{"level":2,"text":"曼哈顿距离（Manhattan Distance）"},{"level":2,"text":"切比雪夫距离（Chebyshev Distance）"},{"level":2,"text":"闵可夫斯基距离（Minkowski Distance）"},{"level":2,"text":"为什么做归一化和标准化？"},{"level":2,"text":"数据归一化"},{"level":3,"text":"定义"},{"level":3,"text":"弊端"},{"level":3,"text":"数据归一化API"},{"level":2,"text":"数据标准化"},{"level":3,"text":"定义"},{"level":3,"text":"正态分布"},{"level":3,"text":"方差和标准差"},{"level":3,"text":"应用场景"},{"level":3,"text":"数据标准化API"},{"level":2,"text":"交叉验证"},{"level":3,"text":"交叉验证法原理：将数据集划分为cv=4份"},{"level":2,"text":"网格搜索"},{"level":3,"text":"为什么需要网格搜索？"},{"level":3,"text":"作用"},{"level":3,"text":"**网格搜索 + 交叉验证的强力组合 (模型选择和调优)**"},{"level":2,"text":"交叉验证网格搜索API"},{"level":3,"text":"案例：鸢尾花分类"},{"level":2,"text":"显示图像"},{"level":2,"text":"训练模型"},{"level":2,"text":"模型测试"},{"level":2,"text":"扩展：忽略警告"}],"summary":"","size":33.1},{"num":5,"title":"逻辑回归-测试代码","file":"05.逻辑回归.ipynb","path":"notebooks/05.逻辑回归.ipynb","module":"回归","deps":[],"code":19,"unexec":0,"data":["examination_admitted_data.csv"],"sections":[{"level":2,"text":"1. 导包"},{"level":2,"text":"2. 检查数据"},{"level":2,"text":"3. 可视化原始数据"},{"level":2,"text":"4. Sigmoid函数"},{"level":2,"text":"5.代价函数"},{"level":2,"text":"6. 添加辅助项并检查初始化数据"},{"level":2,"text":"7.计算初始化代价函数值（w为0）"},{"level":2,"text":"8.梯度下降 - 批量梯度下降"},{"level":2,"text":"9.预测函数"}],"summary":"","size":91.0},{"num":6,"title":"贷款违约预测","file":"06.贷款违约预测.ipynb","path":"notebooks/06.贷款违约预测.ipynb","module":"综合","deps":[],"code":43,"unexec":0,"data":["loan_train.csv","loan_test.csv"],"sections":[{"level":3,"text":"About dataset"},{"level":3,"text":"Load Data From CSV File"},{"level":3,"text":"Convert to date time object"},{"level":2,"text":"Data visualization and pre-processing"},{"level":2,"text":"Pre-processing:  Feature selection/extraction"},{"level":3,"text":"Lets look at the day of the week people get the loan"},{"level":2,"text":"Convert Categorical features to numerical values"},{"level":2,"text":"One Hot Encoding"},{"level":3,"text":"Feature selection"},{"level":2,"text":"Normalize Data"},{"level":2,"text":"Classification"},{"level":2,"text":"Import Evaluation Metrices"},{"level":2,"text":"Split Training Data"},{"level":2,"text":"K Nearest Neighbor(KNN)"},{"level":2,"text":"Decision Tree"},{"level":2,"text":"Support Vector Machine"},{"level":2,"text":"Logistic Regression"},{"level":2,"text":"Model Evaluation using Test set"},{"level":3,"text":"Load Test set for evaluation"},{"level":2,"text":"Report"},{"level":2,"text":"Want to learn more?"},{"level":3,"text":"Thanks for completing this lesson!"}],"summary":"","size":96.1},{"num":7,"title":"简单线性回归","file":"07.IBM简单线性回归.ipynb","path":"notebooks/07.IBM简单线性回归.ipynb","module":"回归","deps":[],"code":14,"unexec":14,"data":[],"sections":[{"level":2,"text":"关于本 notebook"},{"level":2,"text":"导入所需的库"},{"level":2,"text":"下载数据"},{"level":2,"text":"了解数据"},{"level":3,"text":"`FuelConsumption.csv`"},{"level":2,"text":"读入数据"},{"level":2,"text":"数据探索"},{"level":2,"text":"练习"},{"level":2,"text":"创建训练集与测试集"},{"level":2,"text":"简单回归模型"},{"level":3,"text":"训练数据的分布"},{"level":3,"text":"建模"},{"level":3,"text":"绘制结果"},{"level":3,"text":"评估"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":16.3},{"num":8,"title":"支持向量机（SVM）","file":"08.IBM支持向量机分类.ipynb","path":"notebooks/08.IBM支持向量机分类.ipynb","module":"未分类","deps":[],"code":17,"unexec":0,"data":[],"sections":[{"level":2,"text":"载入细胞数据"},{"level":3,"text":"从 CSV 文件载入数据"},{"level":2,"text":"数据预处理与特征选择"},{"level":2,"text":"训练集与测试集"},{"level":2,"text":"建模（使用 Scikit-learn 的 SVM）"},{"level":2,"text":"评估"},{"level":2,"text":"练习"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":48.5},{"num":9,"title":"K-Means 聚类","file":"09.IBM客户分群.ipynb","path":"notebooks/09.IBM客户分群.ipynb","module":"未分类","deps":[],"code":19,"unexec":19,"data":[],"sections":[{"level":2,"text":"简介"},{"level":2,"text":"导入库"},{"level":2,"text":"对随机生成的数据集运行 k-Means"},{"level":2,"text":"设置 K-Means"},{"level":2,"text":"绘制可视化图"},{"level":2,"text":"练习"},{"level":2,"text":"用 K-Means 做客户分群"},{"level":2,"text":"从 CSV 文件载入数据"},{"level":2,"text":"预处理"},{"level":3,"text":"按标准差归一化"},{"level":2,"text":"建模"},{"level":2,"text":"结果解读"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":22.3},{"num":10,"title":"基于密度的聚类（DBSCAN）","file":"10.IBM密度聚类.ipynb","path":"notebooks/10.IBM密度聚类.ipynb","module":"未分类","deps":[],"code":20,"unexec":1,"data":[],"sections":[{"level":2,"text":"生成数据"},{"level":2,"text":"建模"},{"level":2,"text":"区分离群点"},{"level":2,"text":"数据可视化"},{"level":2,"text":"练习"},{"level":2,"text":"使用 DBSCAN 与 scikit-learn 对气象站聚类"},{"level":3,"text":"数据集说明"},{"level":3,"text":"1. 下载数据"},{"level":3,"text":"2. 载入数据集"},{"level":3,"text":"3. 数据清洗"},{"level":3,"text":"4. 可视化"},{"level":3,"text":"5. 按位置（经度与纬度）对气象站聚类"},{"level":3,"text":"6. 按位置可视化聚类结果"},{"level":3,"text":"7. 按位置及平均、最高、最低气温聚类"},{"level":3,"text":"8. 按位置与气温可视化聚类结果"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":1456.1},{"num":11,"title":"基于内容的过滤（Content-Based Filtering）","file":"11.IBM内容推荐.ipynb","path":"notebooks/11.IBM内容推荐.ipynb","module":"未分类","deps":[],"code":19,"unexec":0,"data":[],"sections":[{"level":2,"text":"目录"},{"level":2,"text":"获取数据"},{"level":2,"text":"预处理"},{"level":2,"text":"基于内容的推荐系统"},{"level":3,"text":"为目标用户添加 movieId"},{"level":2,"text":"基于内容过滤的优缺点"},{"level":3,"text":"优点"},{"level":3,"text":"缺点"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":75.5},{"num":12,"title":"协同过滤（Collaborative Filtering）","file":"12.IBM协同过滤推荐.ipynb","path":"notebooks/12.IBM协同过滤推荐.ipynb","module":"未分类","deps":[],"code":29,"unexec":0,"data":[],"sections":[{"level":2,"text":"目录"},{"level":2,"text":"获取数据"},{"level":2,"text":"预处理"},{"level":2,"text":"协同过滤"},{"level":3,"text":"为目标用户添加 movieId"},{"level":3,"text":"看过相同电影的用户"},{"level":3,"text":"用户与目标用户的相似度"},{"level":3,"text":"与目标用户最相似的前 x 位用户"},{"level":3,"text":"选中用户对所有电影的评分"},{"level":2,"text":"协同过滤的优缺点"},{"level":3,"text":"优点"},{"level":3,"text":"缺点"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":76.5}],"data":[{"name":"demo.png","path":"data/demo.png","key":"demo.png","kind":"root","size":0.1,"usedBy":[4]},{"name":"examination_admitted_data.csv","path":"data/examination_admitted_data.csv","key":"examination_admitted_data.csv","kind":"root","size":3.8,"usedBy":[5]},{"name":"handwritten_digits.csv","path":"data/handwritten_digits.csv","key":"handwritten_digits.csv","kind":"root","size":260.8,"usedBy":[4]},{"name":"housing_price.csv","path":"data/housing_price.csv","key":"housing_price.csv","kind":"root","size":0.7,"usedBy":[3]},{"name":"population_benefit_data.csv","path":"data/population_benefit_data.csv","key":"population_benefit_data.csv","kind":"root","size":1.4,"usedBy":[2]}],"docs":[{"file":"01_认识机器学习.md","path":"docs/01-机器学习基础/01_认识机器学习.md","chapter":"01-笔记","topic":"01_认识机器学习","size":15.9},{"file":"02_机器学习算法分类.md","path":"docs/01-机器学习基础/02_机器学习算法分类.md","chapter":"01-笔记","topic":"02_机器学习算法分类","size":17.7},{"file":"03_数据集构建.md","path":"docs/01-机器学习基础/03_数据集构建.md","chapter":"01-笔记","topic":"03_数据集构建","size":42.8},{"file":"04_模型训练.md","path":"docs/01-机器学习基础/04_模型训练.md","chapter":"01-笔记","topic":"04_模型训练","size":60.3},{"file":"05_模型评估.md","path":"docs/01-机器学习基础/05_模型评估.md","chapter":"01-笔记","topic":"05_模型评估","size":47.1},{"file":"06_模型调优.md","path":"docs/01-机器学习基础/06_模型调优.md","chapter":"01-笔记","topic":"06_模型调优","size":20.5},{"file":"07_开发环境搭建.md","path":"docs/01-机器学习基础/07_开发环境搭建.md","chapter":"01-笔记","topic":"07_开发环境搭建","size":25.5},{"file":"08_机器学习常用术语.md","path":"docs/01-机器学习基础/08_机器学习常用术语.md","chapter":"01-笔记","topic":"08_机器学习常用术语","size":21.2},{"file":"09_正则化.md","path":"docs/01-机器学习基础/09_正则化.md","chapter":"01-笔记","topic":"09_正则化","size":11.2},{"file":"10_梯度下降.md","path":"docs/01-机器学习基础/10_梯度下降.md","chapter":"01-笔记","topic":"10_梯度下降","size":3.7},{"file":"11_线性回归.md","path":"docs/01-机器学习基础/11_线性回归.md","chapter":"01-笔记","topic":"11_线性回归","size":8.3},{"file":"12_逻辑回归.md","path":"docs/01-机器学习基础/12_逻辑回归.md","chapter":"01-笔记","topic":"12_逻辑回归","size":4.0},{"file":"13_Sigmoid函数.md","path":"docs/01-机器学习基础/13_Sigmoid函数.md","chapter":"01-笔记","topic":"13_Sigmoid函数","size":2.9},{"file":"14_逻辑回归求解.md","path":"docs/01-机器学习基础/14_逻辑回归求解.md","chapter":"01-笔记","topic":"14_逻辑回归求解","size":9.1},{"file":"15_KNN算法.md","path":"docs/01-机器学习基础/15_KNN算法.md","chapter":"01-笔记","topic":"15_KNN算法","size":22.0},{"file":"16_闵可夫斯基距离与切比雪夫距离.md","path":"docs/01-机器学习基础/16_闵可夫斯基距离与切比雪夫距离.md","chapter":"01-笔记","topic":"16_闵可夫斯基距离与切比雪夫距离","size":3.2},{"file":"17_KNN鸢尾花案例.md","path":"docs/01-机器学习基础/17_KNN鸢尾花案例.md","chapter":"01-笔记","topic":"17_KNN鸢尾花案例","size":5.6},{"file":"18_模型拟合.md","path":"docs/01-机器学习基础/18_模型拟合.md","chapter":"01-笔记","topic":"18_模型拟合","size":1.1},{"file":"19_数据.md","path":"docs/01-机器学习基础/19_数据.md","chapter":"01-笔记","topic":"19_数据","size":1.0},{"file":"20_算法.md","path":"docs/01-机器学习基础/20_算法.md","chapter":"01-笔记","topic":"20_算法","size":0.5},{"file":"21_特征工程的步骤.md","path":"docs/01-机器学习基础/21_特征工程的步骤.md","chapter":"01-笔记","topic":"21_特征工程的步骤","size":1.1},{"file":"01_practical_ml_li_mu.md","path":"docs/02-深度学习入门/01_practical_ml_li_mu.md","chapter":"02-笔记","topic":"01_practical_ml_li_mu","size":9.0},{"file":"02_supervised_unsupervised_linear_regression.md","path":"docs/02-深度学习入门/02_supervised_unsupervised_linear_regression.md","chapter":"02-笔记","topic":"02_supervised_unsupervised_linear_regression","size":5.5},{"file":"03_learning_rate_feature_engineering_logistic.md","path":"docs/02-深度学习入门/03_learning_rate_feature_engineering_logistic.md","chapter":"02-笔记","topic":"03_learning_rate_feature_engineering_logistic","size":3.8},{"file":"01-模型评估与选择.html","path":"docs/01-机器学习基础/01-模型评估与选择.html","chapter":"01-讲义","topic":"01-模型评估与选择","size":46.4},{"file":"02-线性模型（linear model）.html","path":"docs/01-机器学习基础/02-线性模型（linear model）.html","chapter":"01-讲义","topic":"02-线性模型（linear model）","size":28.5},{"file":"03-决策树（decision tree）.html","path":"docs/01-机器学习基础/03-决策树（decision tree）.html","chapter":"01-讲义","topic":"03-决策树（decision tree）","size":34.0},{"file":"04-神经网络（neural network）.html","path":"docs/01-机器学习基础/04-神经网络（neural network）.html","chapter":"01-讲义","topic":"04-神经网络（neural network）","size":36.6},{"file":"05-支持向量机（SVM）.html","path":"docs/01-机器学习基础/05-支持向量机（SVM）.html","chapter":"01-讲义","topic":"05-支持向量机（SVM）","size":28.1},{"file":"06-贝叶斯分类器（bayes）.html","path":"docs/01-机器学习基础/06-贝叶斯分类器（bayes）.html","chapter":"01-讲义","topic":"06-贝叶斯分类器（bayes）","size":22.4},{"file":"07-集成学习（ensemble learning）.html","path":"docs/01-机器学习基础/07-集成学习（ensemble learning）.html","chapter":"01-讲义","topic":"07-集成学习（ensemble learning）","size":39.3},{"file":"08-聚类（clustering）.html","path":"docs/01-机器学习基础/08-聚类（clustering）.html","chapter":"01-讲义","topic":"08-聚类（clustering）","size":27.0},{"file":"11-模型评估与选择.pdf","path":"docs/01-机器学习基础/11-模型评估与选择.pdf","chapter":"01-教材","topic":"11-模型评估与选择","size":3880.7},{"file":"12-Liner model线性模型.pdf","path":"docs/01-机器学习基础/12-Liner model线性模型.pdf","chapter":"01-教材","topic":"12-Liner model线性模型","size":2668.2},{"file":"13-决策树.pdf","path":"docs/01-机器学习基础/13-决策树.pdf","chapter":"01-教材","topic":"13-决策树","size":5661.5},{"file":"14-神经网络.pdf","path":"docs/01-机器学习基础/14-神经网络.pdf","chapter":"01-教材","topic":"14-神经网络","size":3443.0},{"file":"15-SVM支持向量机.pdf","path":"docs/01-机器学习基础/15-SVM支持向量机.pdf","chapter":"01-教材","topic":"15-SVM支持向量机","size":3784.3},{"file":"16-Bayes贝叶斯分类器.pdf","path":"docs/01-机器学习基础/16-Bayes贝叶斯分类器.pdf","chapter":"01-教材","topic":"16-Bayes贝叶斯分类器","size":2337.0},{"file":"17-Ensemble Learning集成学习.pdf","path":"docs/01-机器学习基础/17-Ensemble Learning集成学习.pdf","chapter":"01-教材","topic":"17-Ensemble Learning集成学习","size":4431.0},{"file":"18-Cluster聚类.pdf","path":"docs/01-机器学习基础/18-Cluster聚类.pdf","chapter":"01-教材","topic":"18-Cluster聚类","size":3603.5},{"file":"21-K近邻算法KNN.pdf","path":"docs/01-机器学习基础/21-K近邻算法KNN.pdf","chapter":"01-教材","topic":"21-K近邻算法KNN","size":1028.2},{"file":"22-朴素贝叶斯分类器.pdf","path":"docs/01-机器学习基础/22-朴素贝叶斯分类器.pdf","chapter":"01-教材","topic":"22-朴素贝叶斯分类器","size":3137.5},{"file":"23-线性回归-多元.pdf","path":"docs/01-机器学习基础/23-线性回归-多元.pdf","chapter":"01-教材","topic":"23-线性回归-多元","size":1585.0},{"file":"24-线性回归推导-复杂度.pdf","path":"docs/01-机器学习基础/24-线性回归推导-复杂度.pdf","chapter":"01-教材","topic":"24-线性回归推导-复杂度","size":1896.5},{"file":"25-逻辑回归推导-正则化.pdf","path":"docs/01-机器学习基础/25-逻辑回归推导-正则化.pdf","chapter":"01-教材","topic":"25-逻辑回归推导-正则化","size":2510.2},{"file":"26-从SVD到PCA-复杂度.pdf","path":"docs/01-机器学习基础/26-从SVD到PCA-复杂度.pdf","chapter":"01-教材","topic":"26-从SVD到PCA-复杂度","size":3237.8},{"file":"27-K-means-聚类算法.pdf","path":"docs/01-机器学习基础/27-K-means-聚类算法.pdf","chapter":"01-教材","topic":"27-K-means-聚类算法","size":2795.3},{"file":"28-广义线性模型-方差分析.pdf","path":"docs/01-机器学习基础/28-广义线性模型-方差分析.pdf","chapter":"01-教材","topic":"28-广义线性模型-方差分析","size":3780.3},{"file":"29-Bagging-随机森林.pdf","path":"docs/01-机器学习基础/29-Bagging-随机森林.pdf","chapter":"01-教材","topic":"29-Bagging-随机森林","size":2215.9},{"file":"30-Boosting-Adaboost.pdf","path":"docs/01-机器学习基础/30-Boosting-Adaboost.pdf","chapter":"01-教材","topic":"30-Boosting-Adaboost","size":2877.8},{"file":"31-Boosting-GBDT.pdf","path":"docs/01-机器学习基础/31-Boosting-GBDT.pdf","chapter":"01-教材","topic":"31-Boosting-GBDT","size":3722.3},{"file":"32-Boosting-XGBoost.pdf","path":"docs/01-机器学习基础/32-Boosting-XGBoost.pdf","chapter":"01-教材","topic":"32-Boosting-XGBoost","size":2812.2},{"file":"33-Tree-决策树模型.pdf","path":"docs/01-机器学习基础/33-Tree-决策树模型.pdf","chapter":"01-教材","topic":"33-Tree-决策树模型","size":2827.9},{"file":"34-支持向量机推导-复杂度.pdf","path":"docs/01-机器学习基础/34-支持向量机推导-复杂度.pdf","chapter":"01-教材","topic":"34-支持向量机推导-复杂度","size":3344.6},{"file":"35-PageRank算法.pdf","path":"docs/01-机器学习基础/35-PageRank算法.pdf","chapter":"01-教材","topic":"35-PageRank算法","size":1255.2},{"file":"36-t-SNE-数据降维.pdf","path":"docs/01-机器学习基础/36-t-SNE-数据降维.pdf","chapter":"01-教材","topic":"36-t-SNE-数据降维","size":2728.3},{"file":"37-实用机器学习笔记.pdf","path":"docs/01-机器学习基础/37-实用机器学习笔记.pdf","chapter":"01-教材","topic":"37-实用机器学习笔记","size":3759.3}],"ppts":[{"file":"01_decision_tree","path":"projects/01_decision_tree","chapter":"01","topic":"decision tree","size":6027.0},{"file":"02_kmeans","path":"projects/02_kmeans","chapter":"02","topic":"kmeans","size":454.2},{"file":"03_SVM","path":"projects/03_SVM","chapter":"03","topic":"SVM","size":733.0},{"file":"04_apriori","path":"projects/04_apriori","chapter":"04","topic":"apriori","size":8224.7},{"file":"05_EM","path":"projects/05_EM","chapter":"05","topic":"EM","size":7822.3},{"file":"06_pagerank","path":"projects/06_pagerank","chapter":"06","topic":"pagerank","size":960.8},{"file":"07_AdaBoost","path":"projects/07_AdaBoost","chapter":"07","topic":"AdaBoost","size":10343.6},{"file":"08_KNN","path":"projects/08_KNN","chapter":"08","topic":"KNN","size":4941.4},{"file":"09_naive_bayes","path":"projects/09_naive_bayes","chapter":"09","topic":"naive bayes","size":8259.9},{"file":"10_cart","path":"projects/10_cart","chapter":"10","topic":"cart","size":2842.5}],"manual":{"files":67,"sizeMB":1.4,"categories":[{"name":"libsvm-3.12","files":67,"size":1.37}]},"modelit":{"files":8,"cases":[{"name":"P01_机器学习十大经典算法及其工业应用","files":1,"size":14.25,"note":"教材 PDF：本地保留，不随仓库发布（.gitignore）","published":false},{"name":"P02_神经网络与深度学习-第二版（蒲公英书）邱锡鹏-机械工业出版社","files":1,"size":7.24,"note":"教材 PDF：本地保留，不随仓库发布（.gitignore）","published":false},{"name":"P03_李航-统计学习方法-第二版","files":1,"size":56.45,"note":"教材 PDF：本地保留，不随仓库发布（.gitignore）","published":false},{"name":"P04_数据结构（C语言版）.严蔚敏-清华大学出版社","files":1,"size":39.65,"note":"教材 PDF：本地保留，不随仓库发布（.gitignore）","published":false},{"name":"P05_大模型与智能体-邱锡鹏-人民邮电出版社·2026","files":1,"size":4.03,"note":"教材 PDF：本地保留，不随仓库发布（.gitignore）","published":false},{"name":"P06_神经网络与深度学习：案例与实践-实践篇（第二版）-邱锡鹏·机械工业出版社","files":1,"size":4.19,"note":"教材 PDF：本地保留，不随仓库发布（.gitignore）","published":false},{"name":"P07_神经网络与深度学习（通识版）邱锡鹏-机械工业出版社","files":1,"size":5.1,"note":"教材 PDF：本地保留，不随仓库发布（.gitignore）","published":false},{"name":"P08_Machine-Learning-Notes-Chris-Albon","files":1,"size":30.73,"note":"教材 PDF：本地保留，不随仓库发布（.gitignore）","published":false}],"localOnly":true,"sizeMB":161.6},"checks":{"error":2,"baseline":2,"outside":0,"warn":19,"info":8,"ok":true}};</script>
+<script>const DATA = {"generated":"2026-11-28 11:54","repo":{"name":"18-机器学习与统计方法","url":"https://github.com/yohoten/ML-stat-methods","sizeMB":387.7,"counts":{"notebooks":13,"data":5,"docs":57,"ppts":10,"manual":67,"modelit":8,"textbook":19,"modules":5}},"modules":[{"name":"未分类","count":6},{"name":"回归","count":4},{"name":"分类","count":1},{"name":"基础","count":1},{"name":"综合","count":1}],"notebooks":[{"num":0,"title":"机器学习课程笔记","file":"00.机器学习课程笔记.ipynb","path":"notebooks/00.机器学习课程笔记.ipynb","module":"基础","deps":[],"code":5,"unexec":0,"data":[],"sections":[{"level":3,"text":"Machine Learning"}],"summary":"","size":945.5},{"num":1,"title":"人工智能三大概念","file":"01.机器学习概述.ipynb","path":"notebooks/01.机器学习概述.ipynb","module":"未分类","deps":[],"code":0,"unexec":0,"data":[],"sections":[{"level":2,"text":"人工智能（AI）"},{"level":2,"text":"机器学习（ML）"},{"level":2,"text":"深度学习（DL）"},{"level":2,"text":"有监督学习（Supervised Learning）"},{"level":3,"text":"定义"},{"level":3,"text":"如何预测"},{"level":2,"text":"无监督学习（Unsupervised Learning）"},{"level":3,"text":"定义"},{"level":2,"text":"半监督学习（Semi-supervised Learning）"},{"level":3,"text":"工作原理"},{"level":3,"text":"**（纯）半监督学习**"},{"level":3,"text":"直推学习"},{"level":2,"text":"强化学习（Reinforcement Learning）"},{"level":3,"text":"基本原理"},{"level":2,"text":"获取数据"},{"level":2,"text":"数据基本处理"},{"level":2,"text":"特征工程（Feature Engineering）"},{"level":2,"text":"模型训练（机器学习）"},{"level":2,"text":"模型评估"},{"level":2,"text":"基于Python的scikit-learn库"},{"level":2,"text":"环境安装"}],"summary":"","size":6.7},{"num":2,"title":"简单线性回归","file":"02.简单线性回归.ipynb","path":"notebooks/02.简单线性回归.ipynb","module":"回归","deps":[],"code":21,"unexec":0,"data":["population_benefit_data.csv"],"sections":[{"level":2,"text":"使用梯度下降来实现线性回归，从而最小化代价函数"},{"level":2,"text":"初始化变量"},{"level":2,"text":"检验初始化 `特征变量X` `目标变量` 形状是否正确"},{"level":2,"text":"初始化代价函数 w"},{"level":2,"text":"检验所有初始化维度"},{"level":2,"text":"初始化代价函数"},{"level":2,"text":"批量梯度下降算法"},{"level":2,"text":"初始化附加变量-学习速率α和要执行的迭代次数"},{"level":2,"text":"执行梯度下降算法，使得参数θ适合于训练集"},{"level":2,"text":"检验权重向量"},{"level":2,"text":"使用拟合的参数 w 计算训练模型的代价函数（误差）"},{"level":2,"text":"绘制线性模型以及数据，可视化拟合结果"},{"level":2,"text":"可视化模型训练的损失随训练Epoch的变化"}],"summary":"","size":148.1},{"num":3,"title":"多元线性回归","file":"03.多元线性回归.ipynb","path":"notebooks/03.多元线性回归.ipynb","module":"回归","deps":[],"code":19,"unexec":0,"data":["housing_price.csv"],"sections":[{"level":2,"text":"数据标准化"},{"level":2,"text":"确定训练数据X 和 目标变量y"},{"level":2,"text":"初始化 `特征变量X` `目标变量y` `权重w`"},{"level":2,"text":"构建代价函数"},{"level":2,"text":"构建小批量梯度下降算法"},{"level":2,"text":"初始化附加变量-学习率α和要执行的迭代次数"},{"level":2,"text":"执行梯度下降算法，使得参数θ适合于训练集"},{"level":2,"text":"获得权重向量"},{"level":2,"text":"可视化模型训练损失随训练的Epoch变化"}],"summary":"","size":64.9},{"num":4,"title":"KNN算法（K-近邻算法）","file":"04.K近邻算法.ipynb","path":"notebooks/04.K近邻算法.ipynb","module":"分类","deps":[],"code":15,"unexec":0,"data":["handwritten_digits.csv","handwritten_digits.csv，请按 data/README.md 准备数据","demo.png","demo.png，跳过手写图片预测"],"sections":[{"level":2,"text":"样本相似性"},{"level":2,"text":"K值选择"},{"level":3,"text":"K值过小"},{"level":3,"text":"K值过大"},{"level":3,"text":"如何对K超参数进行调优"},{"level":2,"text":"分类流程"},{"level":2,"text":"回归流程"},{"level":2,"text":"K-近邻算法分类代码实现"},{"level":2,"text":"K-近邻算法回归代码实现"},{"level":2,"text":"欧几里得距离（Euclidean Distance）"},{"level":2,"text":"曼哈顿距离（Manhattan Distance）"},{"level":2,"text":"切比雪夫距离（Chebyshev Distance）"},{"level":2,"text":"闵可夫斯基距离（Minkowski Distance）"},{"level":2,"text":"为什么做归一化和标准化？"},{"level":2,"text":"数据归一化"},{"level":3,"text":"定义"},{"level":3,"text":"弊端"},{"level":3,"text":"数据归一化API"},{"level":2,"text":"数据标准化"},{"level":3,"text":"定义"},{"level":3,"text":"正态分布"},{"level":3,"text":"方差和标准差"},{"level":3,"text":"应用场景"},{"level":3,"text":"数据标准化API"},{"level":2,"text":"交叉验证"},{"level":3,"text":"交叉验证法原理：将数据集划分为cv=4份"},{"level":2,"text":"网格搜索"},{"level":3,"text":"为什么需要网格搜索？"},{"level":3,"text":"作用"},{"level":3,"text":"**网格搜索 + 交叉验证的强力组合 (模型选择和调优)**"},{"level":2,"text":"交叉验证网格搜索API"},{"level":3,"text":"案例：鸢尾花分类"},{"level":2,"text":"显示图像"},{"level":2,"text":"训练模型"},{"level":2,"text":"模型测试"},{"level":2,"text":"扩展：忽略警告"}],"summary":"","size":33.1},{"num":5,"title":"逻辑回归-测试代码","file":"05.逻辑回归.ipynb","path":"notebooks/05.逻辑回归.ipynb","module":"回归","deps":[],"code":19,"unexec":0,"data":["examination_admitted_data.csv"],"sections":[{"level":2,"text":"1. 导包"},{"level":2,"text":"2. 检查数据"},{"level":2,"text":"3. 可视化原始数据"},{"level":2,"text":"4. Sigmoid函数"},{"level":2,"text":"5.代价函数"},{"level":2,"text":"6. 添加辅助项并检查初始化数据"},{"level":2,"text":"7.计算初始化代价函数值（w为0）"},{"level":2,"text":"8.梯度下降 - 批量梯度下降"},{"level":2,"text":"9.预测函数"}],"summary":"","size":91.0},{"num":6,"title":"贷款违约预测","file":"06.贷款违约预测.ipynb","path":"notebooks/06.贷款违约预测.ipynb","module":"综合","deps":[],"code":43,"unexec":0,"data":["loan_train.csv","loan_test.csv"],"sections":[{"level":3,"text":"About dataset"},{"level":3,"text":"Load Data From CSV File"},{"level":3,"text":"Convert to date time object"},{"level":2,"text":"Data visualization and pre-processing"},{"level":2,"text":"Pre-processing:  Feature selection/extraction"},{"level":3,"text":"Lets look at the day of the week people get the loan"},{"level":2,"text":"Convert Categorical features to numerical values"},{"level":2,"text":"One Hot Encoding"},{"level":3,"text":"Feature selection"},{"level":2,"text":"Normalize Data"},{"level":2,"text":"Classification"},{"level":2,"text":"Import Evaluation Metrices"},{"level":2,"text":"Split Training Data"},{"level":2,"text":"K Nearest Neighbor(KNN)"},{"level":2,"text":"Decision Tree"},{"level":2,"text":"Support Vector Machine"},{"level":2,"text":"Logistic Regression"},{"level":2,"text":"Model Evaluation using Test set"},{"level":3,"text":"Load Test set for evaluation"},{"level":2,"text":"Report"},{"level":2,"text":"Want to learn more?"},{"level":3,"text":"Thanks for completing this lesson!"}],"summary":"","size":96.1},{"num":7,"title":"简单线性回归","file":"07.IBM简单线性回归.ipynb","path":"notebooks/07.IBM简单线性回归.ipynb","module":"回归","deps":[],"code":14,"unexec":14,"data":[],"sections":[{"level":2,"text":"关于本 notebook"},{"level":2,"text":"导入所需的库"},{"level":2,"text":"下载数据"},{"level":2,"text":"了解数据"},{"level":3,"text":"`FuelConsumption.csv`"},{"level":2,"text":"读入数据"},{"level":2,"text":"数据探索"},{"level":2,"text":"练习"},{"level":2,"text":"创建训练集与测试集"},{"level":2,"text":"简单回归模型"},{"level":3,"text":"训练数据的分布"},{"level":3,"text":"建模"},{"level":3,"text":"绘制结果"},{"level":3,"text":"评估"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":16.3},{"num":8,"title":"支持向量机（SVM）","file":"08.IBM支持向量机分类.ipynb","path":"notebooks/08.IBM支持向量机分类.ipynb","module":"未分类","deps":[],"code":17,"unexec":0,"data":[],"sections":[{"level":2,"text":"载入细胞数据"},{"level":3,"text":"从 CSV 文件载入数据"},{"level":2,"text":"数据预处理与特征选择"},{"level":2,"text":"训练集与测试集"},{"level":2,"text":"建模（使用 Scikit-learn 的 SVM）"},{"level":2,"text":"评估"},{"level":2,"text":"练习"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":48.5},{"num":9,"title":"K-Means 聚类","file":"09.IBM客户分群.ipynb","path":"notebooks/09.IBM客户分群.ipynb","module":"未分类","deps":[],"code":19,"unexec":19,"data":[],"sections":[{"level":2,"text":"简介"},{"level":2,"text":"导入库"},{"level":2,"text":"对随机生成的数据集运行 k-Means"},{"level":2,"text":"设置 K-Means"},{"level":2,"text":"绘制可视化图"},{"level":2,"text":"练习"},{"level":2,"text":"用 K-Means 做客户分群"},{"level":2,"text":"从 CSV 文件载入数据"},{"level":2,"text":"预处理"},{"level":3,"text":"按标准差归一化"},{"level":2,"text":"建模"},{"level":2,"text":"结果解读"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":22.3},{"num":10,"title":"基于密度的聚类（DBSCAN）","file":"10.IBM密度聚类.ipynb","path":"notebooks/10.IBM密度聚类.ipynb","module":"未分类","deps":[],"code":20,"unexec":1,"data":[],"sections":[{"level":2,"text":"生成数据"},{"level":2,"text":"建模"},{"level":2,"text":"区分离群点"},{"level":2,"text":"数据可视化"},{"level":2,"text":"练习"},{"level":2,"text":"使用 DBSCAN 与 scikit-learn 对气象站聚类"},{"level":3,"text":"数据集说明"},{"level":3,"text":"1. 下载数据"},{"level":3,"text":"2. 载入数据集"},{"level":3,"text":"3. 数据清洗"},{"level":3,"text":"4. 可视化"},{"level":3,"text":"5. 按位置（经度与纬度）对气象站聚类"},{"level":3,"text":"6. 按位置可视化聚类结果"},{"level":3,"text":"7. 按位置及平均、最高、最低气温聚类"},{"level":3,"text":"8. 按位置与气温可视化聚类结果"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":1456.1},{"num":11,"title":"基于内容的过滤（Content-Based Filtering）","file":"11.IBM内容推荐.ipynb","path":"notebooks/11.IBM内容推荐.ipynb","module":"未分类","deps":[],"code":19,"unexec":0,"data":[],"sections":[{"level":2,"text":"目录"},{"level":2,"text":"获取数据"},{"level":2,"text":"预处理"},{"level":2,"text":"基于内容的推荐系统"},{"level":3,"text":"为目标用户添加 movieId"},{"level":2,"text":"基于内容过滤的优缺点"},{"level":3,"text":"优点"},{"level":3,"text":"缺点"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":75.5},{"num":12,"title":"协同过滤（Collaborative Filtering）","file":"12.IBM协同过滤推荐.ipynb","path":"notebooks/12.IBM协同过滤推荐.ipynb","module":"未分类","deps":[],"code":29,"unexec":0,"data":[],"sections":[{"level":2,"text":"目录"},{"level":2,"text":"获取数据"},{"level":2,"text":"预处理"},{"level":2,"text":"协同过滤"},{"level":3,"text":"为目标用户添加 movieId"},{"level":3,"text":"看过相同电影的用户"},{"level":3,"text":"用户与目标用户的相似度"},{"level":3,"text":"与目标用户最相似的前 x 位用户"},{"level":3,"text":"选中用户对所有电影的评分"},{"level":2,"text":"协同过滤的优缺点"},{"level":3,"text":"优点"},{"level":3,"text":"缺点"},{"level":2,"text":"想进一步学习？"},{"level":3,"text":"感谢完成本课！"}],"summary":"","size":76.5}],"data":[{"name":"demo.png","path":"data/demo.png","key":"demo.png","kind":"root","size":0.1,"usedBy":[4]},{"name":"examination_admitted_data.csv","path":"data/examination_admitted_data.csv","key":"examination_admitted_data.csv","kind":"root","size":3.8,"usedBy":[5]},{"name":"handwritten_digits.csv","path":"data/handwritten_digits.csv","key":"handwritten_digits.csv","kind":"root","size":260.8,"usedBy":[4]},{"name":"housing_price.csv","path":"data/housing_price.csv","key":"housing_price.csv","kind":"root","size":0.7,"usedBy":[3]},{"name":"population_benefit_data.csv","path":"data/population_benefit_data.csv","key":"population_benefit_data.csv","kind":"root","size":1.4,"usedBy":[2]}],"docs":[{"file":"01_认识机器学习.md","path":"docs/01-机器学习基础/01_认识机器学习.md","chapter":"01-笔记","type":"笔记","topic":"01_认识机器学习","size":15.9},{"file":"02_机器学习算法分类.md","path":"docs/01-机器学习基础/02_机器学习算法分类.md","chapter":"01-笔记","type":"笔记","topic":"02_机器学习算法分类","size":17.7},{"file":"03_数据集构建.md","path":"docs/01-机器学习基础/03_数据集构建.md","chapter":"01-笔记","type":"笔记","topic":"03_数据集构建","size":42.8},{"file":"04_模型训练.md","path":"docs/01-机器学习基础/04_模型训练.md","chapter":"01-笔记","type":"笔记","topic":"04_模型训练","size":60.3},{"file":"05_模型评估.md","path":"docs/01-机器学习基础/05_模型评估.md","chapter":"01-笔记","type":"笔记","topic":"05_模型评估","size":47.1},{"file":"06_模型调优.md","path":"docs/01-机器学习基础/06_模型调优.md","chapter":"01-笔记","type":"笔记","topic":"06_模型调优","size":20.5},{"file":"07_开发环境搭建.md","path":"docs/01-机器学习基础/07_开发环境搭建.md","chapter":"01-笔记","type":"笔记","topic":"07_开发环境搭建","size":25.5},{"file":"08_机器学习常用术语.md","path":"docs/01-机器学习基础/08_机器学习常用术语.md","chapter":"01-笔记","type":"笔记","topic":"08_机器学习常用术语","size":21.2},{"file":"09_正则化.md","path":"docs/01-机器学习基础/09_正则化.md","chapter":"01-笔记","type":"笔记","topic":"09_正则化","size":11.2},{"file":"10_梯度下降.md","path":"docs/01-机器学习基础/10_梯度下降.md","chapter":"01-笔记","type":"笔记","topic":"10_梯度下降","size":3.7},{"file":"11_线性回归.md","path":"docs/01-机器学习基础/11_线性回归.md","chapter":"01-笔记","type":"笔记","topic":"11_线性回归","size":8.3},{"file":"12_逻辑回归.md","path":"docs/01-机器学习基础/12_逻辑回归.md","chapter":"01-笔记","type":"笔记","topic":"12_逻辑回归","size":4.0},{"file":"13_Sigmoid函数.md","path":"docs/01-机器学习基础/13_Sigmoid函数.md","chapter":"01-笔记","type":"笔记","topic":"13_Sigmoid函数","size":2.9},{"file":"14_逻辑回归求解.md","path":"docs/01-机器学习基础/14_逻辑回归求解.md","chapter":"01-笔记","type":"笔记","topic":"14_逻辑回归求解","size":9.1},{"file":"15_KNN算法.md","path":"docs/01-机器学习基础/15_KNN算法.md","chapter":"01-笔记","type":"笔记","topic":"15_KNN算法","size":22.0},{"file":"16_闵可夫斯基距离与切比雪夫距离.md","path":"docs/01-机器学习基础/16_闵可夫斯基距离与切比雪夫距离.md","chapter":"01-笔记","type":"笔记","topic":"16_闵可夫斯基距离与切比雪夫距离","size":3.2},{"file":"17_KNN鸢尾花案例.md","path":"docs/01-机器学习基础/17_KNN鸢尾花案例.md","chapter":"01-笔记","type":"笔记","topic":"17_KNN鸢尾花案例","size":5.6},{"file":"18_模型拟合.md","path":"docs/01-机器学习基础/18_模型拟合.md","chapter":"01-笔记","type":"笔记","topic":"18_模型拟合","size":1.1},{"file":"19_数据.md","path":"docs/01-机器学习基础/19_数据.md","chapter":"01-笔记","type":"笔记","topic":"19_数据","size":1.0},{"file":"20_算法.md","path":"docs/01-机器学习基础/20_算法.md","chapter":"01-笔记","type":"笔记","topic":"20_算法","size":0.5},{"file":"21_特征工程的步骤.md","path":"docs/01-机器学习基础/21_特征工程的步骤.md","chapter":"01-笔记","type":"笔记","topic":"21_特征工程的步骤","size":1.1},{"file":"01_practical_ml_li_mu.md","path":"docs/02-深度学习入门/01_practical_ml_li_mu.md","chapter":"02-笔记","type":"笔记","topic":"01_practical_ml_li_mu","size":9.0},{"file":"02_supervised_unsupervised_linear_regression.md","path":"docs/02-深度学习入门/02_supervised_unsupervised_linear_regression.md","chapter":"02-笔记","type":"笔记","topic":"02_supervised_unsupervised_linear_regression","size":5.5},{"file":"03_learning_rate_feature_engineering_logistic.md","path":"docs/02-深度学习入门/03_learning_rate_feature_engineering_logistic.md","chapter":"02-笔记","type":"笔记","topic":"03_learning_rate_feature_engineering_logistic","size":3.8},{"file":"01-模型评估与选择.html","path":"docs/01-机器学习基础/01-模型评估与选择.html","chapter":"01-讲义","type":"讲义","topic":"01-模型评估与选择","size":46.3},{"file":"02-线性模型（linear model）.html","path":"docs/01-机器学习基础/02-线性模型（linear model）.html","chapter":"01-讲义","type":"讲义","topic":"02-线性模型（linear model）","size":28.4},{"file":"03-决策树（decision tree）.html","path":"docs/01-机器学习基础/03-决策树（decision tree）.html","chapter":"01-讲义","type":"讲义","topic":"03-决策树（decision tree）","size":33.9},{"file":"04-神经网络（neural network）.html","path":"docs/01-机器学习基础/04-神经网络（neural network）.html","chapter":"01-讲义","type":"讲义","topic":"04-神经网络（neural network）","size":36.5},{"file":"05-支持向量机（SVM）.html","path":"docs/01-机器学习基础/05-支持向量机（SVM）.html","chapter":"01-讲义","type":"讲义","topic":"05-支持向量机（SVM）","size":28.0},{"file":"06-贝叶斯分类器（bayes）.html","path":"docs/01-机器学习基础/06-贝叶斯分类器（bayes）.html","chapter":"01-讲义","type":"讲义","topic":"06-贝叶斯分类器（bayes）","size":22.4},{"file":"07-集成学习（ensemble learning）.html","path":"docs/01-机器学习基础/07-集成学习（ensemble learning）.html","chapter":"01-讲义","type":"讲义","topic":"07-集成学习（ensemble learning）","size":39.2},{"file":"08-聚类（clustering）.html","path":"docs/01-机器学习基础/08-聚类（clustering）.html","chapter":"01-讲义","type":"讲义","topic":"08-聚类（clustering）","size":27.0},{"file":"11-模型评估与选择.pdf","path":"docs/01-机器学习基础/11-模型评估与选择.pdf","chapter":"01-教材","type":"教材","topic":"11-模型评估与选择","size":3880.7},{"file":"12-Liner model线性模型.pdf","path":"docs/01-机器学习基础/12-Liner model线性模型.pdf","chapter":"01-教材","type":"教材","topic":"12-Liner model线性模型","size":2668.2},{"file":"13-决策树.pdf","path":"docs/01-机器学习基础/13-决策树.pdf","chapter":"01-教材","type":"教材","topic":"13-决策树","size":5661.5},{"file":"14-神经网络.pdf","path":"docs/01-机器学习基础/14-神经网络.pdf","chapter":"01-教材","type":"教材","topic":"14-神经网络","size":3443.0},{"file":"15-SVM支持向量机.pdf","path":"docs/01-机器学习基础/15-SVM支持向量机.pdf","chapter":"01-教材","type":"教材","topic":"15-SVM支持向量机","size":3784.3},{"file":"16-Bayes贝叶斯分类器.pdf","path":"docs/01-机器学习基础/16-Bayes贝叶斯分类器.pdf","chapter":"01-教材","type":"教材","topic":"16-Bayes贝叶斯分类器","size":2337.0},{"file":"17-Ensemble Learning集成学习.pdf","path":"docs/01-机器学习基础/17-Ensemble Learning集成学习.pdf","chapter":"01-教材","type":"教材","topic":"17-Ensemble Learning集成学习","size":4431.0},{"file":"18-Cluster聚类.pdf","path":"docs/01-机器学习基础/18-Cluster聚类.pdf","chapter":"01-教材","type":"教材","topic":"18-Cluster聚类","size":3603.5},{"file":"21-K近邻算法KNN.pdf","path":"docs/01-机器学习基础/21-K近邻算法KNN.pdf","chapter":"01-教材","type":"教材","topic":"21-K近邻算法KNN","size":1028.2},{"file":"22-朴素贝叶斯分类器.pdf","path":"docs/01-机器学习基础/22-朴素贝叶斯分类器.pdf","chapter":"01-教材","type":"教材","topic":"22-朴素贝叶斯分类器","size":3137.5},{"file":"23-线性回归-多元.pdf","path":"docs/01-机器学习基础/23-线性回归-多元.pdf","chapter":"01-教材","type":"教材","topic":"23-线性回归-多元","size":1585.0},{"file":"24-线性回归推导-复杂度.pdf","path":"docs/01-机器学习基础/24-线性回归推导-复杂度.pdf","chapter":"01-教材","type":"教材","topic":"24-线性回归推导-复杂度","size":1896.5},{"file":"25-逻辑回归推导-正则化.pdf","path":"docs/01-机器学习基础/25-逻辑回归推导-正则化.pdf","chapter":"01-教材","type":"教材","topic":"25-逻辑回归推导-正则化","size":2510.2},{"file":"26-从SVD到PCA-复杂度.pdf","path":"docs/01-机器学习基础/26-从SVD到PCA-复杂度.pdf","chapter":"01-教材","type":"教材","topic":"26-从SVD到PCA-复杂度","size":3237.8},{"file":"27-K-means-聚类算法.pdf","path":"docs/01-机器学习基础/27-K-means-聚类算法.pdf","chapter":"01-教材","type":"教材","topic":"27-K-means-聚类算法","size":2795.3},{"file":"28-广义线性模型-方差分析.pdf","path":"docs/01-机器学习基础/28-广义线性模型-方差分析.pdf","chapter":"01-教材","type":"教材","topic":"28-广义线性模型-方差分析","size":3780.3},{"file":"29-Bagging-随机森林.pdf","path":"docs/01-机器学习基础/29-Bagging-随机森林.pdf","chapter":"01-教材","type":"教材","topic":"29-Bagging-随机森林","size":2215.9},{"file":"30-Boosting-Adaboost.pdf","path":"docs/01-机器学习基础/30-Boosting-Adaboost.pdf","chapter":"01-教材","type":"教材","topic":"30-Boosting-Adaboost","size":2877.8},{"file":"31-Boosting-GBDT.pdf","path":"docs/01-机器学习基础/31-Boosting-GBDT.pdf","chapter":"01-教材","type":"教材","topic":"31-Boosting-GBDT","size":3722.3},{"file":"32-Boosting-XGBoost.pdf","path":"docs/01-机器学习基础/32-Boosting-XGBoost.pdf","chapter":"01-教材","type":"教材","topic":"32-Boosting-XGBoost","size":2812.2},{"file":"33-Tree-决策树模型.pdf","path":"docs/01-机器学习基础/33-Tree-决策树模型.pdf","chapter":"01-教材","type":"教材","topic":"33-Tree-决策树模型","size":2827.9},{"file":"34-支持向量机推导-复杂度.pdf","path":"docs/01-机器学习基础/34-支持向量机推导-复杂度.pdf","chapter":"01-教材","type":"教材","topic":"34-支持向量机推导-复杂度","size":3344.6},{"file":"35-PageRank算法.pdf","path":"docs/01-机器学习基础/35-PageRank算法.pdf","chapter":"01-教材","type":"教材","topic":"35-PageRank算法","size":1255.2},{"file":"36-t-SNE-数据降维.pdf","path":"docs/01-机器学习基础/36-t-SNE-数据降维.pdf","chapter":"01-教材","type":"教材","topic":"36-t-SNE-数据降维","size":2728.3},{"file":"37-实用机器学习笔记.pdf","path":"docs/01-机器学习基础/37-实用机器学习笔记.pdf","chapter":"01-教材","type":"教材","topic":"37-实用机器学习笔记","size":3759.3}],"ppts":[{"file":"01_decision_tree","path":"projects/01_decision_tree","chapter":"01","topic":"decision tree","size":6027.0},{"file":"02_kmeans","path":"projects/02_kmeans","chapter":"02","topic":"kmeans","size":454.2},{"file":"03_SVM","path":"projects/03_SVM","chapter":"03","topic":"SVM","size":733.0},{"file":"04_apriori","path":"projects/04_apriori","chapter":"04","topic":"apriori","size":8224.7},{"file":"05_EM","path":"projects/05_EM","chapter":"05","topic":"EM","size":7822.3},{"file":"06_pagerank","path":"projects/06_pagerank","chapter":"06","topic":"pagerank","size":960.8},{"file":"07_AdaBoost","path":"projects/07_AdaBoost","chapter":"07","topic":"AdaBoost","size":10343.6},{"file":"08_KNN","path":"projects/08_KNN","chapter":"08","topic":"KNN","size":4941.4},{"file":"09_naive_bayes","path":"projects/09_naive_bayes","chapter":"09","topic":"naive bayes","size":8259.9},{"file":"10_cart","path":"projects/10_cart","chapter":"10","topic":"cart","size":2842.5}],"manual":{"files":67,"sizeMB":1.4,"categories":[{"name":"libsvm-3.12","files":67,"size":1.37}]},"modelit":{"files":8,"cases":[{"name":"P01_机器学习十大经典算法及其工业应用","path":"references/P01_机器学习十大经典算法及其工业应用.pdf","files":1,"size":14.25,"note":"教材 PDF","published":true},{"name":"P02_神经网络与深度学习-第二版（蒲公英书）邱锡鹏-机械工业出版社","path":"references/P02_神经网络与深度学习-第二版（蒲公英书）邱锡鹏-机械工业出版社.pdf","files":1,"size":7.24,"note":"教材 PDF","published":true},{"name":"P03_李航-统计学习方法-第二版","path":"references/P03_李航-统计学习方法-第二版.pdf","files":1,"size":56.45,"note":"教材 PDF","published":true},{"name":"P04_数据结构（C语言版）.严蔚敏-清华大学出版社","path":"references/P04_数据结构（C语言版）.严蔚敏-清华大学出版社.pdf","files":1,"size":39.65,"note":"教材 PDF","published":true},{"name":"P05_大模型与智能体-邱锡鹏-人民邮电出版社·2026","path":"references/P05_大模型与智能体-邱锡鹏-人民邮电出版社·2026.pdf","files":1,"size":4.03,"note":"教材 PDF","published":true},{"name":"P06_神经网络与深度学习：案例与实践-实践篇（第二版）-邱锡鹏·机械工业出版社","path":"references/P06_神经网络与深度学习：案例与实践-实践篇（第二版）-邱锡鹏·机械工业出版社.pdf","files":1,"size":4.19,"note":"教材 PDF","published":true},{"name":"P07_神经网络与深度学习（通识版）邱锡鹏-机械工业出版社","path":"references/P07_神经网络与深度学习（通识版）邱锡鹏-机械工业出版社.pdf","files":1,"size":5.1,"note":"教材 PDF","published":true},{"name":"P08_Machine-Learning-Notes-Chris-Albon","path":"references/P08_Machine-Learning-Notes-Chris-Albon.pdf","files":1,"size":30.73,"note":"教材 PDF","published":true}],"localOnly":false,"sizeMB":161.6},"checks":{"error":2,"baseline":2,"outside":0,"warn":19,"info":8,"ok":true}};</script>
 <script>
 'use strict';
 const M = DATA;
@@ -449,9 +471,9 @@ const pad = n => String(n).padStart(2, '0');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => new Intl.NumberFormat('zh-CN').format(n);
 const size = kb => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.round(kb) + ' KB';
-const state = {view:'overview', nbQuery:'', nbModule:'all', nbStatus:'all', nbSort:'num', dataQuery:'', dataKind:'all', showImages:false, currentNb:0, previewQuery:'', cache:{}, palette:[], pIdx:0};
+const state = {view:'overview', nbQuery:'', nbModule:'all', nbStatus:'all', nbSort:'num', dataQuery:'', dataKind:'all', docQuery:'', docType:'all', book:0, bookPage:1, mdScale:1, showImages:false, currentNb:0, previewQuery:'', cache:{}, palette:[], pIdx:0};
 
-const NAV = [['overview','概览'],['notebooks','Notebooks'],['data','数据'],['docs','文档'],['ppts','项目'],['manual','第三方'],['modelit','参考书'],['tools','工具'],['about','关于']];
+const NAV = [['overview','概览'],['notebooks','Notebooks'],['data','数据'],['docs','文档'],['ppts','项目'],['manual','第三方'],['modelit','教材阅读'],['tools','工具'],['about','关于']];
 
 function navCount(id){
   if(id === 'notebooks') return M.notebooks.length;
@@ -693,20 +715,51 @@ AFTER.data = paintDataRows;
 RENDER.docs = () => `
   <header class="page-head">
     <p class="eyebrow">Documents</p>
-    <h1>教材正文</h1>
-    <p class="lede">${M.docs.length} 个文件：21 篇 Markdown 笔记、8 讲 HTML 讲义与 25 份教材 PDF；只读资料，不参与代码运行。</p>
+    <h1>笔记与讲义</h1>
+    <p class="lede">${M.docs.length} 个文件：21 篇 Markdown 笔记、8 讲 HTML 讲义与 25 份 PDF。Markdown 在页内渲染，PDF 进入阅读页，HTML 在新标签打开。</p>
   </header>
+  <div class="toolbar">
+    <input id="docQuery" class="input" type="search" placeholder="搜索标题、编号或文件名…" value="${esc(state.docQuery)}">
+    <select id="docType" class="input" aria-label="按类型筛选">
+      ${[['all', '全部类型'], ['笔记', '笔记'], ['讲义', '讲义'], ['教材', 'PDF']].map(([v, t]) => `<option value="${v}"${state.docType === v ? ' selected' : ''}>${t}</option>`).join('')}
+    </select>
+    <span class="toolbar-note" id="docCount"></span>
+  </div>
   <div class="table-wrap">
     <table class="table">
       <thead><tr><th>章 / 类型</th><th>主题</th><th>文件</th><th class="num">体积</th></tr></thead>
-      <tbody>${M.docs.map(d => `<tr>
-        <td class="mono">${esc(d.chapter)}</td>
-        <td>${esc(d.topic || '—')}</td>
-        <td><a href="${encodeURI(d.path)}" target="_blank" rel="noopener">${esc(d.file)}</a></td>
-        <td class="num">${size(d.size)}</td>
-      </tr>`).join('')}</tbody>
+      <tbody id="docRows"></tbody>
     </table>
   </div>`;
+
+function filteredDocs(){
+  const q = state.docQuery.trim().toLowerCase();
+  return M.docs.filter(d => {
+    if(state.docType !== 'all' && d.type !== state.docType) return false;
+    if(!q) return true;
+    return (`${d.chapter} ${d.topic} ${d.file}`).toLowerCase().includes(q);
+  });
+}
+function paintDocs(){
+  const tbody = $('#docRows');
+  if(!tbody) return;
+  const list = filteredDocs();
+  tbody.innerHTML = list.map(d => {
+    const isPdf = d.path.toLowerCase().endsWith('.pdf');
+    const cell = isPdf
+      ? `<button class="btn small" data-book-path="${esc(d.path)}">阅读</button> <a class="small" href="${encodeURI(d.path)}" target="_blank" rel="noopener">原文件</a>`
+      : `<a href="${encodeURI(d.path)}" target="_blank" rel="noopener">${esc(d.file)}</a>`;
+    return `<tr>
+      <td class="mono">${esc(d.chapter)}</td>
+      <td>${esc(d.topic || '—')}</td>
+      <td>${cell}</td>
+      <td class="num">${size(d.size)}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4" class="muted">没有匹配的文档。</td></tr>';
+  const c = $('#docCount');
+  if(c) c.textContent = `${list.length} / ${M.docs.length} 份`;
+}
+AFTER.docs = paintDocs;
 
 RENDER.ppts = () => `
   <header class="page-head">
@@ -736,24 +789,83 @@ RENDER.manual = () => `
     </table>
   </div>`;
 
-RENDER.modelit = () => `
+RENDER.modelit = () => {
+  const books = M.modelit.cases;
+  if(!books.length){
+    return `<header class="page-head"><p class="eyebrow">Reader</p><h1>教材阅读</h1><p class="lede">references/ 中暂无 PDF。</p></header>`;
+  }
+  return `
   <header class="page-head">
-    <p class="eyebrow">Cases</p>
-    <h1>参考书（本地）</h1>
-    <p class="lede">${M.modelit.cases.length} 份教材 PDF，本地保留、不随仓库发布；引用与许可见 THIRD-PARTY.md。</p>
-    ${M.modelit.localOnly ? '<div class="callout warn">此目录被 .gitignore 排除，仅在本地工作树中可见；GitHub Pages 上只保留说明，不提供文件下载。</div>' : ''}
+    <p class="eyebrow">Reader</p>
+    <h1>教材阅读</h1>
+    <p class="lede">${books.length} 份 PDF，按需加载后在页内翻页；切换到“新标签”可获得更完整的阅读器功能。</p>
   </header>
-  <div class="grid-cards">
-    ${M.modelit.cases.map(c => `<article class="case">
-      <h3>${esc(c.name)} ${c.published ? '' : '<span class="badge warn">本地</span>'}</h3>
-      <p>${esc(c.note || '—')}</p>
-      <p class="mono" style="margin-top:8px">${c.files} 个文件 · ${c.size} MB</p>
-    </article>`).join('')}
-  </div>
-  <section class="card" style="margin-top:14px">
-    <h2>约定</h2>
-    <p class="small muted">一个案例一个目录；随机过程显式传入种子；输出写入案例内 output/；超过 5 MB 的数据走 LFS 或下载脚本。</p>
-  </section>`;
+  ${M.modelit.localOnly ? '<div class="callout warn">部分 PDF 未随仓库发布，Pages 上可能无法打开；本地工作树不受影响。</div>' : ''}
+  <div class="reader">
+    <aside class="reader-list" aria-label="教材列表">
+      ${books.map((b, i) => `<button class="reader-item" data-book="${i}"><strong>${esc(bookLabel(b.name))}</strong><small>${esc(b.name)} · ${b.size} MB</small></button>`).join('')}
+    </aside>
+    <section class="reader-stage">
+      <div class="reader-bar">
+        <strong id="bookTitle" style="flex:1 1 220px;font-size:13px"></strong>
+        <label class="small muted" for="pdfPage">页</label>
+        <input id="pdfPage" class="input" type="number" min="1" value="1" style="width:76px">
+        <button class="btn small" data-action="pdf-go">跳转</button>
+        <select id="pdfZoom" class="input" aria-label="缩放">
+          <option value="page-width">适应宽度</option>
+          <option value="page-fit">整页</option>
+          <option value="100">100%</option>
+        </select>
+        <button class="btn small" data-action="pdf-open">新标签</button>
+        <button class="btn small" data-action="pdf-copy">复制路径</button>
+      </div>
+      <iframe id="pdfFrame" class="reader-frame" title="PDF 阅读器" loading="lazy" hidden></iframe>
+      <div class="reader-empty" id="readerEmpty">
+        <p><strong id="readerEmptyTitle"></strong></p>
+        <p class="small muted">PDF 按需加载，避免进入页面时就下载整本文件。</p>
+        <button class="btn primary" data-action="pdf-load">开始阅读</button>
+      </div>
+      <p class="tool-note" style="margin-top:8px">若此处空白：确认 <code>references/</code> 已随仓库发布，或改用本地 <code>python -m http.server</code> 访问；<code>file://</code> 下浏览器会拦截 PDF 内嵌。</p>
+    </section>
+  </div>`;
+};
+
+function bookLabel(name){ return name.replace(/^P\d+_/, '').replace(/\.pdf$/i, '').slice(0, 34); }
+function bookSrc(i, page, zoom){
+  const b = M.modelit.cases[i];
+  if(!b) return '';
+  return encodeURI(b.path) + `#page=${page || 1}&zoom=${zoom || 'page-width'}`;
+}
+function openBook(i, page, load){
+  const b = M.modelit.cases[i];
+  if(!b) return;
+  state.book = i;
+  state.bookPage = page || 1;
+  $$('.reader-item').forEach(el => el.classList.toggle('active', Number(el.dataset.book) === i));
+  const title = $('#bookTitle');
+  if(title) title.textContent = b.name;
+  const input = $('#pdfPage');
+  if(input) input.value = state.bookPage;
+  const frame = $('#pdfFrame');
+  const empty = $('#readerEmpty');
+  if(load){
+    if(frame){ frame.hidden = false; frame.src = bookSrc(i, state.bookPage, $('#pdfZoom')?.value || 'page-width'); }
+    if(empty) empty.hidden = true;
+  }else{
+    if(frame){ frame.hidden = true; frame.removeAttribute('src'); }
+    if(empty){
+      empty.hidden = false;
+      const t = $('#readerEmptyTitle');
+      if(t) t.textContent = `${b.name} · ${b.size} MB`;
+    }
+  }
+}
+function pdfGo(){
+  const i = state.book == null ? 0 : state.book;
+  const n = Math.max(1, Number($('#pdfPage')?.value) || 1);
+  openBook(i, n, true);
+}
+AFTER.modelit = () => openBook(state.book || 0, state.bookPage || 1, false);
 
 RENDER.tools = () => `
   <header class="page-head">
@@ -856,6 +968,7 @@ python scripts/build_index.py --repo-url https://github.com/yohoten/ML-stat-meth
     <div class="small muted">
       <p><kbd>Ctrl/⌘ K</kbd> 或 <kbd>/</kbd> 打开全局检索 · <kbd>Esc</kbd> 关闭弹层 · <kbd>↑</kbd>/<kbd>↓</kbd> 选择结果 · <kbd>Enter</kbd> 打开。</p>
       <p>Notebook 列表可按编号、标题、代码量或体积排序，可从当前筛选结果随机打开一篇，也可将筛选结果一键复制为 Markdown 表格；预览弹窗支持按单元筛选、章节跳转与逐单元复制代码，图片显示状态会被记住。</p>
+      <p>顶栏 <kbd>⛶</kbd> 进入专注模式（隐藏侧栏，状态会记住）；右下角圆形按钮回到顶部；Markdown 文档右上角可调字号。</p>
       <p><b>公式：</b>Notebook / Markdown 中的 <code>$...$</code> 与 <code>$$...$$</code>（以及 <code>\(...\)</code>、<code>\[...\]</code>）使用浏览器原生 MathML 渲染，不依赖 CDN 或外部字体；块公式悬停可复制 TeX 源码。</p>
     </div>
   </section>
@@ -866,7 +979,7 @@ python scripts/build_index.py --repo-url https://github.com/yohoten/ML-stat-meth
   </section>
   <section class="card">
     <h2>仓库文档</h2>
-    <p class="small muted">点击在页内渲染 Markdown，无需离开导航页（Pages 下也可直接使用）。</p>
+    <p class="small muted">点击在页内渲染 Markdown，无需离开导航页（Pages 下也可直接使用）。PDF 教材在「教材阅读」页内嵌翻页，HTML 讲义在新标签打开。</p>
     <div class="actions">
       <button class="btn small" data-doc="README.md">README</button>
       <button class="btn small" data-doc="notebooks/README.md">notebooks/README</button>
@@ -1442,10 +1555,15 @@ async function openDoc(path){
   try{
     const res = await fetch(encodeURI(path), {cache:'no-store'});
     if(!res.ok) throw new Error('HTTP ' + res.status);
-    $('#drawerBody').innerHTML = `<div class="md">${mdToHtml(await res.text())}</div>`;
+    $('#drawerBody').innerHTML = `<div class="md-tools"><button class="btn small" data-action="md-minus" aria-label="缩小字号">A−</button><button class="btn small" data-action="md-plus" aria-label="放大字号">A+</button></div><div class="md" id="docMd">${mdToHtml(await res.text())}</div>`;
+    applyMdScale();
   }catch(err){
     $('#drawerBody').innerHTML = `<div class="callout bad">无法读取 <code>${esc(path)}</code>：${esc(err.message)}。请通过 HTTP 或 GitHub Pages 打开本页。</div>`;
   }
+}
+function applyMdScale(){
+  const el = $('#docMd');
+  if(el) el.style.fontSize = (15 * (state.mdScale || 1)).toFixed(1) + 'px';
 }
 function toast(msg){
   const el = $('#toast');
@@ -1477,6 +1595,7 @@ function buildPalette(){
   M.data.forEach(d => items.push({kind:'数据', label:d.name, meta:size(d.size), run:() => { go('data'); state.dataQuery = d.name; const q = $('#dataQuery'); if(q) q.value = d.name; paintDataRows(); }}));
   M.docs.forEach(d => items.push({kind:'文档', label:`第 ${d.chapter} 章 ${d.topic}`, meta:'PDF', run:() => go('docs')}));
   M.ppts.forEach(p => items.push({kind:'项目', label:`${p.chapter} ${p.topic}`, meta:'PPTX', run:() => go('ppts')}));
+  M.modelit.cases.forEach((b, i) => items.push({kind:'教材', label:b.name, meta:b.size + ' MB', run:() => { go('modelit'); setTimeout(() => openBook(i, 1, true), 0); }}));
   return items;
 }
 function openPalette(){
@@ -1596,6 +1715,15 @@ document.addEventListener('click', e => {
   if(nav){ go(nav.dataset.view); return; }
   const doc = t.closest('[data-doc]');
   if(doc){ openDoc(doc.dataset.doc); return; }
+  const bk = t.closest('[data-book]');
+  if(bk){ openBook(Number(bk.dataset.book), 1, true); return; }
+  const bp = t.closest('[data-book-path]');
+  if(bp){
+    const i = M.modelit.cases.findIndex(x => x.path === bp.dataset.bookPath);
+    go('modelit');
+    if(i >= 0) setTimeout(() => openBook(i), 0);
+    return;
+  }
   const nb = t.closest('[data-nb]');
   if(nb){ openNotebook(Number(nb.dataset.nb)); return; }
   const pv = t.closest('[data-preview]');
@@ -1646,6 +1774,14 @@ document.addEventListener('click', e => {
       const n = M.notebooks.find(x => x.num === Number($('#citeNb')?.value));
       if(n) copyText(`[${pad(n.num)} ${n.title}](${n.path})`);
     }
+    if(a === 'pdf-go') pdfGo();
+    if(a === 'pdf-load') openBook(state.book || 0, state.bookPage || 1, true);
+    if(a === 'pdf-open'){ const b = M.modelit.cases[state.book || 0]; if(b) window.open(encodeURI(b.path), '_blank', 'noopener'); }
+    if(a === 'pdf-copy'){ const b = M.modelit.cases[state.book || 0]; if(b) copyText(b.path); }
+    if(a === 'md-plus' || a === 'md-minus'){
+      state.mdScale = Math.min(1.5, Math.max(0.85, (state.mdScale || 1) + (a === 'md-plus' ? 0.1 : -0.1)));
+      applyMdScale();
+    }
     return;
   }
   if(t.id === 'drawer') closeLayer('drawer');
@@ -1657,6 +1793,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if(t.id === 'nbQuery'){ state.nbQuery = t.value; paintNbRows(); }
   if(t.id === 'dataQuery'){ state.dataQuery = t.value; paintDataRows(); }
+  if(t.id === 'docQuery'){ state.docQuery = t.value; paintDocs(); }
   if(t.id === 'paletteInput'){ state.pIdx = 0; renderPalette(t.value); }
   if(t.id === 'depQuery'){ renderDeps(t.value); }
   if(t.id === 'previewFind'){
@@ -1671,6 +1808,8 @@ document.addEventListener('change', e => {
   if(t.id === 'nbStatus'){ state.nbStatus = t.value; paintNbRows(); }
   if(t.id === 'nbSort'){ state.nbSort = t.value; paintNbRows(); }
   if(t.id === 'dataKind'){ state.dataKind = t.value; paintDataRows(); }
+  if(t.id === 'docType'){ state.docType = t.value; paintDocs(); }
+  if(t.id === 'pdfZoom'){ if(state.book != null) openBook(state.book, state.bookPage, true); }
   if(t.id === 'envOs' || t.id === 'envMl'){ refreshEnv(); }
   if(t.id === 'imgToggle'){
     state.showImages = t.checked;
@@ -1713,11 +1852,21 @@ function initTheme(){
       state.showImages = true;
       $('#imgToggle').checked = true;
     }
+    if(localStorage.getItem('index-focus') === '1') document.body.classList.add('focus');
   }catch(e){}
 }
 $('#themeBtn').addEventListener('click', () => {
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 });
+$('#focusBtn').addEventListener('click', () => {
+  const on = document.body.classList.toggle('focus');
+  try{ localStorage.setItem('index-focus', on ? '1' : '0'); }catch(e){}
+});
+const toTopBtn = $('#toTop');
+if(toTopBtn) toTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+window.addEventListener('scroll', () => {
+  if(toTopBtn) toTopBtn.classList.toggle('show', window.scrollY > 480);
+}, {passive:true});
 $('#searchOpen').addEventListener('click', openPalette);
 if(M.repo.url){
   const a = $('#repoLink');

@@ -10,9 +10,9 @@
     <meta name="lecture" content="L04">
     <meta name="source" content="OracleWDP·华育兴业">
     <meta name="copyright" content="北京华育兴业科技有限公司">
-    <link rel="stylesheet" href="../assets/css/lecture.css">
-    <link rel="stylesheet" href="../assets/css/reader.css">
-    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+    <link rel="stylesheet" href="assets/css/lecture.css">
+    <link rel="stylesheet" href="assets/css/reader.css">
+    <link rel="stylesheet" href="assets/css/print.css" media="print">
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -104,29 +104,29 @@
                 神经网络</h3>
               <p>神经网络是一个具有适应性的简单单元组成的广泛并行互联的网络，它的组织能够模拟生物神经系统对真实世界物体所作出的交互反应。神经网络有大量的人工神经元连接进行计算，大多情况下人工神经网络可以在外界信息的基础上改变内部结构，是一种自己适应的，逐渐的过程。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/4ef39d18-7b8e-4dc5-962b-28c254b2cd49.png" alt="神经网络 插图 1" loading="lazy" decoding="async" width="773" height="341">
+                <img src="assets/img/L04/4ef39d18-7b8e-4dc5-962b-28c254b2cd49.png" alt="神经网络 插图 1" loading="lazy" decoding="async" width="773" height="341">
               </figure>
               <p>如果你看到张张图片，无论是跳跃，飞奔还是漫步的猫，你都可以知道它只是一只猫，因为，你已经被告知过圆眼睛，毛茸茸，尖耳朵的就是猫，所以，你已经通过已经成熟的视觉神经系统，已经判定它就是一直猫。计算机也是一样，通过不断的训练，告诉哪些是猫，哪些是狗，哪些是牛，它们会用一种数学模型来概括这些学习到的判断力，最终以数学的模式，也就是我们这里所看到的0或者1的形式判断其应该被分到哪一类。目前的百度图片搜索和google photos 都可以轻易的判断人物，地点，事物；这些都归功于计算机神经系统的突破发展。</p>
               <h3 id="sec-神经元">
                 神经元</h3>
               <p>由于神经网络的模拟对象是人的大脑。根据生物学的研究，人脑的计算单元是神经元（neuron）。它能根据环境变化做出反应，再将信息传递给其他的神经元。在人脑中，大约有860亿个神经元，它们相互联结构成了极其复杂的神经系统，而后者正是人类智慧的物质基础。将上述的神经元结构抽象成数学概念，可以得到如下图所示的神经元模型。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image2.png" alt="神经网络 插图 2" loading="lazy" decoding="async" width="836" height="710">
+                <img src="assets/img/L04/image2.png" alt="神经网络 插图 2" loading="lazy" decoding="async" width="836" height="710">
               </figure>
               <h3 id="sec-m-p-神经元模型">
                 <a id="MP__36"></a>M-P 神经元模型</h3>
               <p>神经网络中最基本的成分是神经元模型。以下图像展示的就是“M-P神经元模型”。神经元模型是一个包含输入，输出与计算功能的模型。输入可以类比为神经元的树突，而输出可以类比为神经元的轴突，计算则可以类比为细胞核。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image3.png" alt="神经网络 插图 3" loading="lazy" decoding="async" width="1430" height="802">
+                <img src="assets/img/L04/image3.png" alt="神经网络 插图 3" loading="lazy" decoding="async" width="1430" height="802">
               </figure>
               <p>M-P 神经元模型中，神经元接收到来自n个其他神经元传递过来的输入信号，这些输入信号通过带权重的连接进行传递，神经元接收到的总输入值将于神经元的阈值进行比较，然后通过“激活函数”处理以产生神经元的输出。</p>
               <h3 id="sec-激活函数">
                 激活函数</h3>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image4.png" alt="神经网络 插图 4" loading="lazy" decoding="async" width="2128" height="964">
+                <img src="assets/img/L04/image4.png" alt="神经网络 插图 4" loading="lazy" decoding="async" width="2128" height="964">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image5.png" alt="神经网络 插图 5" loading="lazy" decoding="async" width="2072" height="958">
+                <img src="assets/img/L04/image5.png" alt="神经网络 插图 5" loading="lazy" decoding="async" width="2072" height="958">
               </figure>
               <p>理想中的激活函数是上图（a）所示的阶跃函数，他将输入值映射为输出值“0”或“1”，显然“1”对应于神经元兴奋，“0”对应于神经元抑制。然而，阶跃函数具有不连续、不光滑等不太好的性质，因此实际常用sigmoid函数作为激活函数，它把可能在较大范围内变化的输入值挤压到(0,1)输出值范围内，因此有时也称为“挤压函数”。</p>
               <h2 id="sec-感知机与多层网络">
@@ -140,28 +140,28 @@
               <p>感知机只有输出层神经元进行激活函数处理，即只有一层功能神经元，其学习能力非常有限。</p>
               <p>要解决非线性可分问题，需考虑使用多层功能神经元。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image6.png" alt="神经网络 插图 6" loading="lazy" decoding="async" width="772" height="654">
+                <img src="assets/img/L04/image6.png" alt="神经网络 插图 6" loading="lazy" decoding="async" width="772" height="654">
               </figure>
               <p>小明通过一定的算法决定自己明天是否去看新上映的电影。</p>
               <p>a.是否下雨（是＝0，否＝1）</p>
               <p>b.是否有女生愿意陪小明一起看（是＝1，否＝0）；c.是否有剧透狗告诉了小明结局（是＝0，否＝1）。</p>
               <p>小明觉得，a和c两个因素对他的决定影响比较小，权重分别为1和2，而是否有女生同去占的权重比较大，为4。经过运算后，如果最终的答案≥2，那么小明就会去看电影。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/0b89a1a9-6f47-4fa4-a96f-75dea1d485da.png" alt="神经网络 插图 7" loading="lazy" decoding="async" width="280" height="138">
+                <img src="assets/img/L04/0b89a1a9-6f47-4fa4-a96f-75dea1d485da.png" alt="神经网络 插图 7" loading="lazy" decoding="async" width="280" height="138">
               </figure>
               <p>小明的决策过程就可以用感知器来描述，如下图所示。①(x_{1}、x_{2}、x_{3})三个输入值，分别代表a、b、c三个因素。</p>
               <p>②中间的圆圈就是感知器模型的计算过程。</p>
               <p>③左边三个箭头连线分别指代了三个权重(w_{1})＝1、(w_{2})＝4、(w_{3})＝2。如果(x_{1})∗(w_{1})+(x_{2})∗(w_{2})+(x_{3})∗(w_{3})≥2，那么就输出1，代表小明明天会去看电影。</p>
               <p>这里最终判断是否≥2中的数字2，被称为阈值（threshold），为了表达更方便，一般用它的相反数来表达：b=-threshold，这里的b被称为偏置（bias）。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image8.png" alt="神经网络 插图 8" loading="lazy" decoding="async" width="798" height="414">
+                <img src="assets/img/L04/image8.png" alt="神经网络 插图 8" loading="lazy" decoding="async" width="798" height="414">
               </figure>
               <h3 id="sec-多层前馈网络结构">
                 多层前馈网络结构</h3>
               <p>多层网络：包含隐层的网络</p>
               <p>前馈网络：神经元之间不存在同层连接也不存在跨层连接，即网络中无环或者回路。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/5b563532-1b78-42d2-b909-c83ab0a34167.jpeg" alt="神经网络 插图 9" loading="lazy" decoding="async" width="391" height="237">
+                <img src="assets/img/L04/5b563532-1b78-42d2-b909-c83ab0a34167.jpeg" alt="神经网络 插图 9" loading="lazy" decoding="async" width="391" height="237">
               </figure>
               <p>设计一个神经网络时，输入层与输出层的节点数往往是固定的，中间层则可以自由指定；</p>
               <p>神经网络结构图中的拓扑与箭头代表着预测过程时数据的流向，跟训练时的数据流有一定的区别；</p>
@@ -197,7 +197,7 @@
               <p>通过前向传播，我们可以得到神经网络对输入数据的预测结果。这一过程实际上是一种信息的正向流动，通过每一层的计算，逐渐将输入数据的信息传递到输出层，最终得到网络的预测结果。</p>
               <p>如果当时你想要问电脑：嘿，你看看这张图片是不是一只猫的时候，它能真正看到的全部是一堆数字。通过对这些数字的加工、处理可以生成另外一堆数字，而生成出来的数字也有了认知上的意义，通过一点点处理，我们就能得知计算机判断这张图片是猫还是狗。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image10.png" alt="神经网络 插图 10" loading="lazy" decoding="async" width="1632" height="554">
+                <img src="assets/img/L04/image10.png" alt="神经网络 插图 10" loading="lazy" decoding="async" width="1632" height="554">
               </figure>
               <h3 id="sec-反向传播">
                 反向传播</h3>
@@ -213,18 +213,18 @@
               <p>你给计算机看图片是一只飞奔的猫，但是计算机却觉得它是一只狗狗。显然是区分错误，但是这一次错误的经验却是非常有价值的，我们可以从中汲取经验教训。</p>
               <p>那么，计算机是如何学习经验的呢？这就是通过对比预测的答案和真实答案的差别，然后再把这种差别再反向的传递过去。对于每一个神经元，像正确的方向上改动一点点，这样到了下一次识别的时候呢，通过所有改进的神经网络，计算机被识别的正确率又可以被提高一点点，这样每一次的一点点累加上千万次的训练，那就是往正确的方向上迈出了一大步。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image11.png" alt="神经网络 插图 11" loading="lazy" decoding="async" width="1050" height="666">
+                <img src="assets/img/L04/image11.png" alt="神经网络 插图 11" loading="lazy" decoding="async" width="1050" height="666">
               </figure>
               <p>我们可以再进一步看看神经网络是怎样被训练的：在计算机里每一个神经元都有属于它的刺激函数，我们可以用这些函数给计算机一个刺激行为，当我们第一次给这些计算机看一只飞奔的猫时，神经网络里只有部分的神经元被激励或者被激活，被激活的神经元被传递下去的信息是计算机最为重视的信息，也就是对输出结果最有价值的信息。如果预测的结果是一只狗，所有神经元的参数都会被调整，使得有一些容易被激活的神经元变的迟钝，另外一些却变得敏感起来，这就说明了所有神经元的参数正在被改变，变得对图片里真正重要的信息敏感。这样，被改变的参数就可以渐渐预测出正确的答案，也就是它是一只猫！</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image12.png" alt="神经网络 插图 12" loading="lazy" decoding="async" width="1722" height="532">
+                <img src="assets/img/L04/image12.png" alt="神经网络 插图 12" loading="lazy" decoding="async" width="1722" height="532">
               </figure>
               <p>原来，在计算机里每一个神经元都有属于它的刺激函数，我们可以用这些函数给计算机一个刺激行为，当我们第一次给这些计算机看一只飞奔的猫时，神经网络里只有部分的神经元被激励或者被激活，被激活的神经元被传递下去的信息是计算机最为重视的信息，也就是对输出结果最有价值的信息。如果预测的结果是一只狗，所有神经元的参数都会被调整，使得有一些容易被激活的神经元变的迟钝，另外一些却变得敏感起来，这就说明了所有神经元的参数正在被改变，变得对图片里真正重要的信息敏感。这样，被改变的参数就可以渐渐预测出正确的答案，也就是它是一直猫！</p>
               <h3 id="sec-缓解过拟合">
                 缓解过拟合</h3>
               <p>BP算法常常导致过拟合。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image13.png" alt="神经网络 插图 13" loading="lazy" decoding="async" width="1172" height="816">
+                <img src="assets/img/L04/image13.png" alt="神经网络 插图 13" loading="lazy" decoding="async" width="1172" height="816">
               </figure>
               <p>常用两种策略缓解BP网络的过拟合：</p>
               <p>早停 (early stopping)：一种简单而有效的防止过拟合的方法。</p>
@@ -324,7 +324,7 @@
               <p>1.缩小邻域范围：随着训练的进行，逐渐减小获胜神经元周围的邻域范围。</p>
               <p>2.进一步更新邻域神经元：在缩小的邻域范围内，继续调整神经元的权重向量，使其更接近输入样本。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image14.png" alt="神经网络 插图 14" loading="lazy" decoding="async" width="936" height="680">
+                <img src="assets/img/L04/image14.png" alt="神经网络 插图 14" loading="lazy" decoding="async" width="936" height="680">
               </figure>
               <h3 id="sec-级联相关网络">
                 级联相关网络</h3>
@@ -334,7 +334,7 @@
               <p>级联 - 新的隐层结点逐渐加入，从而创建起层级结构</p>
               <p>相关 - 最大化新结点的输出与网络误差之间的相关性</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image15.png" alt="神经网络 插图 15" loading="lazy" decoding="async" width="1600" height="680">
+                <img src="assets/img/L04/image15.png" alt="神经网络 插图 15" loading="lazy" decoding="async" width="1600" height="680">
               </figure>
               <h3 id="sec-elman-网络">
                 <a id="Elman__318"></a>Elman 网络</h3>
@@ -346,7 +346,7 @@
               <p>使用推广的BP算法训练</p>
               <p>目前在自然语言处理等领域常用的 LSTM 网络，是一种复杂得多的递归神经网络。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/e1a00eef-d606-4c0f-b8c3-da8ea58e862d.jpeg" alt="神经网络 插图 16" loading="lazy" decoding="async" width="269" height="343">
+                <img src="assets/img/L04/e1a00eef-d606-4c0f-b8c3-da8ea58e862d.jpeg" alt="神经网络 插图 16" loading="lazy" decoding="async" width="269" height="343">
               </figure>
               <h3 id="sec-深度学习的兴起">
                 深度学习的兴起</h3>
@@ -354,7 +354,7 @@
               <p>2012年 , Hinton 组参加 ImageNet 竞赛 , 使用 CNN 模型以超过第二名 10个百分点的成绩夺得当年竞赛的冠军</p>
               <p>伴随云计算、大数据时代的到来，计算能力的大幅提升，使得深度学习模型在计算机视觉、自然语言处理、语音识别等众多领域都取得了较大的成功</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image17.png" alt="神经网络 插图 17" loading="lazy" decoding="async" width="1156" height="984">
+                <img src="assets/img/L04/image17.png" alt="神经网络 插图 17" loading="lazy" decoding="async" width="1156" height="984">
               </figure>
               <h3 id="sec-深度学习-2">
                 深度学习</h3>
@@ -369,7 +369,7 @@
               <p>局部相关性指的是在卷积操作中，卷积核只与输入数据的局部区域进行卷积运算。这是因为图像中的像素之间通常存在一定的空间相关性，即相邻像素之间的值在某种程度上是相似的。通过利用这种局部相关性，CNN可以有效地提取图像中的局部特征，并且通过卷积核的滑动操作将这些特征组合成更高级的特征。</p>
               <p>参数共享和局部相关性的结合使得CNN在处理图像数据时具有很强的表达能力和高效的计算性能。它能够自动学习图像中的特征，并且对输入图像的平移、缩放和旋转等变换具有一定的鲁棒性。因此，CNN在图像分类、目标检测、图像分割等任务中取得了显著的成果，并成为计算机视觉领域的重要工具之一。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L04/image18.png" alt="神经网络 插图 18" loading="lazy" decoding="async" width="1636" height="396">
+                <img src="assets/img/L04/image18.png" alt="神经网络 插图 18" loading="lazy" decoding="async" width="1636" height="396">
               </figure>
             </main>
             <footer class="doc-footer">

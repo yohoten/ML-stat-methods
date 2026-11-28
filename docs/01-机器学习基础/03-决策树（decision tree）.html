@@ -10,9 +10,9 @@
     <meta name="lecture" content="L03">
     <meta name="source" content="OracleWDP·华育兴业">
     <meta name="copyright" content="北京华育兴业科技有限公司">
-    <link rel="stylesheet" href="../assets/css/lecture.css">
-    <link rel="stylesheet" href="../assets/css/reader.css">
-    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+    <link rel="stylesheet" href="assets/css/lecture.css">
+    <link rel="stylesheet" href="assets/css/reader.css">
+    <link rel="stylesheet" href="assets/css/print.css" media="print">
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
@@ -105,7 +105,7 @@
               <p>决策树(DecisionTree）是在已知各种情况发生概率的基础上，通过构成决策树来求取净现值的期望值大于等于零的概率，评价项目风险，判断其可行性的决策分析方法，是直观运用概率分析的一种图解法。</p>
               <p>决策树基于“树”结构进行决策的，这恰是人类在面临决策问题时一种很自然的处理机制。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/1e0ed833-bb5f-4321-b721-1e0795073e5e.jpeg" alt="决策树 插图 1" loading="lazy" decoding="async" width="370" height="408">
+                <img src="assets/img/L03/1e0ed833-bb5f-4321-b721-1e0795073e5e.jpeg" alt="决策树 插图 1" loading="lazy" decoding="async" width="370" height="408">
               </figure>
               <p>例如，我们要对“这是好瓜吗？”这样的问题进行决策时，通常会进行一系列的判断或“子决策”：我们先看“它是什么颜色？”，如果是“青绿色”，则我们再看“它的根蒂是什么形态？”，如果是“蜷缩”，我们再判断“它敲起来是什么声音？”，最后，我们得出最终决策：这是个好瓜。这个决策过程如上图所示。</p>
               <p>一般的，一颗决策树包含一个根结点，若干个内部结点和若干个叶结点；叶结点对应于决策结果，其他每个结点则对应于一个属性测试；每个结点包含的样本集合根据属性测试的结果被划分到子结点中；根结点包含样本全集。从根结点到每个叶结点的路径对应了一个判定测试序列。决策树学习的目的是为了产生一颗泛化能力强，即处理未见示例能力强的决策树。</p>
@@ -114,7 +114,7 @@
               <p>例如，我们根据天气状况来判断某天是否适合打网球。图中长方椭圆蓝色节点表示判断条件；橙色圆形节点表示决策结果；箭头表示在一个判断条件在不同情况下的决策路径。</p>
               <p>如果某一天情况是这样的：（天气：晴天；湿度：高，风力：强），那么按照这颗决策树，这一天不适合打网球？</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/31a0d5f0-8ae7-4f28-9cf2-085a2cae208e.png" alt="决策树 插图 2" loading="lazy" decoding="async" width="516" height="300">
+                <img src="assets/img/L03/31a0d5f0-8ae7-4f28-9cf2-085a2cae208e.png" alt="决策树 插图 2" loading="lazy" decoding="async" width="516" height="300">
               </figure>
               <h3 id="sec-决策树简史">
                 决策树简史</h3>
@@ -134,20 +134,20 @@
               <h3 id="sec-基本算法">
                 基本算法</h3>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/cf3fce74-5708-43e3-b6de-e47447fb9ad7.png" alt="决策树 插图 3" loading="lazy" decoding="async" width="1187" height="572">
+                <img src="assets/img/L03/cf3fce74-5708-43e3-b6de-e47447fb9ad7.png" alt="决策树 插图 3" loading="lazy" decoding="async" width="1187" height="572">
               </figure>
               <p>根据西瓜数据2.0来做例子。</p>
               <p>根据 “纹理”属性划分后，发现“纹理”为模糊的三个样本都是坏瓜，即递归返回情形（1）：当前结点包含的样本全属于同一类别，无需划分。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/f992f02b-1777-49a4-81fa-276090fa986f.png" alt="决策树 插图 4" loading="lazy" decoding="async" width="494" height="435">
+                <img src="assets/img/L03/f992f02b-1777-49a4-81fa-276090fa986f.png" alt="决策树 插图 4" loading="lazy" decoding="async" width="494" height="435">
               </figure>
               <p>同理，接下来对“纹理”为清晰的样本，再次根据“根蒂”属性划分后，发现“根蒂”为蜷缩的样本都是好瓜。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/bc6d1efd-c9cc-4a66-9210-f47a2c1d2c01.png" alt="决策树 插图 5" loading="lazy" decoding="async" width="507" height="252">
+                <img src="assets/img/L03/bc6d1efd-c9cc-4a66-9210-f47a2c1d2c01.png" alt="决策树 插图 5" loading="lazy" decoding="async" width="507" height="252">
               </figure>
               <p>“根蒂”为硬挺的样本全部是坏瓜，即递归返回情形（1）：此时只有“根蒂”为稍蜷的样本同时含有好瓜和坏瓜，因此需要继续进行划分。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/c17dab96-8623-491a-9fe3-42816fe3daee.png" alt="决策树 插图 6" loading="lazy" decoding="async" width="624" height="108">
+                <img src="assets/img/L03/c17dab96-8623-491a-9fe3-42816fe3daee.png" alt="决策树 插图 6" loading="lazy" decoding="async" width="624" height="108">
               </figure>
               <p>接下来对“根蒂”为稍蜷的样本，再次根据“色泽”属性进行划分后，发现“色泽”为青绿的样本全部都是好瓜，即递归返回的情形（1）；发现没有“色泽”为浅白的样本，即递归返回情形（3）：当前结点包含的样本集合为空，不能划分。因此把当前节点标记为叶结点，将其类别设定为其父结点所含样本最多的类别，即好瓜。</p>
               <h2 id="sec-划分选择">
@@ -158,7 +158,7 @@
               <p>信息熵 (entropy) 是度量样本集合“纯度”最常用的一种指标。</p>
               <p>假定当前样本集合D中第k 类样本所占的比例为(p_{k})(k=1,2,…,|y|)，则 D 的信息熵定义为</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/df9ed5b3-6cbb-4a12-a656-3dae1884ee41.png" alt="决策树 插图 7" loading="lazy" decoding="async" width="425" height="110">
+                <img src="assets/img/L03/df9ed5b3-6cbb-4a12-a656-3dae1884ee41.png" alt="决策树 插图 7" loading="lazy" decoding="async" width="425" height="110">
               </figure>
               <p>Ent(D)的值越小，则D的纯度越高。</p>
               <p>信息熵的值越大，表示随机变量的不确定性越高，即信息量越大。</p>
@@ -166,33 +166,33 @@
               <p>假定离散属性a的取值：({ a<sup>{1},a</sup>{2},…,a<sup>{V}})。(D</sup>{v}): D 中在a上取值为(a^{v})的样本集合</p>
               <p>以属性a对数据集 D 进行划分所获得的信息增益为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/6160885c-e310-4c7f-8d44-e2e2e6bee2cc.png" alt="决策树 插图 8" loading="lazy" decoding="async" width="688" height="344">
+                <img src="assets/img/L03/6160885c-e310-4c7f-8d44-e2e2e6bee2cc.png" alt="决策树 插图 8" loading="lazy" decoding="async" width="688" height="344">
               </figure>
               <p>一般而言，信息增益越大，则意味着使用属性a来进行划分所获得的“纯度提升”越大。因此，我们可用信息增益来进行决策树的划分属性选择。</p>
               <p>著名的ID3决策树学习算法就是以信息增益为准则来选择划分属性。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/7584d824-bff6-47ff-a31d-d5ead4678639.png" alt="决策树 插图 9" loading="lazy" decoding="async" width="579" height="442">
+                <img src="assets/img/L03/7584d824-bff6-47ff-a31d-d5ead4678639.png" alt="决策树 插图 9" loading="lazy" decoding="async" width="579" height="442">
               </figure>
               <p>以上表中的西瓜数据集2.0为例，该数据集包含17个训练样例，用以学习一颗能预测没剖开的是不是好瓜的决策树，根结点的信息熵为</p>
               <p>以属性“色泽”为例，其对应的3个数据子集分别为(D<sup>{1})(色泽=青绿)，(D</sup>{2})(色泽=乌黑)，(D^{3})(色泽=浅白)。</p>
               <p>子集(D^{1})包含编号为{1,4,6,10,13,17}的6个样例，其中正例占(p_{1}) = 3/6，反例占(p_{2})= 3/6。(D<sup>{2})，(D</sup>{3})同理， 3 个结点的信息熵为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/ad0400ef-45be-40bc-8efa-7a100a7cec61.png" alt="决策树 插图 10" loading="lazy" decoding="async" width="467" height="150">
+                <img src="assets/img/L03/ad0400ef-45be-40bc-8efa-7a100a7cec61.png" alt="决策树 插图 10" loading="lazy" decoding="async" width="467" height="150">
               </figure>
               <p>属性“色泽”的信息增益为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/ac263482-65f1-43c9-a427-09009f8aaa99.png" alt="决策树 插图 11" loading="lazy" decoding="async" width="873" height="184">
+                <img src="assets/img/L03/ac263482-65f1-43c9-a427-09009f8aaa99.png" alt="决策树 插图 11" loading="lazy" decoding="async" width="873" height="184">
               </figure>
               <p>类似的，其他属性的信息增益为：</p>
               <p>Gain(D,根蒂) = 0.143；Gain(D,敲声) = 0.141； Gain(D,纹理) = 0.381；</p>
               <p>Gain(D,脐部) = 0.289； Gain(D,触感) = 0.006</p>
               <p>显然，属性“纹理”的信息增益最大，其被选为划分属性。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/85fedd93-2a21-4625-abb3-acc59c3f5b97.png" alt="决策树 插图 12" loading="lazy" decoding="async" width="944" height="302">
+                <img src="assets/img/L03/85fedd93-2a21-4625-abb3-acc59c3f5b97.png" alt="决策树 插图 12" loading="lazy" decoding="async" width="944" height="302">
               </figure>
               <p>对每个分支结点做进一步划分，最终得到决策树。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/df31d0f3-ac2a-4287-8518-7ec708bf60b6.png" alt="决策树 插图 13" loading="lazy" decoding="async" width="969" height="523">
+                <img src="assets/img/L03/df31d0f3-ac2a-4287-8518-7ec708bf60b6.png" alt="决策树 插图 13" loading="lazy" decoding="async" width="969" height="523">
               </figure>
               <h3 id="sec-增益率">
                 增益率</h3>
@@ -201,11 +201,11 @@
               <p>C4.5决策树算法启发式：先从候选划分属性中找出信息增益高于平均水平的，再从中选取增益率最高的。</p>
               <p>增益率：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/fb5bf7e8-4636-4b54-81cf-00daf424881a.png" alt="决策树 插图 14" loading="lazy" decoding="async" width="433" height="81">
+                <img src="assets/img/L03/fb5bf7e8-4636-4b54-81cf-00daf424881a.png" alt="决策树 插图 14" loading="lazy" decoding="async" width="433" height="81">
               </figure>
               <p>其中：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/c7dc0f7e-c647-4262-88a6-92bcaf77d379.png" alt="决策树 插图 15" loading="lazy" decoding="async" width="391" height="86">
+                <img src="assets/img/L03/c7dc0f7e-c647-4262-88a6-92bcaf77d379.png" alt="决策树 插图 15" loading="lazy" decoding="async" width="391" height="86">
               </figure>
               <p>属性a的可能取值数目越多 (即 V 越大)，则 IV(a) 的值通常就越大。</p>
               <p>缺点:对取值数目少的属性有偏好。</p>
@@ -213,11 +213,11 @@
                 基尼指数</h3>
               <p>CART决策树算法使用基尼指数来选择划分属性。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/1ff8ebb9-b7dd-4216-98bb-4d61fae7d747.png" alt="决策树 插图 16" loading="lazy" decoding="async" width="590" height="121">
+                <img src="assets/img/L03/1ff8ebb9-b7dd-4216-98bb-4d61fae7d747.png" alt="决策树 插图 16" loading="lazy" decoding="async" width="590" height="121">
               </figure>
               <p>属性a的基尼指数：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/cf2c365b-0515-4132-ab87-a54ae9157708.png" alt="决策树 插图 17" loading="lazy" decoding="async" width="495" height="114">
+                <img src="assets/img/L03/cf2c365b-0515-4132-ab87-a54ae9157708.png" alt="决策树 插图 17" loading="lazy" decoding="async" width="495" height="114">
               </figure>
               <p>在候选属性集合中，选取那个使划分后基尼指数最小的属性。</p>
               <h2 id="sec-剪枝处理">
@@ -251,28 +251,28 @@
                 </li>
               </ul>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image19.png" alt="决策树 插图 18" loading="lazy" decoding="async" width="1400" height="348">
+                <img src="assets/img/L03/image19.png" alt="决策树 插图 18" loading="lazy" decoding="async" width="1400" height="348">
               </figure>
               <h3 id="sec-预剪枝">
                 预剪枝</h3>
               <p>基于信息增益准则，我们先选取“脐部”来对训练集进行划分，并产生三个分支，如下图所示。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image20.png" alt="决策树 插图 19" loading="lazy" decoding="async" width="1578" height="496">
+                <img src="assets/img/L03/image20.png" alt="决策树 插图 19" loading="lazy" decoding="async" width="1578" height="496">
               </figure>
               <p>是否应该进行这个划分？</p>
               <p>预剪枝要对划分前后的泛化性能进行估计。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image21.png" alt="决策树 插图 20" loading="lazy" decoding="async" width="828" height="314">
+                <img src="assets/img/L03/image21.png" alt="决策树 插图 20" loading="lazy" decoding="async" width="828" height="314">
               </figure>
               <p>若不进行划分，该结点将被标记为叶结点，其类别标记为训练样例数最多的类别，假设我们将这个叶结点标记为“好瓜”，则编号为{4,5,8}的样例被分类正确，验证精度为 3/7＝42.9%。</p>
               <p>若划分后，则编号为{4,5,8,11,12}的样例被分类正确，验证精度为 4/7＝71.4%&gt;42.9%。</p>
               <p>于是，用“脐部”进行划分得以确定。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image22.png" alt="决策树 插图 21" loading="lazy" decoding="async" width="2020" height="762">
+                <img src="assets/img/L03/image22.png" alt="决策树 插图 21" loading="lazy" decoding="async" width="2020" height="762">
               </figure>
               <p>预剪枝的基本思想是在每次进行属性划分之前，先计算划分后的子集的评价指标值，然后根据停止划分条件来判断是否进行属性划分。如果满足停止划分条件，则停止划分并将当前节点标记为叶节点，将样本集中的多数类别作为该叶节点的分类标记。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image23.png" alt="决策树 插图 22" loading="lazy" decoding="async" width="1012" height="326">
+                <img src="assets/img/L03/image23.png" alt="决策树 插图 22" loading="lazy" decoding="async" width="1012" height="326">
               </figure>
               <p>预剪枝缺点：</p>
               <ul>
@@ -295,25 +295,25 @@
               </ul>
               <p>后剪枝是一种在决策树构建完成后对其进行修剪的剪枝方法。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image24.png" alt="决策树 插图 23" loading="lazy" decoding="async" width="1464" height="924">
+                <img src="assets/img/L03/image24.png" alt="决策树 插图 23" loading="lazy" decoding="async" width="1464" height="924">
               </figure>
               <p>以上决策树验证集精度为42.9%。</p>
               <p>首先考虑结点⑥，若将其替换为叶结点，根据落在其上的训练样例{7,15}，将其标记为“好瓜”，测得验证集精度提高至 57.1%，于是决定剪枝。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image25.png" alt="决策树 插图 24" loading="lazy" decoding="async" width="1430" height="736">
+                <img src="assets/img/L03/image25.png" alt="决策树 插图 24" loading="lazy" decoding="async" width="1430" height="736">
               </figure>
               <p>然后考虑结点⑤若将其替换为叶结点，根据落在其上的训练样例{6,7,15}，将其标记为“好瓜”，测得验证集精度仍为 57.1%，可以不剪枝。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image26.png" alt="决策树 插图 25" loading="lazy" decoding="async" width="1176" height="510">
+                <img src="assets/img/L03/image26.png" alt="决策树 插图 25" loading="lazy" decoding="async" width="1176" height="510">
               </figure>
               <p>对结点②若将其替换为叶结点，根据落在其上的训练样例{1,2,3,14}，将其标记为“好瓜”，测得验证集精度仍为 71.4%，决定剪枝。</p>
               <p>同理，对结点③和①，先后替换为叶结点，均未测得验证集精度提升，于是不剪枝。</p>
               <p>最终，后剪枝得到的决策树：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image27.png" alt="决策树 插图 26" loading="lazy" decoding="async" width="1390" height="714">
+                <img src="assets/img/L03/image27.png" alt="决策树 插图 26" loading="lazy" decoding="async" width="1390" height="714">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image28.png" alt="决策树 插图 27" loading="lazy" decoding="async" width="2324" height="1112">
+                <img src="assets/img/L03/image28.png" alt="决策树 插图 27" loading="lazy" decoding="async" width="2324" height="1112">
               </figure>
               <p>后剪枝缺点：</p>
               <p>可能导致决策树过度剪枝，使模型欠拟合。</p>
@@ -356,7 +356,7 @@
               <p>同理属性“含糖率”的划分点：0.126。</p>
               <p>基于信息增益生成的决策树：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image29.png" alt="决策树 插图 28" loading="lazy" decoding="async" width="1182" height="588">
+                <img src="assets/img/L03/image29.png" alt="决策树 插图 28" loading="lazy" decoding="async" width="1182" height="588">
               </figure>
               <p>若当前结点划分属性为连续属性，该属性还可作为其后代结点的划分属性。</p>
               <h3 id="sec-缺失值处理">
@@ -368,38 +368,38 @@
               <p>基本思路：样本赋权，权重划分</p>
               <p>仅通过无缺失值的样例来判断划分属性的优劣</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image30.png" alt="决策树 插图 29" loading="lazy" decoding="async" width="1208" height="862">
+                <img src="assets/img/L03/image30.png" alt="决策树 插图 29" loading="lazy" decoding="async" width="1208" height="862">
               </figure>
               <p>学习开始时，根结点包含样例集 D 中全部17个样例，权重均为 1。</p>
               <p>以属性“色泽”为例，该属性上无缺失值的样例子集信息熵为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/96370821-d364-4ff6-9216-e9d94ec7d42c.png" alt="决策树 插图 30" loading="lazy" decoding="async" width="539" height="108">
+                <img src="assets/img/L03/96370821-d364-4ff6-9216-e9d94ec7d42c.png" alt="决策树 插图 30" loading="lazy" decoding="async" width="539" height="108">
               </figure>
               <p>以属性“色泽”为例，令({\widetilde{D}}<sup>{1}),({\widetilde{D}}</sup>{2}),({\widetilde{D}}^{3})分别表示在属性“色泽”上取值为“青绿”“乌黑”以及“浅白”的样本子集，有：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/797dfd98-8b9d-47da-9060-17071c42d0df.png" alt="决策树 插图 31" loading="lazy" decoding="async" width="972" height="116">
+                <img src="assets/img/L03/797dfd98-8b9d-47da-9060-17071c42d0df.png" alt="决策树 插图 31" loading="lazy" decoding="async" width="972" height="116">
               </figure>
               <p>因此，样本子集(\widetilde{D})上属性“色泽”的信息增益为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image33.png" alt="决策树 插图 32" loading="lazy" decoding="async" width="1230" height="226">
+                <img src="assets/img/L03/image33.png" alt="决策树 插图 32" loading="lazy" decoding="async" width="1230" height="226">
               </figure>
               <p>于是，样本集 D 上属性“色泽”的信息增益为：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/809990cb-b995-40c5-80ab-6ae7c27fa391.png" alt="决策树 插图 33" loading="lazy" decoding="async" width="731" height="51">
+                <img src="assets/img/L03/809990cb-b995-40c5-80ab-6ae7c27fa391.png" alt="决策树 插图 33" loading="lazy" decoding="async" width="731" height="51">
               </figure>
               <p>区别 ：无缺失值样例占比</p>
               <p>类似地可计算出所有属性在数据集上的信息增益：</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/165721ad-7f39-4d27-876f-21cd0f26f394.png" alt="决策树 插图 34" loading="lazy" decoding="async" width="528" height="129">
+                <img src="assets/img/L03/165721ad-7f39-4d27-876f-21cd0f26f394.png" alt="决策树 插图 34" loading="lazy" decoding="async" width="528" height="129">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image36.png" alt="决策树 插图 35" loading="lazy" decoding="async" width="1252" height="888">
+                <img src="assets/img/L03/image36.png" alt="决策树 插图 35" loading="lazy" decoding="async" width="1252" height="888">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image37.png" alt="决策树 插图 36" loading="lazy" decoding="async" width="698" height="384">
+                <img src="assets/img/L03/image37.png" alt="决策树 插图 36" loading="lazy" decoding="async" width="698" height="384">
               </figure>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image38.png" alt="决策树 插图 37" loading="lazy" decoding="async" width="644" height="314">
+                <img src="assets/img/L03/image38.png" alt="决策树 插图 37" loading="lazy" decoding="async" width="644" height="314">
               </figure>
               <h2 id="sec-多变量决策树">
                 多变量决策树</h2>
@@ -408,12 +408,12 @@
                 轴平行划分</h3>
               <p>决策树的分类边界特点：轴平行，即它的分类边界又 若干个与坐标轴平行的分段组成。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image39.png" alt="决策树 插图 38" loading="lazy" decoding="async" width="2154" height="840">
+                <img src="assets/img/L03/image39.png" alt="决策树 插图 38" loading="lazy" decoding="async" width="2154" height="840">
               </figure>
               <p>如上图，显然，边界的每一段都是与坐标轴平行的。这样的分类边界使得学习结果有较好的可解释性，因为每一段划分都直接对应了某个属性取值。</p>
               <p>学习任务所对应的分类边界很复杂时，需要非常多段划分才能获得较好的近似</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image40.png" alt="决策树 插图 39" loading="lazy" decoding="async" width="1802" height="824">
+                <img src="assets/img/L03/image40.png" alt="决策树 插图 39" loading="lazy" decoding="async" width="1802" height="824">
               </figure>
               <p>此时的决策树会相当复杂，由于要进行大量的属性测试，预测时间开销会很大。</p>
               <h3 id="sec-多变量决策树-2">
@@ -421,7 +421,7 @@
               <p>多变量决策树：每个非叶结点不仅考虑一个属性。</p>
               <p>例如“斜决策树” (oblique decision tree) 不是为每个非叶结点寻找最优划分属性，而是建立一个线性分类器。</p>
               <figure class="doc-figure">
-                <img src="../assets/img/L03/image41.png" alt="决策树 插图 40" loading="lazy" decoding="async" width="2128" height="662">
+                <img src="assets/img/L03/image41.png" alt="决策树 插图 40" loading="lazy" decoding="async" width="2128" height="662">
               </figure>
               <p>更复杂的“混合决策树”甚至可以在结点嵌入神经网络或其他非线性模型。</p>
             </main>

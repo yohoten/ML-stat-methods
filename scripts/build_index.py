@@ -261,7 +261,7 @@ def build_manifest(repo_url: str) -> dict:
                 if p.name == "README.md" or not published(rel):
                     continue
                 prefix = sub.name.split("-", 1)[0]
-                docs.append({"file": p.name, "path": rel, "chapter": f"{prefix}-{kind}",
+                docs.append({"file": p.name, "path": rel, "chapter": f"{prefix}-{kind}", "type": kind,
                              "topic": p.stem, "size": round(p.stat().st_size / 1024, 1)})
 
     # projects：10 个小组专题，目录名 NN_主题
@@ -292,12 +292,12 @@ def build_manifest(repo_url: str) -> dict:
     ref_root = ROOT / "references"
     if ref_root.is_dir():
         for p in sorted(ref_root.glob("*.pdf")):
-            cases.append({"name": p.stem, "files": 1,
+            rel = f"references/{p.name}"
+            cases.append({"name": p.stem, "path": rel, "files": 1,
                           "size": round(p.stat().st_size / 1024 / 1024, 2),
-                          "note": "教材 PDF：本地保留，不随仓库发布（.gitignore）",
-                          "published": False})
+                          "note": "教材 PDF", "published": published(rel)})
     modelit_files = len(cases)
-    modelit_local_only = bool(cases)
+    modelit_local_only = any(not c["published"] for c in cases)
 
     modules = {}
     for n in notebooks:
@@ -716,6 +716,26 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New R
   .math-tag{right:8px;font-size:10px}
   .math-copy{opacity:1;top:4px;right:4px}
 }
+/* 教材阅读页 */
+.reader{display:grid;grid-template-columns:minmax(220px,270px) minmax(0,1fr);gap:14px;align-items:start}
+.reader-list{display:flex;flex-direction:column;gap:6px;position:sticky;top:calc(var(--topbar) + 14px)}
+.reader-item{display:block;width:100%;text-align:left;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);color:inherit;font:inherit;cursor:pointer}
+.reader-item:hover{border-color:var(--line-strong);box-shadow:var(--shadow-hover)}
+.reader-item strong{display:block;font-size:12.5px;font-weight:600;line-height:1.4}
+.reader-item small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.reader-item.active{border-color:var(--accent);background:var(--accent-soft)}
+.reader-stage{min-width:0}
+.reader-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.reader-frame{width:100%;height:calc(100vh - var(--topbar) - 168px);min-height:520px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel-2)}
+.reader-empty{border:1px dashed var(--line-strong);border-radius:var(--radius);background:var(--panel-2);padding:34px 22px;text-align:center}
+.reader-empty p{margin:0 0 10px}
+/* 专注模式与回顶 */
+body.focus .sidebar{display:none}
+body.focus .shell{grid-template-columns:minmax(0,1fr)}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:45;width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;font-size:16px;opacity:0;pointer-events:none;transition:opacity .18s}
+#toTop.show{opacity:1;pointer-events:auto}
+.md-tools{display:flex;gap:6px;justify-content:flex-end;margin:0 0 4px}
+@media (max-width:900px){.reader{grid-template-columns:1fr}.reader-list{position:static;flex-direction:row;overflow:auto}.reader-item{min-width:200px}.reader-frame{height:70vh}}
 </style>
 </head>
 <body>
@@ -729,6 +749,7 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New R
     <span>搜索 notebook、数据、文档…</span><kbd>Ctrl K</kbd>
   </button>
   <div class="top-actions">
+    <button class="icon-btn" id="focusBtn" aria-label="切换专注模式" title="专注模式（隐藏侧栏）">⛶</button>
     <button class="icon-btn" id="themeBtn" aria-label="切换深浅色">◐</button>
     <a class="btn ghost" id="repoLink" target="_blank" rel="noopener noreferrer" hidden>GitHub</a>
   </div>
@@ -740,6 +761,7 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Times New R
   </aside>
   <main id="main" tabindex="-1"></main>
 </div>
+<button id="toTop" aria-label="回到顶部" title="回到顶部">↑</button>
 
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
@@ -784,9 +806,9 @@ const pad = n => String(n).padStart(2, '0');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => new Intl.NumberFormat('zh-CN').format(n);
 const size = kb => kb >= 1024 ? (kb / 1024).toFixed(1) + ' MB' : Math.round(kb) + ' KB';
-const state = {view:'overview', nbQuery:'', nbModule:'all', nbStatus:'all', nbSort:'num', dataQuery:'', dataKind:'all', showImages:false, currentNb:0, previewQuery:'', cache:{}, palette:[], pIdx:0};
+const state = {view:'overview', nbQuery:'', nbModule:'all', nbStatus:'all', nbSort:'num', dataQuery:'', dataKind:'all', docQuery:'', docType:'all', book:0, bookPage:1, mdScale:1, showImages:false, currentNb:0, previewQuery:'', cache:{}, palette:[], pIdx:0};
 
-const NAV = [['overview','概览'],['notebooks','Notebooks'],['data','数据'],['docs','文档'],['ppts','项目'],['manual','第三方'],['modelit','参考书'],['tools','工具'],['about','关于']];
+const NAV = [['overview','概览'],['notebooks','Notebooks'],['data','数据'],['docs','文档'],['ppts','项目'],['manual','第三方'],['modelit','教材阅读'],['tools','工具'],['about','关于']];
 
 function navCount(id){
   if(id === 'notebooks') return M.notebooks.length;
@@ -1028,20 +1050,51 @@ AFTER.data = paintDataRows;
 RENDER.docs = () => `
   <header class="page-head">
     <p class="eyebrow">Documents</p>
-    <h1>教材正文</h1>
-    <p class="lede">${M.docs.length} 个文件：21 篇 Markdown 笔记、8 讲 HTML 讲义与 25 份教材 PDF；只读资料，不参与代码运行。</p>
+    <h1>笔记与讲义</h1>
+    <p class="lede">${M.docs.length} 个文件：21 篇 Markdown 笔记、8 讲 HTML 讲义与 25 份 PDF。Markdown 在页内渲染，PDF 进入阅读页，HTML 在新标签打开。</p>
   </header>
+  <div class="toolbar">
+    <input id="docQuery" class="input" type="search" placeholder="搜索标题、编号或文件名…" value="${esc(state.docQuery)}">
+    <select id="docType" class="input" aria-label="按类型筛选">
+      ${[['all', '全部类型'], ['笔记', '笔记'], ['讲义', '讲义'], ['教材', 'PDF']].map(([v, t]) => `<option value="${v}"${state.docType === v ? ' selected' : ''}>${t}</option>`).join('')}
+    </select>
+    <span class="toolbar-note" id="docCount"></span>
+  </div>
   <div class="table-wrap">
     <table class="table">
       <thead><tr><th>章 / 类型</th><th>主题</th><th>文件</th><th class="num">体积</th></tr></thead>
-      <tbody>${M.docs.map(d => `<tr>
-        <td class="mono">${esc(d.chapter)}</td>
-        <td>${esc(d.topic || '—')}</td>
-        <td><a href="${encodeURI(d.path)}" target="_blank" rel="noopener">${esc(d.file)}</a></td>
-        <td class="num">${size(d.size)}</td>
-      </tr>`).join('')}</tbody>
+      <tbody id="docRows"></tbody>
     </table>
   </div>`;
+
+function filteredDocs(){
+  const q = state.docQuery.trim().toLowerCase();
+  return M.docs.filter(d => {
+    if(state.docType !== 'all' && d.type !== state.docType) return false;
+    if(!q) return true;
+    return (`${d.chapter} ${d.topic} ${d.file}`).toLowerCase().includes(q);
+  });
+}
+function paintDocs(){
+  const tbody = $('#docRows');
+  if(!tbody) return;
+  const list = filteredDocs();
+  tbody.innerHTML = list.map(d => {
+    const isPdf = d.path.toLowerCase().endsWith('.pdf');
+    const cell = isPdf
+      ? `<button class="btn small" data-book-path="${esc(d.path)}">阅读</button> <a class="small" href="${encodeURI(d.path)}" target="_blank" rel="noopener">原文件</a>`
+      : `<a href="${encodeURI(d.path)}" target="_blank" rel="noopener">${esc(d.file)}</a>`;
+    return `<tr>
+      <td class="mono">${esc(d.chapter)}</td>
+      <td>${esc(d.topic || '—')}</td>
+      <td>${cell}</td>
+      <td class="num">${size(d.size)}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="4" class="muted">没有匹配的文档。</td></tr>';
+  const c = $('#docCount');
+  if(c) c.textContent = `${list.length} / ${M.docs.length} 份`;
+}
+AFTER.docs = paintDocs;
 
 RENDER.ppts = () => `
   <header class="page-head">
@@ -1071,24 +1124,83 @@ RENDER.manual = () => `
     </table>
   </div>`;
 
-RENDER.modelit = () => `
+RENDER.modelit = () => {
+  const books = M.modelit.cases;
+  if(!books.length){
+    return `<header class="page-head"><p class="eyebrow">Reader</p><h1>教材阅读</h1><p class="lede">references/ 中暂无 PDF。</p></header>`;
+  }
+  return `
   <header class="page-head">
-    <p class="eyebrow">Cases</p>
-    <h1>参考书（本地）</h1>
-    <p class="lede">${M.modelit.cases.length} 份教材 PDF，本地保留、不随仓库发布；引用与许可见 THIRD-PARTY.md。</p>
-    ${M.modelit.localOnly ? '<div class="callout warn">此目录被 .gitignore 排除，仅在本地工作树中可见；GitHub Pages 上只保留说明，不提供文件下载。</div>' : ''}
+    <p class="eyebrow">Reader</p>
+    <h1>教材阅读</h1>
+    <p class="lede">${books.length} 份 PDF，按需加载后在页内翻页；切换到“新标签”可获得更完整的阅读器功能。</p>
   </header>
-  <div class="grid-cards">
-    ${M.modelit.cases.map(c => `<article class="case">
-      <h3>${esc(c.name)} ${c.published ? '' : '<span class="badge warn">本地</span>'}</h3>
-      <p>${esc(c.note || '—')}</p>
-      <p class="mono" style="margin-top:8px">${c.files} 个文件 · ${c.size} MB</p>
-    </article>`).join('')}
-  </div>
-  <section class="card" style="margin-top:14px">
-    <h2>约定</h2>
-    <p class="small muted">一个案例一个目录；随机过程显式传入种子；输出写入案例内 output/；超过 5 MB 的数据走 LFS 或下载脚本。</p>
-  </section>`;
+  ${M.modelit.localOnly ? '<div class="callout warn">部分 PDF 未随仓库发布，Pages 上可能无法打开；本地工作树不受影响。</div>' : ''}
+  <div class="reader">
+    <aside class="reader-list" aria-label="教材列表">
+      ${books.map((b, i) => `<button class="reader-item" data-book="${i}"><strong>${esc(bookLabel(b.name))}</strong><small>${esc(b.name)} · ${b.size} MB</small></button>`).join('')}
+    </aside>
+    <section class="reader-stage">
+      <div class="reader-bar">
+        <strong id="bookTitle" style="flex:1 1 220px;font-size:13px"></strong>
+        <label class="small muted" for="pdfPage">页</label>
+        <input id="pdfPage" class="input" type="number" min="1" value="1" style="width:76px">
+        <button class="btn small" data-action="pdf-go">跳转</button>
+        <select id="pdfZoom" class="input" aria-label="缩放">
+          <option value="page-width">适应宽度</option>
+          <option value="page-fit">整页</option>
+          <option value="100">100%</option>
+        </select>
+        <button class="btn small" data-action="pdf-open">新标签</button>
+        <button class="btn small" data-action="pdf-copy">复制路径</button>
+      </div>
+      <iframe id="pdfFrame" class="reader-frame" title="PDF 阅读器" loading="lazy" hidden></iframe>
+      <div class="reader-empty" id="readerEmpty">
+        <p><strong id="readerEmptyTitle"></strong></p>
+        <p class="small muted">PDF 按需加载，避免进入页面时就下载整本文件。</p>
+        <button class="btn primary" data-action="pdf-load">开始阅读</button>
+      </div>
+      <p class="tool-note" style="margin-top:8px">若此处空白：确认 <code>references/</code> 已随仓库发布，或改用本地 <code>python -m http.server</code> 访问；<code>file://</code> 下浏览器会拦截 PDF 内嵌。</p>
+    </section>
+  </div>`;
+};
+
+function bookLabel(name){ return name.replace(/^P\d+_/, '').replace(/\.pdf$/i, '').slice(0, 34); }
+function bookSrc(i, page, zoom){
+  const b = M.modelit.cases[i];
+  if(!b) return '';
+  return encodeURI(b.path) + `#page=${page || 1}&zoom=${zoom || 'page-width'}`;
+}
+function openBook(i, page, load){
+  const b = M.modelit.cases[i];
+  if(!b) return;
+  state.book = i;
+  state.bookPage = page || 1;
+  $$('.reader-item').forEach(el => el.classList.toggle('active', Number(el.dataset.book) === i));
+  const title = $('#bookTitle');
+  if(title) title.textContent = b.name;
+  const input = $('#pdfPage');
+  if(input) input.value = state.bookPage;
+  const frame = $('#pdfFrame');
+  const empty = $('#readerEmpty');
+  if(load){
+    if(frame){ frame.hidden = false; frame.src = bookSrc(i, state.bookPage, $('#pdfZoom')?.value || 'page-width'); }
+    if(empty) empty.hidden = true;
+  }else{
+    if(frame){ frame.hidden = true; frame.removeAttribute('src'); }
+    if(empty){
+      empty.hidden = false;
+      const t = $('#readerEmptyTitle');
+      if(t) t.textContent = `${b.name} · ${b.size} MB`;
+    }
+  }
+}
+function pdfGo(){
+  const i = state.book == null ? 0 : state.book;
+  const n = Math.max(1, Number($('#pdfPage')?.value) || 1);
+  openBook(i, n, true);
+}
+AFTER.modelit = () => openBook(state.book || 0, state.bookPage || 1, false);
 
 RENDER.tools = () => `
   <header class="page-head">
@@ -1191,6 +1303,7 @@ python scripts/build_index.py --repo-url https://github.com/yohoten/ML-stat-meth
     <div class="small muted">
       <p><kbd>Ctrl/⌘ K</kbd> 或 <kbd>/</kbd> 打开全局检索 · <kbd>Esc</kbd> 关闭弹层 · <kbd>↑</kbd>/<kbd>↓</kbd> 选择结果 · <kbd>Enter</kbd> 打开。</p>
       <p>Notebook 列表可按编号、标题、代码量或体积排序，可从当前筛选结果随机打开一篇，也可将筛选结果一键复制为 Markdown 表格；预览弹窗支持按单元筛选、章节跳转与逐单元复制代码，图片显示状态会被记住。</p>
+      <p>顶栏 <kbd>⛶</kbd> 进入专注模式（隐藏侧栏，状态会记住）；右下角圆形按钮回到顶部；Markdown 文档右上角可调字号。</p>
       <p><b>公式：</b>Notebook / Markdown 中的 <code>$...$</code> 与 <code>$$...$$</code>（以及 <code>\(...\)</code>、<code>\[...\]</code>）使用浏览器原生 MathML 渲染，不依赖 CDN 或外部字体；块公式悬停可复制 TeX 源码。</p>
     </div>
   </section>
@@ -1201,7 +1314,7 @@ python scripts/build_index.py --repo-url https://github.com/yohoten/ML-stat-meth
   </section>
   <section class="card">
     <h2>仓库文档</h2>
-    <p class="small muted">点击在页内渲染 Markdown，无需离开导航页（Pages 下也可直接使用）。</p>
+    <p class="small muted">点击在页内渲染 Markdown，无需离开导航页（Pages 下也可直接使用）。PDF 教材在「教材阅读」页内嵌翻页，HTML 讲义在新标签打开。</p>
     <div class="actions">
       <button class="btn small" data-doc="README.md">README</button>
       <button class="btn small" data-doc="notebooks/README.md">notebooks/README</button>
@@ -1777,10 +1890,15 @@ async function openDoc(path){
   try{
     const res = await fetch(encodeURI(path), {cache:'no-store'});
     if(!res.ok) throw new Error('HTTP ' + res.status);
-    $('#drawerBody').innerHTML = `<div class="md">${mdToHtml(await res.text())}</div>`;
+    $('#drawerBody').innerHTML = `<div class="md-tools"><button class="btn small" data-action="md-minus" aria-label="缩小字号">A−</button><button class="btn small" data-action="md-plus" aria-label="放大字号">A+</button></div><div class="md" id="docMd">${mdToHtml(await res.text())}</div>`;
+    applyMdScale();
   }catch(err){
     $('#drawerBody').innerHTML = `<div class="callout bad">无法读取 <code>${esc(path)}</code>：${esc(err.message)}。请通过 HTTP 或 GitHub Pages 打开本页。</div>`;
   }
+}
+function applyMdScale(){
+  const el = $('#docMd');
+  if(el) el.style.fontSize = (15 * (state.mdScale || 1)).toFixed(1) + 'px';
 }
 function toast(msg){
   const el = $('#toast');
@@ -1812,6 +1930,7 @@ function buildPalette(){
   M.data.forEach(d => items.push({kind:'数据', label:d.name, meta:size(d.size), run:() => { go('data'); state.dataQuery = d.name; const q = $('#dataQuery'); if(q) q.value = d.name; paintDataRows(); }}));
   M.docs.forEach(d => items.push({kind:'文档', label:`第 ${d.chapter} 章 ${d.topic}`, meta:'PDF', run:() => go('docs')}));
   M.ppts.forEach(p => items.push({kind:'项目', label:`${p.chapter} ${p.topic}`, meta:'PPTX', run:() => go('ppts')}));
+  M.modelit.cases.forEach((b, i) => items.push({kind:'教材', label:b.name, meta:b.size + ' MB', run:() => { go('modelit'); setTimeout(() => openBook(i, 1, true), 0); }}));
   return items;
 }
 function openPalette(){
@@ -1931,6 +2050,15 @@ document.addEventListener('click', e => {
   if(nav){ go(nav.dataset.view); return; }
   const doc = t.closest('[data-doc]');
   if(doc){ openDoc(doc.dataset.doc); return; }
+  const bk = t.closest('[data-book]');
+  if(bk){ openBook(Number(bk.dataset.book), 1, true); return; }
+  const bp = t.closest('[data-book-path]');
+  if(bp){
+    const i = M.modelit.cases.findIndex(x => x.path === bp.dataset.bookPath);
+    go('modelit');
+    if(i >= 0) setTimeout(() => openBook(i), 0);
+    return;
+  }
   const nb = t.closest('[data-nb]');
   if(nb){ openNotebook(Number(nb.dataset.nb)); return; }
   const pv = t.closest('[data-preview]');
@@ -1981,6 +2109,14 @@ document.addEventListener('click', e => {
       const n = M.notebooks.find(x => x.num === Number($('#citeNb')?.value));
       if(n) copyText(`[${pad(n.num)} ${n.title}](${n.path})`);
     }
+    if(a === 'pdf-go') pdfGo();
+    if(a === 'pdf-load') openBook(state.book || 0, state.bookPage || 1, true);
+    if(a === 'pdf-open'){ const b = M.modelit.cases[state.book || 0]; if(b) window.open(encodeURI(b.path), '_blank', 'noopener'); }
+    if(a === 'pdf-copy'){ const b = M.modelit.cases[state.book || 0]; if(b) copyText(b.path); }
+    if(a === 'md-plus' || a === 'md-minus'){
+      state.mdScale = Math.min(1.5, Math.max(0.85, (state.mdScale || 1) + (a === 'md-plus' ? 0.1 : -0.1)));
+      applyMdScale();
+    }
     return;
   }
   if(t.id === 'drawer') closeLayer('drawer');
@@ -1992,6 +2128,7 @@ document.addEventListener('input', e => {
   const t = e.target;
   if(t.id === 'nbQuery'){ state.nbQuery = t.value; paintNbRows(); }
   if(t.id === 'dataQuery'){ state.dataQuery = t.value; paintDataRows(); }
+  if(t.id === 'docQuery'){ state.docQuery = t.value; paintDocs(); }
   if(t.id === 'paletteInput'){ state.pIdx = 0; renderPalette(t.value); }
   if(t.id === 'depQuery'){ renderDeps(t.value); }
   if(t.id === 'previewFind'){
@@ -2006,6 +2143,8 @@ document.addEventListener('change', e => {
   if(t.id === 'nbStatus'){ state.nbStatus = t.value; paintNbRows(); }
   if(t.id === 'nbSort'){ state.nbSort = t.value; paintNbRows(); }
   if(t.id === 'dataKind'){ state.dataKind = t.value; paintDataRows(); }
+  if(t.id === 'docType'){ state.docType = t.value; paintDocs(); }
+  if(t.id === 'pdfZoom'){ if(state.book != null) openBook(state.book, state.bookPage, true); }
   if(t.id === 'envOs' || t.id === 'envMl'){ refreshEnv(); }
   if(t.id === 'imgToggle'){
     state.showImages = t.checked;
@@ -2048,11 +2187,21 @@ function initTheme(){
       state.showImages = true;
       $('#imgToggle').checked = true;
     }
+    if(localStorage.getItem('index-focus') === '1') document.body.classList.add('focus');
   }catch(e){}
 }
 $('#themeBtn').addEventListener('click', () => {
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
 });
+$('#focusBtn').addEventListener('click', () => {
+  const on = document.body.classList.toggle('focus');
+  try{ localStorage.setItem('index-focus', on ? '1' : '0'); }catch(e){}
+});
+const toTopBtn = $('#toTop');
+if(toTopBtn) toTopBtn.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+window.addEventListener('scroll', () => {
+  if(toTopBtn) toTopBtn.classList.toggle('show', window.scrollY > 480);
+}, {passive:true});
 $('#searchOpen').addEventListener('click', openPalette);
 if(M.repo.url){
   const a = $('#repoLink');
