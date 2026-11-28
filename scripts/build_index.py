@@ -894,7 +894,7 @@ RENDER.overview = () => {
     <h2>快速开始</h2>
     <pre id="quickCmds">py -3.11 -m venv .venv
 .venv\\Scripts\\activate
-python -m pip install -r requirements.txt
+python -m pip install -e ".[dev]"
 python scripts/check_project.py
 jupyter lab</pre>
     <div class="tool-row">
@@ -991,11 +991,6 @@ RENDER.data = () => `
   </header>
   <div class="toolbar">
     <input id="dataQuery" class="input" type="search" placeholder="搜索文件名或引用编号…" value="${esc(state.dataQuery)}">
-    <select id="dataKind" class="input" aria-label="数据类型">
-      <option value="all">全部</option>
-      <option value="root"${state.dataKind==='root'?' selected':''}>根目录</option>
-      <option value="textbook"${state.dataKind==='textbook'?' selected':''}>教材数据</option>
-    </select>
     <button class="btn" data-action="verify-data">校验可访问性</button>
     <span class="toolbar-note" id="dataCount"></span>
   </div>
