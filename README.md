@@ -1,14 +1,15 @@
 # 机器学习与统计方法
 
-> 课程资料与小组项目仓库：7 篇课程 notebook、10 个算法专题项目、21 篇课程笔记与配套讲义，以及第三方实验与教材索引。
+> 课程资料与小组项目仓库：13 篇 notebook（00—12）、10 个算法专题项目、21 篇课程笔记与 8 讲讲义，以及第三方实验与教材索引。
 
 ## 目录结构
 
 ```text
 .
-├─ notebooks/                  # 7 篇课程 notebook + 6 篇 IBM 实验（平铺）+ 版式规范
+├─ notebooks/                  # 13 篇 notebook 平铺（00—12）+ 规范与索引
 │  ├─ 00.机器学习课程笔记.ipynb
-│  ├─ 01.机器学习概述.ipynb … 06.贷款违约预测.ipynb
+│  ├─ 01.机器学习概述.ipynb … 06.贷款违约预测.ipynb     # 自有课程
+│  ├─ 07.IBM简单线性回归.ipynb … 12.IBM协同过滤推荐.ipynb # 第三方存档
 │  ├─ STYLE.md                 # 命名与单元格规范
 │  ├─ README.md                # notebook 索引
 │  └─ model/                   # 生成物（*.pth 已忽略）
@@ -60,10 +61,14 @@ jupyter lab
 | 04 | KNN 分类/回归、手写数字 | `data/handwritten_digits.csv` |
 | 05 | 逻辑回归 | `data/examination_admitted_data.csv` |
 | 06 | 贷款违约预测（期末作业） | `data/loan_train.csv`、`data/loan_test.csv`（待补） |
+| 07 | IBM：简单线性回归（CO₂ 排放） | 远程 S3 |
+| 08 | IBM：SVM 乳腺癌分类 | 远程 S3 |
+| 09 | IBM：K-Means 客户分群 | 远程 S3 |
+| 10 | IBM：DBSCAN 天气聚类 | 远程 S3 |
+| 11 | IBM：基于内容的电影推荐 | 远程 S3 |
+| 12 | IBM：协同过滤电影推荐 | 远程 S3 |
 
-完整索引、生成物说明与新增流程见 [`notebooks/README.md`](notebooks/README.md)；命名与单元格规范见 [`notebooks/STYLE.md`](notebooks/STYLE.md)。
-
-相同目录下另有 6 篇 IBM Cognitive Class 实验，编号 07—12，以 `IBM` 前缀标识来源；数据从远程 S3 读取，不保证可直接运行。
+00—06 为自有课程，07—12 为 IBM Cognitive Class 实验存档（`IBM` 前缀标识来源）。完整索引、生成物说明与新增流程见 [`notebooks/README.md`](notebooks/README.md)；命名规范见 [`notebooks/STYLE.md`](notebooks/STYLE.md)。
 
 ## 课程笔记
 
@@ -76,7 +81,7 @@ jupyter lab
 
 ## 小组项目
 
-10 个算法专题位于 [`projects/`](projects/)，以 PPT/DOC、论文与部分 MATLAB/C++ 代码为主，索见 [`projects/README.md`](projects/README.md)。
+10 个算法专题位于 [`projects/`](projects/)，以 PPT/DOC、论文与部分 MATLAB/C++ 代码为主，索引见 [`projects/README.md`](projects/README.md)。
 
 ## 数据
 
@@ -87,7 +92,7 @@ jupyter lab
 
 ## 第三方内容
 
-- [`notebooks/`](notebooks/)：6 篇 IBM Cognitive Class 实验 notebook，编号 07—12（`07.IBM…` — `12.IBM…`），原名与主题的对应关系见 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
+- 6 篇 IBM Cognitive Class 实验 notebook 位于 [`notebooks/`](notebooks/)，编号 07—12，原名与现文件名的对应关系见 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
 - [`third_party/libsvm-3.12/`](third_party/libsvm-3.12/)：LIBSVM 3.12 源码与文档，保留原始 COPYRIGHT。
 
 版权与许可说明见 [`THIRD-PARTY.md`](THIRD-PARTY.md)。
@@ -103,7 +108,7 @@ make check-docs                              # 校验 docs 结构与引用
 pre-commit install && pre-commit run --all-files
 ```
 
-检查器覆盖命名、数据引用、路径合法性、notebook 卫生、文档链接等 18 条规则。当前未修复项记录在 `.check_baseline.json`，主要是 06 号 notebook 缺失的两个贷款 CSV；基线外的 ERROR 会阻断提交。
+当前结果：**ERROR 2（基线内 2，基线外 0）/ WARN 19 / INFO 8**，检查通过。2 条基线项都是 06 号 notebook 缺失的贷款 CSV；WARN 主要来自 IBM 实验的旧内核、nbformat 版本与内嵌图片。18 条规则覆盖命名、数据引用、路径合法性、notebook 卫生与文档链接。
 
 ## 约定
 

@@ -843,7 +843,7 @@ RENDER.overview = () => {
     <div class="hero-copy">
       <p class="eyebrow"><span class="eyebrow-dot"></span>机器学习与统计方法 · 课程仓库</p>
       <h1>把算法原理，变成<span class="accent">可复现的代码</span></h1>
-      <p class="lede">${c.notebooks} 篇 notebook 覆盖机器学习概述、线性回归、K 近邻、逻辑回归与课程综合作业；配套 21 篇笔记、8 讲 HTML 讲义与 25 份教材 PDF，数据统一放在仓库根 data/。每个公式都能沿着代码回到可运行的单元。</p>
+      <p class="lede">${c.notebooks} 篇 notebook 编号 00—12：00—06 为课程主线，07—12 为 IBM 实验存档；配套 21 篇笔记、8 讲 HTML 讲义与 25 份 PDF，数据统一放在仓库根 data/。每个公式都能沿着代码回到可运行的单元。</p>
       <div class="hero-actions">
         <button class="btn primary" data-view="notebooks">浏览 ${c.notebooks} 篇 notebook</button>
         <button class="btn" data-view="tools">打开工具集</button>
@@ -867,7 +867,7 @@ RENDER.overview = () => {
     </div>
   </section>
   <div class="kpis">
-    <div class="kpi"><span>Notebooks</span><strong>${c.notebooks}</strong><small>${c.modules} 类主题 · 00—${pad(c.notebooks - 1)}</small></div>
+    <div class="kpi"><span>Notebooks</span><strong>${c.notebooks}</strong><small>${c.modules} 类主题 · 00—12</small></div>
     <div class="kpi"><span>数据文件</span><strong>${c.data}</strong><small>另有配图 ${c.textbook} 张</small></div>
     <div class="kpi"><span>笔记 / 讲义</span><strong>${c.docs}</strong><small>Markdown · HTML · PDF</small></div>
     <div class="kpi"><span>小组项目</span><strong>${c.ppts}</strong><small>10 个算法专题</small></div>
@@ -905,14 +905,14 @@ jupyter lab</pre>
   </section>
   <section class="card">
     <h2>仓库结构</h2>
-    <pre class="tree">notebooks/    ${c.notebooks} 篇（01—${pad(c.notebooks)}），含教材实现融合
-data/         ${c.data} 个数据文件（data/textbook/ 为教材数据）
-docs/         ${c.docs} 份教材 PDF
-ppts/         ${c.ppts} 个授课课件
-manual/       ${fmt(c.manual)} 个历史资料文件
-modelit/      ${M.modelit.cases.length} 个独立案例${M.modelit.localOnly ? '（本地，未发布）' : ''}
-scripts/      check_project.py · merge_textbook.py · build_index.py
-THIRD-PARTY.md  上游 MIT 许可与逐篇去向</pre>
+    <pre class="tree">notebooks/    ${c.notebooks} 篇（00—12），7 篇课程 + 6 篇 IBM 存档
+data/         ${c.data} 个数据文件 + ${c.textbook} 张配图（data/images/）
+docs/         ${c.docs} 份笔记 / 讲义 / PDF（docs/01、docs/02）
+projects/     ${c.ppts} 个小组专题
+third_party/  ${fmt(c.manual)} 个文件（LIBSVM 3.12）
+references/   ${M.modelit.cases.length} 份教材 PDF（本地，未发布）
+scripts/      check_project.py · build_index.py · verify_docs.py · examples/
+THIRD-PARTY.md  第三方来源与许可</pre>
   </section>`;
 };
 
@@ -935,6 +935,7 @@ RENDER.notebooks = () => `
       ${[['num','按编号'],['title','按标题'],['code','按代码量'],['size','按体积']].map(([v,t]) => `<option value="${v}"${state.nbSort===v?' selected':''}>${t}</option>`).join('')}
     </select>
     <button class="btn" data-action="random-nb" title="从当前筛选结果中随机打开一篇">随机一篇</button>
+    <button class="btn" data-action="copy-nb-table" title="复制当前筛选结果为 Markdown 表格">复制清单</button>
     <span class="toolbar-note" id="nbCount"></span>
   </div>
   <div class="table-wrap">
@@ -977,7 +978,8 @@ function paintNbRows(){
       <td>${badge(st, kind)}</td>
     </tr>`;
   }).join('') || '<tr><td colspan="6" class="muted">没有匹配的 notebook。</td></tr>';
-  $('#nbCount').textContent = `${list.length} / ${M.notebooks.length} 篇`;
+  const cells = list.reduce((s, n) => s + n.code, 0);
+  $('#nbCount').textContent = `${list.length} / ${M.notebooks.length} 篇 · ${cells} 个代码单元`;
 }
 AFTER.notebooks = paintNbRows;
 
@@ -1018,7 +1020,7 @@ function paintDataRows(){
   if(!tbody) return;
   const list = filteredData();
   tbody.innerHTML = list.map((d, i) => `<tr>
-    <td><span class="mono">${esc(d.name)}</span></td>
+    <td><span class="mono">${esc(d.name)}</span> <button class="btn small" data-copy="${esc(d.path)}" title="复制相对路径">复制</button></td>
     <td>${d.kind === 'textbook' ? badge('教材', 'accent') : badge('根目录')}</td>
     <td class="num">${size(d.size)}</td>
     <td>${d.usedBy.length ? d.usedBy.map(n => `<button class="btn small" data-nb="${n}">${pad(n)}</button>`).join(' ') : '<span class="muted">未引用</span>'}</td>
@@ -1119,7 +1121,7 @@ RENDER.tools = () => `
   <section class="card">
     <h2>Notebook 全文检索</h2>
     <div class="tool-row">
-      <input id="ftQuery" class="input" type="search" placeholder="至少 2 个字符，例如 灰色预测、linprog" style="flex:1 1 260px">
+      <input id="ftQuery" class="input" type="search" placeholder="至少 2 个字符，例如 网格搜索、Sigmoid、交叉验证" style="flex:1 1 260px">
       <select id="ftScope" class="input" aria-label="检索范围"><option value="all">全部模块</option>${M.modules.map(m => `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('')}</select>
       <button class="btn primary" data-action="fulltext">检索</button>
     </div>
@@ -1129,12 +1131,12 @@ RENDER.tools = () => `
   <div class="grid-2">
     <section class="card">
       <h2>依赖反查</h2>
-      <div class="tool-row"><input id="depQuery" class="input" type="search" placeholder="输入库名，如 tensorflow、pulp" style="flex:1"><button class="btn" data-action="dep-search">查找</button></div>
+      <div class="tool-row"><input id="depQuery" class="input" type="search" placeholder="输入库名，如 scikit-learn、pandas" style="flex:1"><button class="btn" data-action="dep-search">查找</button></div>
       <div id="depResults" class="tool-output small" style="margin-top:10px"></div>
     </section>
     <section class="card">
       <h2>路径检查</h2>
-      <div class="tool-row"><input id="pathInput" class="input" type="text" placeholder="notebooks/31.线性规划.ipynb" style="flex:1"><button class="btn" data-action="check-path">检查</button></div>
+      <div class="tool-row"><input id="pathInput" class="input" type="text" placeholder="notebooks/04.K近邻算法.ipynb" style="flex:1"><button class="btn" data-action="check-path">检查</button></div>
       <div id="pathResult" class="tool-output small" style="margin-top:10px"></div>
     </section>
   </div>
@@ -1144,15 +1146,15 @@ RENDER.tools = () => `
       <select id="citeNb" class="input">${M.notebooks.map(n => `<option value="${n.num}">${pad(n.num)} ${esc(n.title)}</option>`).join('')}</select>
       <button class="btn" data-action="cite">复制 Markdown 链接</button>
     </div>
-    <p class="tool-note" style="margin-top:8px">输出形如 [31 线性规划](notebooks/31.线性规划.ipynb)，可直接粘贴到 README 或 issue。</p>
+    <p class="tool-note" style="margin-top:8px">输出形如 [04 K近邻算法](notebooks/04.K近邻算法.ipynb)，可直接粘贴到 README 或 issue。</p>
   </section>`;
 
 function envCommands(){
   const win = ($('#envOs')?.value || 'win') === 'win';
   const ml = !!$('#envMl')?.checked;
   const lines = win
-    ? ['py -3.11 -m venv .venv', '.venv\\Scripts\\activate', 'python -m pip install -r requirements.txt']
-    : ['python3.11 -m venv .venv', 'source .venv/bin/activate', 'python -m pip install -r requirements.txt'];
+    ? ['py -3.11 -m venv .venv', '.venv\\Scripts\\activate', 'python -m pip install -e ".[dev]"']
+    : ['python3.11 -m venv .venv', 'source .venv/bin/activate', 'python -m pip install -e ".[dev]"'];
   if(ml) lines.push('python -m pip install -e ".[ml]"');
   lines.push('python scripts/check_project.py', 'jupyter lab');
   return lines.join('\n');
@@ -1174,7 +1176,7 @@ RENDER.about = () => `
       <h2>重新生成</h2>
       <p class="small muted">仓库结构或篇数变化后，重跑脚本即可刷新内嵌清单：</p>
       <pre>python scripts/build_index.py
-python scripts/build_index.py --repo-url https://github.com/yohoten/Mathematical-Modeling-Atlas</pre>
+python scripts/build_index.py --repo-url https://github.com/yohoten/ML-stat-methods</pre>
       <p class="small muted">不带参数时自动读取 <code>git remote get-url origin</code>，顶栏仓库链接不会退回占位符。</p>
       <p class="small muted">脚本只读取文件名、标题、H2/H3、数据引用与体积，不写入除 index.html 之外的文件。</p>
     </section>
@@ -1184,22 +1186,22 @@ python scripts/build_index.py --repo-url https://github.com/yohoten/Mathematical
         <li>把仓库推送到 GitHub，默认分支设为 main；仓库根已有 <code>.nojekyll</code>，Pages 不会再做 Jekyll 转换。</li>
         <li>Settings → Pages → Build and deployment → Deploy from a branch。</li>
         <li>选择 main / (root)，保存后等待发布。</li>
-        <li>访问 https://yohoten.github.io/Mathematical-Modeling-Atlas/。</li>
+        <li>访问 https://yohoten.github.io/ML-stat-methods/。</li>
       </ol>
-      <p class="small muted">.ipynb 预览、全文检索与数据校验都依赖同源 HTTP，Pages 下可用；直接 file:// 打开时仅浏览功能可用。被 <code>.gitignore</code> 排除的目录（当前为 <code>modelit/</code>）不会随 Pages 发布，页面会将它们标注为“本地”。</p>
+      <p class="small muted">.ipynb 预览、全文检索与数据校验都依赖同源 HTTP，Pages 下可用；直接 file:// 打开时仅浏览功能可用。被 <code>.gitignore</code> 排除的目录（当前为 <code>references/</code>）不会随 Pages 发布，页面会将它们标注为“本地”。</p>
     </section>
   </div>
   <section class="card">
     <h2>键盘与交互</h2>
     <div class="small muted">
-      <p><kbd>Ctrl/⌘ K</kbd> 打开全局检索 · <kbd>Esc</kbd> 关闭弹层 · <kbd>↑</kbd>/<kbd>↓</kbd> 选择结果 · <kbd>Enter</kbd> 打开。</p>
-      <p>Notebook 列表可按编号、标题、代码量或体积排序，也可从当前筛选结果随机打开一篇；预览弹窗支持按单元筛选、章节跳转与逐单元复制代码，图片显示状态会被记住。</p>
+      <p><kbd>Ctrl/⌘ K</kbd> 或 <kbd>/</kbd> 打开全局检索 · <kbd>Esc</kbd> 关闭弹层 · <kbd>↑</kbd>/<kbd>↓</kbd> 选择结果 · <kbd>Enter</kbd> 打开。</p>
+      <p>Notebook 列表可按编号、标题、代码量或体积排序，可从当前筛选结果随机打开一篇，也可将筛选结果一键复制为 Markdown 表格；预览弹窗支持按单元筛选、章节跳转与逐单元复制代码，图片显示状态会被记住。</p>
       <p><b>公式：</b>Notebook / Markdown 中的 <code>$...$</code> 与 <code>$$...$$</code>（以及 <code>\(...\)</code>、<code>\[...\]</code>）使用浏览器原生 MathML 渲染，不依赖 CDN 或外部字体；块公式悬停可复制 TeX 源码。</p>
     </div>
   </section>
   <section class="card">
     <h2>口径与边界</h2>
-    <p class="small">篇数与体积由脚本扫描得出：notebook ${M.repo.counts.notebooks} 篇、数据 ${M.repo.counts.data} 个、PDF ${M.repo.counts.docs} 份、课件 ${M.repo.counts.ppts} 个、历史资料 ${fmt(M.repo.counts.manual)} 个文件、案例 ${M.repo.counts.modelit} 个文件。工作树约 ${M.repo.sizeMB} MB（不含 .git）。</p>
+    <p class="small">篇数与体积由脚本扫描得出：notebook ${M.repo.counts.notebooks} 篇、数据 ${M.repo.counts.data} 个、笔记 / 讲义 / PDF ${M.repo.counts.docs} 份、小组专题 ${M.repo.counts.ppts} 个、第三方源码 ${fmt(M.repo.counts.manual)} 个文件、参考书 ${M.repo.counts.modelit} 份。工作树约 ${M.repo.sizeMB} MB（不含 .git）。</p>
     <p class="small">质量门禁读取 scripts/check_project.py 的汇总；ERROR ${M.checks.error}（基线内 ${M.checks.baseline}，基线外 ${M.checks.outside}）、WARN ${M.checks.warn}、INFO ${M.checks.info}。${M.checks.baseline ? `基线记录 ${M.checks.baseline} 条已确认问题。` : '基线为空，当前没有豁免项。'}</p>
   </section>
   <section class="card">
@@ -1210,13 +1212,13 @@ python scripts/build_index.py --repo-url https://github.com/yohoten/Mathematical
       <button class="btn small" data-doc="notebooks/README.md">notebooks/README</button>
       <button class="btn small" data-doc="notebooks/STYLE.md">版式规范</button>
       <button class="btn small" data-doc="data/README.md">数据字典</button>
-      <button class="btn small" data-doc="docs/README.md">教材索引</button>
+      <button class="btn small" data-doc="docs/01-机器学习基础/README.md">笔记索引</button>
       <button class="btn small" data-doc="THIRD-PARTY.md">许可与去向</button>
     </div>
   </section>
   <section class="card">
     <h2>许可与第三方</h2>
-    <p class="small">原创代码与文字采用 <a href="LICENSE">MIT License</a>。docs/ 教材 PDF、ppts/ 课件、manual/ 配套代码版权归原作者/出版方，不随 MIT 授权发布。35 篇教材练习稿（MIT，2020，Zhanghan Wang）的逐篇去向与许可全文见 <button class="btn small" data-doc="THIRD-PARTY.md">THIRD-PARTY.md</button>。</p>
+    <p class="small">原创代码与文字采用 <a href="LICENSE">MIT License</a>。docs/ 的讲义与 PDF、projects/ 的报告、third_party/ 的源码版权归原作者 / 出版方，不随 MIT 授权发布。IBM ML0101EN 实验与 LIBSVM 3.12 的来源与许可见 <button class="btn small" data-doc="THIRD-PARTY.md">THIRD-PARTY.md</button>。</p>
   </section>`;
 
 function openLayer(id){
@@ -1970,6 +1972,12 @@ document.addEventListener('click', e => {
       if(list.length) openNotebook(list[Math.floor(Math.random() * list.length)].num);
       else toast('当前筛选没有可选的 notebook');
     }
+    if(a === 'copy-nb-table'){
+      const list = filteredNotebooks();
+      if(!list.length){ toast('当前筛选为空'); return; }
+      const rows = list.map(n => `| ${pad(n.num)} | ${n.title} | ${n.module} | ${n.code} | ${statusOf(n)[0]} |`);
+      copyText(['| 编号 | 主题 | 模块 | 代码单元 | 状态 |', '| --- | --- | --- | --- | --- |', ...rows].join('\n'));
+    }
     if(a === 'copy-env') copyText(envCommands());
     if(a === 'fulltext') fullText();
     if(a === 'dep-search') renderDeps($('#depQuery')?.value);
@@ -2013,6 +2021,7 @@ document.addEventListener('change', e => {
 });
 document.addEventListener('keydown', e => {
   if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){ e.preventDefault(); openPalette(); return; }
+  if(e.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){ e.preventDefault(); openPalette(); return; }
   if(e.key === 'Escape'){
     if($('.palette.open')) closeLayer('palette');
     else if($('.modal.open')) closeLayer('modal');
