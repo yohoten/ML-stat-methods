@@ -276,7 +276,7 @@ def build_manifest(repo_url: str) -> dict:
                              "topic": (m.group(2) if m else d.name).replace("_", " "),
                              "size": round(sum(f.stat().st_size for f in files) / 1024, 1)})
 
-    # third_party：IBM ML0101EN + LIBSVM
+    # third_party：LIBSVM
     third = ROOT / "third_party"
     cats = []
     if third.is_dir():
@@ -1066,7 +1066,7 @@ RENDER.manual = () => `
     <h1>第三方资料</h1>
     <p class="lede">${fmt(M.manual.files)} 个文件 / ${M.manual.sizeMB} MB，按 ${M.manual.categories.length} 个来源归档；只读，保留上游原名与许可。</p>
   </header>
-  <div class="callout">IBM ML0101EN 实验与 LIBSVM 3.12 源码，依赖旧版 scikit-learn 与远程 S3 数据，仅作历史存档；不参与本地检查与依赖管理。</div>
+  <div class="callout">LIBSVM 3.12 源码、接口与文档，保留上游 COPYRIGHT，仅作参考实现归档。</div>
   <div class="table-wrap">
     <table class="table">
       <thead><tr><th>专题目录</th><th class="num">文件</th><th class="num">体积</th></tr></thead>

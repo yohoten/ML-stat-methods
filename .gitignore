@@ -35,3 +35,10 @@ Thumbs.db
 # Logs / local env
 *.log
 .env
+# 迁移日志与本地草稿
+migration-log-*.txt
+.tmp/
+
+# notebook 中间产物
+data/output/*
+!data/output/.gitkeep

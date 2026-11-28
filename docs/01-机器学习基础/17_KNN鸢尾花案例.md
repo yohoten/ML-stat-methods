@@ -159,6 +159,6 @@ print('myresult-->', myresult)
 
 # 完整项目
 
-[03_KNN算法_鸢尾花案例.py](../../notebooks/assets/03_KNN算法_鸢尾花案例.py)
+[03_KNN算法_鸢尾花案例.py](../../scripts/examples/03_KNN算法_鸢尾花案例.py)
 
 # 超参数选择

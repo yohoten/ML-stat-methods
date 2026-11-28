@@ -1,33 +1,7 @@
 {
   "说明": "仓库当前已知问题基线；修复后请删除对应条目。由 scripts/check_project.py 生成。",
   "entries": [
-    "R002|notebooks/01_Reg-Simple-Linear-Regression-Co2-py-v1.ipynb|不符合 `NN.主题.ipynb`（两位序号 + 半角句点）",
-    "R002|notebooks/06_SVM-cancer-py-v1.ipynb|不符合 `NN.主题.ipynb`（两位序号 + 半角句点）",
-    "R002|notebooks/07_Clus-DBSCN-weather-py-v1.ipynb|不符合 `NN.主题.ipynb`（两位序号 + 半角句点）",
-    "R002|notebooks/07_Clus-K-Means-Customer-Seg-py-v1.ipynb|不符合 `NN.主题.ipynb`（两位序号 + 半角句点）",
-    "R002|notebooks/08_-RecSys-Content-Based-movies-py-v1.ipynb|不符合 `NN.主题.ipynb`（两位序号 + 半角句点）",
-    "R002|notebooks/08_RecSys-Collaborative-Filtering-movies-py-v1.ipynb|不符合 `NN.主题.ipynb`（两位序号 + 半角句点）",
-    "R009|notebooks/02_K-NearestNeighbor/02_KNN算法.ipynb|代码单元 10 引用缺失文件 `data/手写数字识别.csv`",
-    "R009|notebooks/02_K-NearestNeighbor/02_KNN算法.ipynb|代码单元 11 引用缺失文件 `data/手写数字识别.csv`",
-    "R009|notebooks/02_K-NearestNeighbor/02_KNN算法.ipynb|代码单元 12 引用缺失文件 `data/demo.png`",
-    "R009|notebooks/02_K-NearestNeighbor/02_KNN算法.ipynb|代码单元 12 引用缺失文件 `model/knn.pth`",
-    "R016|README.md|链接目标不存在：`THIRD-PARTY.md`",
-    "R016|README.md|链接目标不存在：`THIRD-PARTY.md`",
-    "R016|README.md|链接目标不存在：`docs/01-机器学习基础/index.md`",
-    "R016|README.md|链接目标不存在：`docs/03-external/`",
-    "R016|README.md|链接目标不存在：`docs/README.md`",
-    "R016|README.md|链接目标不存在：`notebooks/02_knn/data/README.md`",
-    "R016|README.md|链接目标不存在：`notebooks/README.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`11_线性回归.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`12_逻辑回归.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`13_Sigmoid函数.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`14_逻辑回归求解.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`15_KNN算法.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`16_闵可夫斯基距离与切比雪夫距离.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`17_KNN鸢尾花案例.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`18_模型拟合.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`19_数据.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`20_算法.md`",
-    "R016|docs/01-机器学习基础/README.md|链接目标不存在：`21_特征工程的步骤.md`"
+    "R009|notebooks/06.贷款违约预测.ipynb|代码单元 3 引用缺失文件 `../data/loan_train.csv`",
+    "R009|notebooks/06.贷款违约预测.ipynb|代码单元 35 引用缺失文件 `../data/loan_test.csv`"
   ]
 }

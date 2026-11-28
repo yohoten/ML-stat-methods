@@ -4,7 +4,7 @@
 
 - 抓取/整理日期：2026-11-25
 - 收录原则：保留章节结构、核心定义、公式与工程要点；不整篇复制原文，不下载原文图片。
-- 相关项目：`notebooks/02_knn`、`03_linear_regression`、`04_logistic_regression`、`05_final_assignment`
+- 相关项目：`notebooks/04.K近邻算法.ipynb`、`notebooks/03.多元线性回归.ipynb`、`notebooks/05.逻辑回归.ipynb`、`notebooks/06.贷款违约预测.ipynb`
 
 ## 详细笔记
 

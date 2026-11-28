@@ -97,7 +97,7 @@ y_pre = estimator.predict(x_test)
 print(f'预测值为: {y_pre}')
 ```
 
-[01_KNN算法_分类思路.py](../../notebooks/assets/01_KNN算法_分类思路.py)
+[01_KNN算法_分类思路.py](../../scripts/examples/01_KNN算法_分类思路.py)
 
 ## K-近邻算法回归代码实现
 
@@ -146,7 +146,7 @@ y_pre = estimator.predict(x_test)
 print(f'预测值为: {y_pre}')
 ```
 
-[02_KNN算法_回归思路.py](../../notebooks/assets/02_KNN算法_回归思路.py)
+[02_KNN算法_回归思路.py](../../scripts/examples/02_KNN算法_回归思路.py)
 
 # 距离度量
 
@@ -316,7 +316,7 @@ print('归一化后的数据集为: \n')
 print(x_train_new)
 ```
 
-[01_特征预处理_归一化操作.py](../../notebooks/assets/01_特征预处理_归一化操作.py)
+[01_特征预处理_归一化操作.py](../../scripts/examples/01_特征预处理_归一化操作.py)
 
 ## 数据标准化
 
@@ -422,7 +422,7 @@ print(f'数据集的方差为: {transfer.var_}')
 print(f'数据集的标准差为: {transfer.scale_}')
 ```
 
-[02_特征预处理_标准化操作.py](../../notebooks/assets/02_特征预处理_标准化操作.py)
+[02_特征预处理_标准化操作.py](../../scripts/examples/02_特征预处理_标准化操作.py)
 
 # 实战案例1：鸢尾花分类
 
@@ -532,7 +532,7 @@ myscore = estimator.score(x_test, y_test)
 print('myscore-->', myscore)
 ```
 
-[04_网格搜索和交叉验证.py](../../notebooks/assets/04_网格搜索和交叉验证.py)
+[04_网格搜索和交叉验证.py](../../scripts/examples/04_网格搜索和交叉验证.py)
 
 # 实战案例2：手写数字识别
 
