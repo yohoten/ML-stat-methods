@@ -32,9 +32,6 @@ Thumbs.db
 *.nib
 *.icns
 
-# Copyrighted reference books (keep locally, do not publish)
-references/*.pdf
-
 # Logs / local env
 *.log
 .env
