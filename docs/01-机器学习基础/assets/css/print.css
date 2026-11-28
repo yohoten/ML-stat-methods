@@ -1,0 +1,24 @@
+/* 打印样式 */
+@media print
+{
+  body {
+    background: #ffffff !important;
+  }
+
+  .preview-top {
+    display: none !important;
+  }
+
+  .markdown-body {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    box-shadow: none;
+    border-radius: 0;
+    font-size: 11pt;
+  }
+
+  .markdown-body img {
+    page-break-inside: avoid;
+  }
+}

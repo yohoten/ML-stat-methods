@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.ipynb text eol=lf linguist-documentation
+*.md text eol=lf
+*.csv text eol=lf
+*.py text eol=lf
+*.pdf binary
+*.ppt binary
+*.pptx binary
+*.doc binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.mat binary

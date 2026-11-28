@@ -1,0 +1,454 @@
+@charset "UTF-8";
+/* ==========================================================================
+   课件阅读样式（assets/reader.css）
+   适用于 docs/01-机器学习基础 下由平台页面存档的 HTML。
+   目标：统一版心宽度、中文字体与行距，修复表格列宽与图片溢出，隐藏平台外壳。
+   ========================================================================== */
+
+:root {
+  --doc-ink: #1f2328;
+  --doc-heading: #111827;
+  --doc-muted: #5b6472;
+  --doc-line: #e3e8ef;
+  --doc-accent: #0b63ce;
+  --doc-soft: #f6f8fb;
+  --doc-bg: #eef1f5;
+  --doc-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --doc-mono: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--doc-bg) !important;
+  color: var(--doc-ink);
+  font-family: var(--doc-font);
+  font-size: 16px;
+  line-height: 1.9;
+  overflow-x: hidden;
+}
+
+/* ---------- 平台外壳：保留面包屑条，隐藏浮动工具与章节面板 ---------- */
+.preview-top {
+  height: auto !important;
+  margin: 0 !important;
+  position: static !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--doc-line);
+  box-shadow: none !important;
+}
+
+.preview-top .preview-top1 {
+  position: static !important;
+  height: auto !important;
+  line-height: 1.6 !important;
+  background: #ffffff !important;
+  color: var(--doc-muted) !important;
+  font-size: 13px !important;
+  z-index: auto !important;
+}
+
+.preview-top .preview-top-content,
+.preview-top-content {
+  width: auto !important;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 10px 64px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--doc-muted);
+}
+
+.preview-top .preview-top-content span {
+  margin-right: 12px !important;
+}
+
+.preview-top .preview-top-content .preview-title {
+  font-size: 15px !important;
+  margin-right: 0 !important;
+  color: var(--doc-ink);
+}
+
+.sideBox,
+.detailBox,
+.right-side-content,
+.el-dialog__wrapper,
+#onlyDialog {
+  display: none !important;
+}
+
+#jx-app,
+#jx-contain,
+.jx-content {
+  display: block !important;
+  background: transparent !important;
+}
+
+#jx-contain {
+  padding: 0 !important;
+}
+
+.jx-content {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ---------- 版心 ---------- */
+.markdown-body {
+  box-sizing: border-box;
+  max-width: 980px;
+  margin: 28px auto 64px;
+  padding: 56px 64px 72px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06),
+    0 12px 32px rgba(16, 24, 40, 0.08);
+  font-family: var(--doc-font);
+  font-size: 17px;
+  line-height: 1.95;
+  color: var(--doc-ink);
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.markdown-body > :first-child {
+  margin-top: 0 !important;
+}
+
+.markdown-body > :last-child {
+  margin-bottom: 0 !important;
+}
+
+/* ---------- 文本 ---------- */
+.markdown-body p {
+  margin: 0 0 1.05em;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.markdown-body strong {
+  font-weight: 600;
+  color: var(--doc-heading);
+}
+
+.markdown-body em {
+  font-style: italic;
+}
+
+/* 首段加粗即文档标题，略作强调 */
+.markdown-body > p:first-child strong {
+  font-size: 1.45em;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 标题 ---------- */
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  margin: 1.9em 0 0.75em;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--doc-heading);
+}
+
+.markdown-body h1 {
+  font-size: 2em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--doc-line);
+}
+
+.markdown-body h2 {
+  font-size: 1.55em;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--doc-line);
+}
+
+.markdown-body h3 {
+  font-size: 1.28em;
+}
+
+.markdown-body h4 {
+  font-size: 1.12em;
+}
+
+.markdown-body h5,
+.markdown-body h6 {
+  font-size: 1em;
+  color: var(--doc-muted);
+}
+
+/* ---------- 图片 ---------- */
+.markdown-body img {
+  display: block;
+  max-width: 100% !important;
+  height: auto !important;
+  margin: 1.6em auto;
+  border-radius: 4px;
+}
+
+.markdown-body p > img:only-child {
+  margin: 1.6em auto;
+}
+
+.markdown-body figure {
+  margin: 1.6em 0;
+  text-align: center;
+}
+
+/* ---------- 表格 ---------- */
+.markdown-body table {
+  display: table;
+  width: 100% !important;
+  margin: 1.4em 0;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 0.95em;
+  line-height: 1.75;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: 1px solid var(--doc-line);
+  padding: 10px 14px;
+  vertical-align: top;
+  text-align: left;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.markdown-body th {
+  background: var(--doc-soft);
+  font-weight: 600;
+}
+
+.markdown-body td:first-child,
+.markdown-body th:first-child {
+  width: 8.5em;
+  min-width: 6.5em;
+}
+
+.markdown-body tbody tr:nth-child(even) td {
+  background: #fcfdff;
+}
+
+/* ---------- 列表 ---------- */
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0 0 1.1em;
+  padding-left: 1.7em;
+}
+
+.markdown-body li {
+  margin: 0.35em 0;
+}
+
+.markdown-body li > ul,
+.markdown-body li > ol {
+  margin: 0.3em 0;
+}
+
+/* ---------- 代码 ---------- */
+.markdown-body code {
+  padding: 0.15em 0.4em;
+  background: #f2f4f7;
+  border-radius: 4px;
+  font-family: var(--doc-mono);
+  font-size: 0.92em;
+}
+
+.markdown-body pre {
+  margin: 1.3em 0;
+  padding: 16px 18px;
+  background: #f6f8fa;
+  border: 1px solid var(--doc-line);
+  border-radius: 6px;
+  overflow-x: auto;
+  line-height: 1.65;
+}
+
+.markdown-body pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.9em;
+}
+
+/* ---------- 引用与分隔线 ---------- */
+.markdown-body blockquote {
+  margin: 1.3em 0;
+  padding: 0.6em 1.1em;
+  border-left: 4px solid var(--doc-accent);
+  background: var(--doc-soft);
+  color: #374151;
+}
+
+.markdown-body blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: 1px solid var(--doc-line);
+  margin: 2.2em 0;
+}
+
+/* ---------- 链接 ---------- */
+.markdown-body a {
+  color: var(--doc-accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(11, 99, 206, 0.25);
+}
+
+.markdown-body a:hover {
+  border-bottom-color: var(--doc-accent);
+}
+
+/* ---------- 公式 ---------- */
+.katex {
+  font-size: 1.05em;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.4em 0;
+}
+
+/* ---------- 自适应 ---------- */
+@media (max-width: 720px) {
+  .markdown-body {
+    margin: 12px;
+    padding: 28px 20px 40px;
+    border-radius: 6px;
+    font-size: 16px;
+    line-height: 1.9;
+  }
+
+  .markdown-body h1 {
+    font-size: 1.7em;
+  }
+
+  .markdown-body h2 {
+    font-size: 1.4em;
+  }
+
+  .markdown-body td:first-child,
+  .markdown-body th:first-child {
+    width: 6.5em;
+    min-width: 5em;
+  }
+
+  .preview-top .preview-top-content,
+  .preview-top-content {
+    padding: 8px 16px;
+  }
+}
+
+/* ---------- 语义结构组件 ---------- */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 1000;
+  padding: 8px 14px;
+  background: #ffffff;
+  color: var(--doc-accent);
+  border: 1px solid var(--doc-line);
+}
+
+.skip-link:focus {
+  left: 12px;
+  top: 12px;
+}
+
+.doc-toc {
+  margin: 1.6em 0 2.2em;
+  padding: 16px 22px;
+  background: var(--doc-soft);
+  border: 1px solid var(--doc-line);
+  border-radius: 8px;
+  font-size: 0.95em;
+  line-height: 1.8;
+}
+
+.doc-toc-title {
+  margin: 0 0 0.5em;
+  font-weight: 600;
+  color: var(--doc-heading);
+}
+
+.doc-toc ol {
+  margin: 0;
+  padding-left: 1.2em;
+  list-style: none;
+}
+
+.doc-toc > ol {
+  padding-left: 0;
+}
+
+.doc-toc > ol > li {
+  margin-top: 0.3em;
+}
+
+.doc-toc li {
+  margin: 0.2em 0;
+}
+
+.doc-toc a {
+  border-bottom: 0;
+}
+
+.doc-figure {
+  margin: 1.8em 0;
+  text-align: center;
+}
+
+.doc-figure img {
+  margin: 0 auto;
+}
+
+.doc-figure figcaption {
+  margin-top: 0.6em;
+  font-size: 0.9em;
+  color: var(--doc-muted);
+}
+
+.markdown-body table caption {
+  caption-side: top;
+  padding: 0 0 0.55em;
+  text-align: left;
+  font-weight: 600;
+  color: var(--doc-heading);
+}
+
+.doc-footer {
+  box-sizing: border-box;
+  max-width: 980px;
+  margin: -40px auto 56px;
+  padding: 0 4px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.doc-footer a,
+.doc-footer span {
+  color: var(--doc-muted);
+  text-decoration: none;
+}
+
+.doc-footer a:hover {
+  color: var(--doc-accent);
+}
+

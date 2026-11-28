@@ -1,0 +1,133 @@
+仓库根：D:\CodingRation\18-机器学习与统计方法
+警告：目录下没有 .git，git mv / git restore 不可用。
+      本次将以 Move-Item 迁移，Git 历史无法保留；建议先恢复 .git 再执行本脚本。
+
+== 1/8 恢复 third_party ==
+  · 无 Git，跳过 third_party 恢复；LIBSVM 改由下方移位。
+[执行] Move-Item libsvm-3.12 -> third_party\libsvm-3.12
+
+== 2/8 IBM ML0101EN 6 篇归位 ==
+[执行] Move-Item "notebooks\01_Reg-Simple-Linear-Regression-Co2-py-v1.ipynb" -> "third_party\ibm_ml0101en\ML0101EN-Reg-Simple-Linear-Regression-Co2-py-v1.ipynb"
+[执行] Move-Item "notebooks\06_SVM-cancer-py-v1.ipynb" -> "third_party\ibm_ml0101en\ML0101EN-Clas-SVM-cancer-py-v1.ipynb"
+[执行] Move-Item "notebooks\07_Clus-DBSCN-weather-py-v1.ipynb" -> "third_party\ibm_ml0101en\ML0101EN-Clus-DBSCN-weather-py-v1.ipynb"
+[执行] Move-Item "notebooks\07_Clus-K-Means-Customer-Seg-py-v1.ipynb" -> "third_party\ibm_ml0101en\ML0101EN-Clus-K-Means-Customer-Seg-py-v1.ipynb"
+[执行] Move-Item "notebooks\08_-RecSys-Content-Based-movies-py-v1.ipynb" -> "third_party\ibm_ml0101en\ML0101EN-RecSys-Content-Based-movies-py-v1.ipynb"
+[执行] Move-Item "notebooks\08_RecSys-Collaborative-Filtering-movies-py-v1.ipynb" -> "third_party\ibm_ml0101en\ML0101EN-RecSys-Collaborative-Filtering-movies-py-v1.ipynb"
+
+== 3/8 自有 notebook 扁平化 ==
+[执行] Move-Item "notebooks\00_basics\00_course_notes.ipynb" "notebooks\00.机器学习课程笔记.ipynb"
+[执行] Move-Item "notebooks\00_basics\01_机器学习概述.ipynb" "notebooks\01.机器学习概述.ipynb"
+[执行] Move-Item "notebooks\01_LinearRegression\02_单变量线性回归.ipynb" "notebooks\02.简单线性回归.ipynb"
+[执行] Move-Item "notebooks\01_LinearRegression\03_多变量线性回归.ipynb" "notebooks\03.多元线性回归.ipynb"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\02_KNN算法.ipynb" "notebooks\04.K近邻算法.ipynb"
+[执行] Move-Item "notebooks\03_LogisticRegression\03_逻辑回归.ipynb" "notebooks\05.逻辑回归.ipynb"
+[执行] Move-Item "notebooks\11_final_assignment\05_final_assignment.ipynb" "notebooks\06.贷款违约预测.ipynb"
+
+== 4/8 笔记迁入 docs/01（保持扁平，续编 11—21） ==
+[执行] Move-Item "notebooks\01_LinearRegression\01_认识线性回归.md" "docs\01-机器学习基础\11_线性回归.md"
+[执行] Move-Item "notebooks\03_LogisticRegression\01_认识逻辑回归.md" "docs\01-机器学习基础\12_逻辑回归.md"
+[执行] Move-Item "notebooks\03_LogisticRegression\02_Sigmoid函数.md" "docs\01-机器学习基础\13_Sigmoid函数.md"
+[执行] Move-Item "notebooks\03_LogisticRegression\03_逻辑回归求解.md" "docs\01-机器学习基础\14_逻辑回归求解.md"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\02_KNN算法.md" "docs\01-机器学习基础\15_KNN算法.md"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\证明：p→∞时，闵氏距离就是切比雪夫距离。.md" "docs\01-机器学习基础\16_闵可夫斯基距离与切比雪夫距离.md"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\利用KNN算法对鸢尾花分类.md" "docs\01-机器学习基础\17_KNN鸢尾花案例.md"
+[执行] Move-Item "notebooks\00_basics\assets\模型拟合.md" "docs\01-机器学习基础\18_模型拟合.md"
+[执行] Move-Item "notebooks\00_basics\assets\数据.md" "docs\01-机器学习基础\19_数据.md"
+[执行] Move-Item "notebooks\00_basics\assets\算法.md" "docs\01-机器学习基础\20_算法.md"
+[执行] Move-Item "notebooks\00_basics\assets\特征工程的步骤.md" "docs\01-机器学习基础\21_特征工程的步骤.md"
+
+== 5/8 17 张图片 -> data/images/<topic>_figNN.png ==
+[执行] Move-Item "notebooks\00_basics\assets\image.png" "data\images\ml_overview_fig01.png"
+[执行] Move-Item "notebooks\00_basics\assets\image 1.png" "data\images\ml_overview_fig02.png"
+[执行] Move-Item "notebooks\00_basics\assets\image 2.png" "data\images\ml_overview_fig03.png"
+[执行] Move-Item "notebooks\00_basics\assets\image 3.png" "data\images\ml_overview_fig04.png"
+[执行] Move-Item "notebooks\00_basics\assets\模型拟合\image.png" "data\images\model_fit_fig01.png"
+[执行] Move-Item "notebooks\00_basics\assets\模型拟合\image 1.png" "data\images\model_fit_fig02.png"
+[执行] Move-Item "notebooks\00_basics\assets\模型拟合\image 2.png" "data\images\model_fit_fig03.png"
+[执行] Move-Item "notebooks\00_basics\assets\数据\image.png" "data\images\data_fig01.png"
+[执行] Move-Item "notebooks\01_LinearRegression\assets\Demo_Linear_Regression.png" "data\images\linear_regression_fig01.png"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\image.png" "data\images\knn_fig01.png"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\image 1.png" "data\images\knn_fig02.png"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\image 2.png" "data\images\knn_fig03.png"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\image 3.png" "data\images\knn_fig04.png"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\image 4.png" "data\images\knn_fig05.png"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\利用KNN算法对鸢尾花分类\image.png" "data\images\iris_fig01.png"
+[执行] Move-Item "notebooks\02_K-NearestNeighbor\assets\利用KNN算法对鸢尾花分类\image 1.png" "data\images\iris_fig02.png"
+[执行] Move-Item "notebooks\03_LogisticRegression\assets\sigmoid.png" "data\images\sigmoid_fig01.png"
+
+== 6/8 改写数据与图片相对路径 ==
+  · notebooks\02.简单线性回归.ipynb  1 处  ./data/population_benefit_data.csv -> ../data/population_benefit_data.csv
+[执行] 改写 notebooks\02.简单线性回归.ipynb
+  · notebooks\03.多元线性回归.ipynb  1 处  ./data/housing_price.csv -> ../data/housing_price.csv
+[执行] 改写 notebooks\03.多元线性回归.ipynb
+  · notebooks\05.逻辑回归.ipynb  1 处  ./data/examination_admitted_data.csv -> ../data/examination_admitted_data.csv
+[执行] 改写 notebooks\05.逻辑回归.ipynb
+  · notebooks\04.K近邻算法.ipynb  4 处  'data/手写数字识别.csv' -> '../data/handwritten_digits.csv'
+  · notebooks\04.K近邻算法.ipynb  1 处  assets/image.png -> ../data/images/knn_fig01.png
+  · notebooks\04.K近邻算法.ipynb  1 处  assets/image%201.png -> ../data/images/knn_fig02.png
+  · notebooks\04.K近邻算法.ipynb  1 处  assets/image%202.png -> ../data/images/knn_fig03.png
+  · notebooks\04.K近邻算法.ipynb  1 处  assets/image%203.png -> ../data/images/knn_fig04.png
+  · notebooks\04.K近邻算法.ipynb  1 处  assets/image%204.png -> ../data/images/knn_fig05.png
+[执行] 改写 notebooks\04.K近邻算法.ipynb
+  · notebooks\01.机器学习概述.ipynb  1 处  assets/image.png -> ../data/images/ml_overview_fig01.png
+  · notebooks\01.机器学习概述.ipynb  1 处  assets/image%201.png -> ../data/images/ml_overview_fig02.png
+  · notebooks\01.机器学习概述.ipynb  1 处  assets/image%202.png -> ../data/images/ml_overview_fig03.png
+  · notebooks\01.机器学习概述.ipynb  1 处  assets/image%203.png -> ../data/images/ml_overview_fig04.png
+[执行] 改写 notebooks\01.机器学习概述.ipynb
+  · notebooks\06.贷款违约预测.ipynb  3 处  'loan_train.csv' -> '../data/loan_train.csv'
+  · notebooks\06.贷款违约预测.ipynb  3 处  'loan_test.csv' -> '../data/loan_test.csv'
+[执行] 改写 notebooks\06.贷款违约预测.ipynb
+  · docs\01-机器学习基础\11_线性回归.md  1 处  ./assets/Demo_Linear_Regression.png -> ../../data/images/linear_regression_fig01.png
+[执行] 改写 docs\01-机器学习基础\11_线性回归.md
+  · docs\01-机器学习基础\15_KNN算法.md  1 处  assets/image.png -> ../../data/images/knn_fig01.png
+  · docs\01-机器学习基础\15_KNN算法.md  1 处  assets/image%201.png -> ../../data/images/knn_fig02.png
+  · docs\01-机器学习基础\15_KNN算法.md  1 处  assets/image%202.png -> ../../data/images/knn_fig03.png
+  · docs\01-机器学习基础\15_KNN算法.md  1 处  assets/image%203.png -> ../../data/images/knn_fig04.png
+  · docs\01-机器学习基础\15_KNN算法.md  1 处  assets/image%204.png -> ../../data/images/knn_fig05.png
+[执行] 改写 docs\01-机器学习基础\15_KNN算法.md
+  · docs\01-机器学习基础\13_Sigmoid函数.md  1 处  ./assets/sigmoid.png -> ../../data/images/sigmoid_fig01.png
+[执行] 改写 docs\01-机器学习基础\13_Sigmoid函数.md
+  · docs\01-机器学习基础\17_KNN鸢尾花案例.md  1 处  利用KNN算法对鸢尾花分类/image.png -> ../../data/images/iris_fig01.png
+  · docs\01-机器学习基础\17_KNN鸢尾花案例.md  1 处  利用KNN算法对鸢尾花分类/image%201.png -> ../../data/images/iris_fig02.png
+[执行] 改写 docs\01-机器学习基础\17_KNN鸢尾花案例.md
+  · docs\01-机器学习基础\18_模型拟合.md  1 处  模型拟合/image.png -> ../../data/images/model_fit_fig01.png
+  · docs\01-机器学习基础\18_模型拟合.md  1 处  模型拟合/image%201.png -> ../../data/images/model_fit_fig02.png
+  · docs\01-机器学习基础\18_模型拟合.md  1 处  模型拟合/image%202.png -> ../../data/images/model_fit_fig03.png
+[执行] 改写 docs\01-机器学习基础\18_模型拟合.md
+  · docs\01-机器学习基础\19_数据.md  1 处  数据/image.png -> ../../data/images/data_fig01.png
+[执行] 改写 docs\01-机器学习基础\19_数据.md
+
+== 6b/8 导出 attachment 图片 ==
+[执行] 导出 {5E3BF027-95B7-4B0B-9F04-175A44EA97CA}.png -> data/images/course_notes_fig01.png
+[执行] 导出 {77DA8CDB-508D-465B-ADA4-CC39BDDE90E7}.png -> data/images/course_notes_fig02.png
+  · notebooks\00.机器学习课程笔记.ipynb  1 处  attachment:{77DA8CDB-508D-465B-ADA4-CC39BDDE90E7}.png -> ../data/images/course_notes_fig02.png
+[执行] 改写 notebooks\00.机器学习课程笔记.ipynb
+  · notebooks\00.机器学习课程笔记.ipynb  1 处  attachment:{5E3BF027-95B7-4B0B-9F04-175A44EA97CA}.png -> ../data/images/course_notes_fig01.png
+[执行] 改写 notebooks\00.机器学习课程笔记.ipynb
+
+== 7/8 清理空目录与旧壳 ==
+[执行] Remove-Item "notebooks\00_basics" -Recurse
+[执行] Remove-Item "notebooks\01_LinearRegression" -Recurse
+  ! notebooks\02_K-NearestNeighbor 仍有 6 个文件，未删除：01_KNN算法_分类思路.py, 01_特征预处理_归一化操作.py, 02_KNN算法_回归思路.py
+[执行] Remove-Item "notebooks\03_LogisticRegression" -Recurse
+[执行] Remove-Item "notebooks\04_Clustering" -Recurse
+[执行] Remove-Item "notebooks\05_DecisionTree" -Recurse
+[执行] Remove-Item "notebooks\06_SupportVectorMachine" -Recurse
+[执行] Remove-Item "notebooks\11_final_assignment" -Recurse
+
+== 8/8 断链校验 ==
+  · 已知缺失（待补）：data\handwritten_digits.csv
+  · 已知缺失（待补）：data\handwritten_digits.csv
+  · 已知缺失（待补）：data\loan_train.csv
+  · 已知缺失（待补）：data\loan_test.csv
+  · 无法解析的图片引用（跳过）：../data/images/<topic>_figNN.png
+  发现 1 处断链：
+    - D:\CodingRation\18-机器学习与统计方法\docs\01-机器学习基础\15_KNN算法.md  数据不存在：data/手写数字识别.csv
+
+------------------------------------------------------------------------
+汇总：计划/执行 65 项，跳过 0 项，问题 2 项
+操作日志：D:\CodingRation\18-机器学习与统计方法\migration-log-20261128-110027.txt
+下一步：
+  1) 新建 notebooks/README.md、notebooks/STYLE.md、data/README.md、docs/README.md、docs/01-机器学习基础/README.md
+  2) python scripts/check_project.py --update-baseline
+  3) python scripts/build_index.py

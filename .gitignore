@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+.ruff_cache/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local model artifacts
+*.pth
+*.joblib
+*.pkl
+
+# Binaries and packaged apps
+*.exe
+*.dll
+*.app/
+*.nib
+*.icns
+
+# Copyrighted reference books (keep locally, do not publish)
+references/*.pdf
+
+# Logs / local env
+*.log
+.env

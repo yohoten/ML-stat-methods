@@ -1,0 +1,30 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: check-added-large-files
+        args: ["--maxkb=20000"]
+      - id: detect-private-key
+      - id: check-merge-conflict
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9
+    hooks:
+      - id: ruff
+        files: ^(src|scripts)/
+        args: ["--fix"]
+
+  - repo: local
+    hooks:
+      - id: check-project
+        name: check project structure
+        entry: python scripts/check_project.py
+        language: system
+        pass_filenames: false
+
+      - id: verify-docs
+        name: verify docs structure
+        entry: python scripts/verify_docs.py
+        language: system
+        pass_filenames: false
+        files: ^docs/

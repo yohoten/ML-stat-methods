@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>聚类 · 机器学习基础</title>
+    <meta name="description" content="分类问题是机器学习中最常见的一类问题，它的目标是确定一个物体所属的类别。例如，我们要判定一个水果是苹果、杏，还是桃。解决这类问题的办法是先给一些各种类型的水果让算法学习，然后根据学习得到的经验对一个水果的类型做出判定。">
+    <meta name="chapter" content="01">
+    <meta name="lecture" content="L08">
+    <meta name="source" content="OracleWDP·华育兴业">
+    <meta name="copyright" content="北京华育兴业科技有限公司">
+    <link rel="stylesheet" href="../assets/css/lecture.css">
+    <link rel="stylesheet" href="../assets/css/reader.css">
+    <link rel="stylesheet" href="../assets/css/print.css" media="print">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
+    <div id="jx-app">
+      <div>
+        <div class="preview-top">
+          <div class="preview-top1">
+            <div class="preview-top-content">
+              <div>
+                <span class="preview-title">机器学习与数字经济应用</span>
+                <span class="preview-line">/</span>
+                <span>聚类</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="jx-contain">
+          <div class="jx-content">
+            <main class="markdown-body editormd-preview-container doc-content" id="main-content">
+              <h1 id="top">
+                <strong>聚类</strong>
+              </h1>
+              <p>备课材料</p>
+              <p>
+                <strong>OracleWDP·华育兴业</strong>
+              </p>
+              <table>
+                <caption>表 1　课程信息</caption>
+                <tbody>
+                  <tr>
+                    <td>
+                      <strong>内容分析</strong>
+                    </td>
+                    <td>机器学习中的聚类是一种无监督学习方法，用于将数据集中的样本划分为不同的组或簇。本章节将介绍聚类的基本概念，包括分类任务与聚类任务的区别，常见的聚类算法以及性能度量与距离计算方法。我们将探讨原型聚类算法，包括经典的k均值算法、学习向量量化和高斯混合聚类，它们通过寻找样本的原型来进行聚类。此外，我们还将介绍密度聚类算法DBSCAN，它通过样本的密度来划分簇。最后，我们将讨论层次聚类算法AGNES，它通过逐步合并样本来构建聚类层次结构。</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>教学目的及要求</strong>
+                    </td>
+                    <td>了解聚类的基本概念；了解常用性能度量指标与距离计算；了解常用的原型聚类；了解密度聚类的基本原理；了解层次聚类的基本原理。</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>重点</strong>
+                    </td>
+                    <td>教学重点：性能度量、距离计算、原型聚类、密度聚类、层次聚类。</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>难点</strong>
+                    </td>
+                    <td>教学难点：K-Means聚类、DBSCAN聚类、层次聚类。</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <strong>教学方式</strong>
+                    </td>
+                    <td>教学采用教师一边使用ppt讲授，一边使用实验环境进行操作</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                <strong>课程知识点</strong>
+              </p>
+              <nav class="doc-toc" aria-label="本页目录">
+                <p class="doc-toc-title">本页目录</p>
+                <ol>
+                  <li>
+                    <a href="#sec-%E8%81%9A%E7%B1%BB%E6%A6%82%E8%BF%B0">聚类概述</a>
+                  </li>
+                  <li>
+                    <a href="#sec-%E6%80%A7%E8%83%BD%E5%BA%A6%E9%87%8F%E4%B8%8E%E8%B7%9D%E7%A6%BB%E8%AE%A1%E7%AE%97">性能度量与距离计算</a>
+                  </li>
+                  <li>
+                    <a href="#sec-%E5%8E%9F%E5%9E%8B%E8%81%9A%E7%B1%BB">原型聚类</a>
+                  </li>
+                  <li>
+                    <a href="#sec-%E5%AF%86%E5%BA%A6%E8%81%9A%E7%B1%BB">密度聚类</a>
+                  </li>
+                  <li>
+                    <a href="#sec-%E5%B1%82%E6%AC%A1%E8%81%9A%E7%B1%BB">层次聚类</a>
+                  </li>
+                </ol>
+              </nav>
+              <h2 id="sec-聚类概述">
+                聚类概述</h2>
+              <p>本知识点主要教学目的：让学生了解聚类的基本概念。</p>
+              <h3 id="sec-分类任务vs-聚类任务">
+                <a id="vs__22"></a>分类任务vs. 聚类任务</h3>
+              <p>分类问题是机器学习中最常见的一类问题，它的目标是确定一个物体所属的类别。例如，我们要判定一个水果是苹果、杏，还是桃。解决这类问题的办法是先给一些各种类型的水果让算法学习，然后根据学习得到的经验对一个水果的类型做出判定。</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/0ae6382c-309f-4c59-84e2-546fa8f8448e.png" alt="聚类 插图 1" loading="lazy" decoding="async" width="862" height="527">
+              </figure>
+              <p>这就像一个幼儿园的小朋友，老师先拿各种水果教他们，告诉每种水果是什么样子的，接下来这些孩子就会认这些类型的水果了。这种做法称为有监督学习，它有训练和预测两个过程，在训练阶段，我们用大量的样本进行学习，得到一个判定水果类型的模型。接下来，在预测阶段，给一个水果，就可以用这个模型预测出它的类别。</p>
+              <p>聚类也是要确定一个物体的类别，但和分类问题不同的是，这里没有事先定义好的类别，聚类算法要自己想办法把一批样本分开，分成多个类，保证每一个类中的样本之间是相似的，而不同类的样本之间是不同的。</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/b0f378f7-9302-44e3-898f-7d7b9ac6b691.png" alt="聚类 插图 2" loading="lazy" decoding="async" width="745" height="437">
+              </figure>
+              <p>在这里，类型被称为“簇”（cluster）。以左面的图为例，这里有一堆水果，但我们事先没有告诉你有哪些水果，也没有一个训练好的判定各种水果的模型，聚类算法要自动将这堆水果进行归类。聚类算法没有训练过程，这是和分类算法最本质的区别，算法要根据自己定义的规则，将相似的样本划分在一起，不相似的样本分成不同的类。</p>
+              <h3 id="sec-聚类任务">
+                聚类任务</h3>
+              <p>在“无监督学习”中，训练样本的标记信息是未知的，目标是通过对无标记训练样本的学习来揭示数据的内在性质及规律，为进一步的数据分析提供基础。此类学习任务中研究最多、应用最广的是“聚类”。</p>
+              <p>聚类试图将数据集中的样本划分为若干个通常是不想交的子集，每个子集称为一个“簇”（cluster）。通过这样的划分，每个簇可能对应于不同的类别。</p>
+              <h3 id="sec-常见聚类算法">
+                常见聚类算法</h3>
+              <p>常见的聚类算法包括：</p>
+              <p>K-means聚类算法：将数据点分为K个簇，通过最小化数据点与簇中心之间的平方距离来进行聚类。</p>
+              <p>层次聚类算法：基于数据点之间的相似性或距离构建层次结构，可以是自上而下的划分聚类（Divisive）或自下而上的凝聚聚类（Agglomerative）。</p>
+              <p>DBSCAN聚类算法：基于密度的聚类算法，通过确定核心对象和密度可达性来划分簇。</p>
+              <p>密度聚类算法：例如OPTICS和HDBSCAN，通过考虑数据点的密度分布来进行聚类。</p>
+              <p>高斯混合模型（GMM）聚类算法：假设数据点由多个高斯分布组成，通过最大化似然函数来进行聚类。</p>
+              <p>谱聚类算法：将数据点表示为图的拉普拉斯特征向量，通过对特征向量进行聚类来划分簇。</p>
+              <p>Mean-Shift聚类算法：通过寻找数据点密度最大的区域来进行聚类。</p>
+              <h2 id="sec-性能度量与距离计算">
+                性能度量与距离计算</h2>
+              <p>本知识点主要教学目的：让学生了解性能度量与距离计算。</p>
+              <h3 id="sec-性能度量">
+                性能度量</h3>
+              <p>聚类性能度量，亦称为聚类“有效性指标”（validity index）。与监督学习中的性能度量作用相似，对聚类结果，我们需通过某种性能度量来评估其好坏；另一方面，若明确了最终将要使用的性能度量，则可直接将其作为聚类过程的优化目标，从而更好地得到符合要求的聚类结果。</p>
+              <p>直观来讲：</p>
+              <p>我们希望“物以类聚”，即同一簇的样本尽可能彼此相似，不同簇的样本尽可能不同。换言之，聚类结果的“簇内相似度”（intra-cluster similarity）高，且“簇间相似度”（inter-cluster similarity）低，这样的聚类效果较好。</p>
+              <p>对数据集(D\  = \ { x_{1},x_{2},…,x_{m}})，假定通过聚类得到的簇划分为C = ({ C_{1},C_{2},…,C_{k}})，参考模型给出的簇划分为(C^{\ast}\  = \ { C_{1}<sup>{\ast},C_{2}</sup>{\ast},…,C_{s}<sup>{\ast}})。相应地，令λ与(\lambda</sup>{\ast})分别表示与C和(C^{\ast})对应的簇标记向量。我们将样本两两配对考虑，定义：</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/292e4178-3f68-4ea3-a3c2-d30e327f80b0.png" alt="聚类 插图 3" loading="lazy" decoding="async" width="595" height="202">
+              </figure>
+              <h3 id="sec-性能度量---外部指标">
+                <a id="___76"></a>性能度量 - 外部指标</h3>
+              <p>accard系数（Jaccard Coefficient, JC）</p>
+              <p>FM指数（Fowlkes and Mallows Index, FMI）</p>
+              <p>Rand指数（Rand Index, RI）</p>
+              <h3 id="sec-性能度量---内部指标">
+                <a id="___84"></a>性能度量 - 内部指标</h3>
+              <p>考虑聚类结果的簇划分C =({ C_{1},C_{2},…,C_{k}})，定义</p>
+              <p>簇C内样本间的平均距离</p>
+              <p>簇C内样本间的最远距离</p>
+              <p>簇(C_{i})与簇(C_{j})最近样本间的距离</p>
+              <p>簇(C_{i})与簇(C_{j})中心点间的距离</p>
+              <p>DB指数（Davies-Bouldin Index, DBI）</p>
+              <p>Dunn指数（Dunn Index, DI）</p>
+              <h3 id="sec-性能度量---内部指标-2">
+                <a id="___100"></a>性能度量 - 内部指标</h3>
+              <p>距离度量函数：dist(∙,∙)</p>
+              <p>距离度量的性质：</p>
+              <p>非负性：dist((x_{i}),(x_{j}))≥0</p>
+              <p>同一性：dist((x_{i}),(x_{j}))=0当且仅当(x_{i})=(x_{j})</p>
+              <p>对称性：dist((x_{i}),(x_{j})) = dist(({x_{j},x}_{i}))</p>
+              <p>直递性：dist((x_{i}),(x_{j})) ≤dist((x_{i}),(x_{k})) +dist((x_{k}),(x_{j}))</p>
+              <p>闵可夫斯基距离（Minkowski distance）:</p>
+              <p>p=2: 欧氏距离（Euclidean distance）</p>
+              <p>p=1：曼哈顿距离（Manhattan distance）</p>
+              <p>属性介绍：</p>
+              <p>连续属性 (continuous attribute)：在定义域上有无穷多个可能的取值</p>
+              <p>离散属性 (categorical attribute)：在定义域上是有限个可能的取值</p>
+              <p>有序属性 (ordinal attribute)：例如定义域为{1,2,3}的离散属性，“1”与“2”比较接近、与“3”比较远，称为“有序属性”。</p>
+              <p>无序属性 (non-ordinal attribute)：例如定义域为{飞机，火车，轮船}这样的离散属性，不能直接在属性值上进行计算，称为“无序属性”。</p>
+              <h2 id="sec-原型聚类">
+                原型聚类</h2>
+              <p>本知识点主要教学目的：让学生了解常用的原型聚类的基本原理。</p>
+              <p>原型聚类也称为“基于原型的聚类” (prototype-based clustering)，此类算法假设聚类结构能通过一组原型刻画。</p>
+              <p>算法过程：</p>
+              <p>通常情况下，算法先对原型进行初始化，再对原型进行迭代更新求解。</p>
+              <p>常用的原型聚类算法：</p>
+              <p>k均值算法</p>
+              <p>学习向量量化算法</p>
+              <p>高斯混合聚类算法</p>
+              <h3 id="sec-k均值算法">
+                <a id="k_148"></a>k均值算法</h3>
+              <p>给定数据集(D\  = \ { x_{1},x_{2},…,x_{m}}) ， k均值算法针对聚类所得簇划分(C\  = \ { C_{1},C_{2},…,C_{k}})最小化平方误差：</p>
+              <p>其中，(\mu_{i})是簇(C_{i})的均值向量。</p>
+              <p>E值在一定程度上刻画了簇内样本围绕簇均值向量的紧密程度，E值越小，则簇内样本相似度越高。</p>
+              <h3 id="sec-k均值聚类算法流程">
+                <a id="K_156"></a>K均值聚类算法流程</h3>
+              <p>1.选择聚类的个数k</p>
+              <p>2.以随机或猜测的方式初始化聚类中心，生成k个中心</p>
+              <p>3.将每个数据点归并到离它距离最近的聚类中心所属的聚类</p>
+              <p>4.重新计算每个类的平均值，更新为新的聚类中心</p>
+              <p>5.重复2、3步骤直到聚类中心不再发生变化或者达到最大迭代次数</p>
+              <p>6.输出最终的聚类中心和k个类划分</p>
+              <h3 id="sec-k均值算法实例">
+                <a id="k_170"></a>k均值算法实例</h3>
+              <p>接下来下表的西瓜数据集4.0为例，来演示k均值算法的学习过程。将编号为i的样本称为(x_{i})。</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/903dfbfc-1c6c-4b24-9255-82939f37b6c3.png" alt="聚类 插图 4" loading="lazy" decoding="async" width="834" height="358">
+              </figure>
+              <p>假定聚类簇数k =3，算法开始时，随机选择3个样本(x_{6}),(x_{12}),(x_{27})作为初始均值向量，即(\mu_{1}) = (0.403;0.237),(\mu_{2}) = (0.343;0.099),(\mu_{3})= (0.533;0.472)。</p>
+              <p>考察样本(x_{1}) = (0.697;0.460)，它与当前均值向量(\mu_{1}),(\mu_{2}),(\mu_{3})的距离分别为0.369，0.506，0.166，因此(x_{1})将被划入簇(C_{3})中。类似的，对数据集中的所有样本考察一遍后，可得当前簇划分为</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/image16.png" alt="聚类 插图 5" loading="lazy" decoding="async" width="1488" height="244">
+              </figure>
+              <p>于是，可以从分别求得新的均值向量(\mu_{1}^{’}) = (0.473;0.214),(\mu_{2}^{’}) = (0.394;0.066),(\mu_{3}^{’})= (0.623;0.388)不断重复上述过程。</p>
+              <p>聚类结果：</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/image17.png" alt="聚类 插图 6" loading="lazy" decoding="async" width="1156" height="984">
+              </figure>
+              <p>k均值算法（k=3）在各轮迭代后的结果，样本点由圆圈表示，均值向量由加号表示，红色虚线显示出簇划分</p>
+              <h3 id="sec-学习向量量化">
+                学习向量量化</h3>
+              <p>学习向量量化（Learning Vector Quantization，简称LVQ）是一种聚类算法，它结合了监督学习和向量量化的思想。LVQ算法通过将输入数据样本分配到预定义的类别中，从而实现对数据的聚类。</p>
+              <p>LVQ算法的基本思想是通过学习一组原型向量（也称为代码矢量或聚类中心），将输入数据映射到这些原型向量所代表的类别中。在训练过程中，LVQ算法根据样本的特征和类别标签，不断调整原型向量的位置，以使得它们能够更好地表示各个类别。</p>
+              <p>LVQ算法的训练过程可以概括为以下几个步骤：</p>
+              <p>1.初始化原型向量：根据问题的特定要求，初始化一组原型向量，每个原型向量代表一个类别。</p>
+              <p>2.选择样本：从训练数据中选择一个样本。</p>
+              <p>3.计算距离：计算选择的样本与所有原型向量之间的距离。</p>
+              <p>4.确定最近原型向量：找到距离样本最近的原型向量。</p>
+              <p>5.更新原型向量：根据样本的类别标签和最近原型向量的类别标签，更新最近原型向量的位置，使其更好地代表该类别。</p>
+              <p>6.重复步骤2至步骤5，直到达到停止条件（例如达到最大迭代次数或收敛）。</p>
+              <p>LVQ算法的输出是一组原型向量，它们代表了不同的类别。对于新的未知样本，可以根据其与原型向量的距离来确定其所属的类别。</p>
+              <h3 id="sec-高斯混合聚类">
+                高斯混合聚类</h3>
+              <p>高斯混合聚类（Gaussian Mixture Clustering）是一种聚类算法，它基于高斯混合模型对数据进行建模和聚类。该算法假设数据样本是由多个高斯分布组成的混合体，并通过估计模型参数来确定每个样本所属的聚类。</p>
+              <ul>
+                <li>
+                  <blockquote>
+                    <p>GMM的参数包括每个高斯分布的均值、协方差矩阵和权重。</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>均值表示每个簇的中心位置，协方差矩阵表示簇内样本的分布情况，权重表示每个簇的重要性。</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>EM算法</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>为了估计GMM的参数，通常使用期望最大化（Expectation-Maximization，EM）算法。</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>EM算法通过迭代的方式，交替进行E步（计算后验概率）和M步（更新参数）。</p>
+                  </blockquote>
+                </li>
+              </ul>
+              <p>高斯混合聚类的步骤</p>
+              <ul>
+                <li>
+                  <blockquote>
+                    <p>1：初始化模型参数，包括均值、协方差矩阵和权重。</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>2：E步，计算每个样本属于每个簇的后验概率。</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>3：M步，根据后验概率更新模型参数。</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>4：重复步骤2和步骤3，直到收敛或达到最大迭代次数。</p>
+                  </blockquote>
+                </li>
+              </ul>
+              <p>聚类结果评估</p>
+              <ul>
+                <li>
+                  <blockquote>
+                    <p>可以使用内部指标（如紧密性和分离性）或外部指标（如兰德系数和互信息）评估聚类结果的质量。</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>内部指标用于评估聚类簇内的紧密性和簇间的分离性。</p>
+                  </blockquote>
+                </li>
+                <li>
+                  <blockquote>
+                    <p>外部指标用于与已知的真实标签进行比较，评估聚类结果的一致性。</p>
+                  </blockquote>
+                </li>
+              </ul>
+              <h2 id="sec-密度聚类">
+                密度聚类</h2>
+              <p>本知识点主要教学目的：让学生了解密度聚类的常用算法DBSCAN。</p>
+              <p>密度聚类也称为“基于密度的聚类” (density-based clustering)。</p>
+              <p>此类算法假设聚类结构能通过样本分布的紧密程度来确定。</p>
+              <p>通常情况下，密度聚类算法从样本密度的角度来考察样本之间的可连接性，并基于可连接样本不断扩展聚类簇来获得最终的聚类结果。</p>
+              <p>这类算法能克服基于距离的算法只能发现“类圆形”的聚类的缺点，可发现任意形状的聚类，且对噪声数据不敏感。</p>
+              <p>代表算法有：DBSCAN、OPTICS、DENCLUE算法等。</p>
+              <h3 id="sec-dbscan聚类">
+                <a id="DBSCAN_258"></a>DBSCAN聚类</h3>
+              <p>DBSCAN一个比较有代表性的基于密度的聚类算法。与层次聚类方法不同，它将簇定义为密度相连的点的最大集合，能够把具有足够高密度的区域划分为簇，并可在有“噪声”的空间数据库中发现任意形状的聚类。</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/a4a90d6f-c103-4abf-a503-e4aaf3993415.png" alt="聚类 插图 7" loading="lazy" decoding="async" width="599" height="343">
+              </figure>
+              <p>ϵ邻域：对样本(x_{j})∈D ，其ϵ邻域包含样本集D中与(x_{j})的距离不大于ϵ的样本；</p>
+              <p>核心对象：若样本(x_{j})的ϵ邻域至少包含MinPts个样本，则该样本点为一个核心对象；</p>
+              <p>密度直达：若样本(x_{j})位于样本(x_{i})的ϵ邻域中，且(x_{i})是一个核心对象，则称样本(x_{j})由(x_{i})密度直达；</p>
+              <p>密度可达：对样本(x_{i})与(x_{j})，若存在样本序列(p_{1},p_{2},…,p_{n})，其中(p_{1}) = (x_{i});(p_{n}) = (x_{j})且(p_{i + 1})由(p_{i})密度直达，则该两样本密度可达；</p>
+              <p>密度相连：对样本(x_{i})与(x_{j})，若存在样本(x_{k})使得两样本均由(x_{k})密度可达，则称该两样本密度相连。</p>
+              <p>令MinPts = 3，则虚线显示出ϵ领域。</p>
+              <p>(x_{1})是核心对象</p>
+              <p>(x_{2})由(x_{1})密度直达</p>
+              <p>(x_{3})由(x_{1})密度可达</p>
+              <p>(x_{3})与(x_{4})密度相连</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/ef32d666-a459-4be3-aac4-ced8c3692f99.png" alt="聚类 插图 8" loading="lazy" decoding="async" width="553" height="261">
+              </figure>
+              <p>以西瓜数据集4.0为例，来演示DBSCAN算法的学习过程。</p>
+              <p>假定领域参数(ϵ,MinPts)，设置ϵ=0.11，MinPts=5。</p>
+              <p>核心对象集合：(\Omega\  = \ { x_{3},x_{5},x_{6},x_{8},x_{9},x_{13},x_{14},x_{18},x_{19},x_{24},x_{25},x_{28},x_{29}})</p>
+              <p>从中随机选取一个核心对象x_8作为种子，DBSCAN生成第一个聚类簇：</p>
+              <p>(C_{1}) = {(x_{6}),(x_{7}),(x_{8}),(x_{10}),(x_{12}),(x_{18}),(x_{20}),(x_{23})}</p>
+              <p>将(C_{1})中包含的核心对象从Ω中去除，再从更新后的集合中随机选取一个核心对象，不断重复，直至Ω为空。</p>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/8847fc83-425b-4e3d-9853-dfc349102d23.png" alt="聚类 插图 9" loading="lazy" decoding="async" width="464" height="131">
+              </figure>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/9b1e4d28-65f7-478b-af6d-f9bb64e9e3d7.jpeg" alt="聚类 插图 10" loading="lazy" decoding="async" width="1135" height="977">
+              </figure>
+              <h2 id="sec-层次聚类">
+                层次聚类</h2>
+              <p>本知识点主要教学目的：让学生了解层次聚类算法。</p>
+              <p>层次聚类试图在不同层次对数据集进行划分，从而形成树形的聚类结构。数据集划分既可采用“自底向上”的聚合策略，也可采用“自顶向下”的分拆策略。</p>
+              <p>AGNES算法（自底向上的层次聚类算法）</p>
+              <p>首先，将样本中的每一个样本看做一个初始聚类簇，然后在算法运行的每一步中找出距离最近的两个聚类簇进行合并，该过程不断重复，直到达到预设的聚类簇的个数。</p>
+              <p>这里两个聚类簇(C_{i})和(C_{j})的距离，可以有3种度量方式。</p>
+              <p>最小距离：</p>
+              <p>最大距离：</p>
+              <p>平均距离：</p>
+              <h3 id="sec-agnes算法树状图">
+                <a id="AGNES_320"></a>AGNES算法树状图</h3>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/b999acb2-4249-420b-924a-f0262be59aa9.png" alt="聚类 插图 11" loading="lazy" decoding="async" width="637" height="479">
+              </figure>
+              <figure class="doc-figure">
+                <img src="../assets/img/L08/60fa4d4c-8606-4262-bf03-e00d988d529e.png" alt="聚类 插图 12" loading="lazy" decoding="async" width="1049" height="932">
+              </figure>
+            </main>
+            <footer class="doc-footer">
+              <a href="07-%E9%9B%86%E6%88%90%E5%AD%A6%E4%B9%A0.html">← 上一讲</a>
+              <a href="../index.md">返回章索引</a>
+              <span>下一讲 →</span>
+            </footer>
+          </div>
+        </div>
+        <div class="el-dialog__wrapper" style="display: none;">
+          <div role="dialog" aria-modal="true" aria-label="视频" class="el-dialog" style="margin-top: 15vh; width: 40%;">
+            <div class="el-dialog__header">
+              <span class="el-dialog__title">视频</span>
+              <button type="button" aria-label="Close" class="el-dialog__headerbtn">
+                <i class="el-dialog__close el-icon el-icon-close"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
