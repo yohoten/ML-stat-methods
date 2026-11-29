@@ -18,10 +18,16 @@
 | --- | --- | --- | --- | --- |
 | `examination_admitted_data.csv` | 3.8 KB | `05.逻辑回归` | 课程数据 | 已入库 |
 | `housing_price.csv` | 0.7 KB | `03.多元线性回归` | 课程数据 | 已入库 |
-| `population_benefit_data.csv` | 1.4 KB | `02.简单线性回归` | 课程数据 | 已入库 |
+| `population_benefit_data.csv` | 1.4 KB | `02.线性回归-Linear Regression` | 课程数据 | 已入库 |
 | `loan_train.csv` | — | `06.贷款违约预测` | IBM ML0101EN（远程 S3） | **缺失**，需本地补入 |
 | `loan_test.csv` | — | `06.贷款违约预测` | IBM ML0101EN（远程 S3） | **缺失**，需本地补入 |
 | `handwritten_digits.csv` | 260.8 KB | `04.K近邻算法` | 课程数据 | 已入库，64 列像素 + `label` |
+| `FuelConsumptionCo2.csv` | 70.9 KB | `02.线性回归-Linear Regression`（对应 IBM 简单线性回归实验的远程 S3 数据） | IBM ML0101EN，原始数据来自加拿大政府开放数据 | 已入库，1067 行 × 13 列 |
+| `movielens_100k.csv` | 956.2 KB | `14.协同过滤` | GroupLens MovieLens 100k（`u.data`，1998） | 已入库，10 万条评分，无表头 |
+| `movielens_100k_movies.csv` | 67.2 KB | `14.协同过滤` | GroupLens MovieLens 100k（`u.item`） | 已入库，1682 部，`movieId/title/year/genres` |
+| `Cust_Segmentation.csv` | 32.6 KB | `15.聚类` | IBM ML0101EN（远程 S3） | 已入库，850 行 × 10 列 |
+| `weather-stations20140101-20141231.csv` | 126.8 KB | `15.聚类` | IBM ML0101EN（远程 S3） | 已入库，1341 行 × 25 列 |
+| `basketball.csv` | 3.5 KB | `15.聚类` | 《数学建模算法与应用》配套数据 | 已入库，256 行 × 3 列，无表头 |
 | `demo.png` | 0.1 KB | `04.K近邻算法` | 课程数据 | 单张预测示例（可选输入） |
 | `images/` | 19 个 PNG | `00`、`01`、`04`、`05` 与 docs 笔记 | 截图 / 课件 | 命名 `<主题>_figNN.png` |
 | `output/` | — | notebook 中间产物 | 运行时生成 | 不提交，仅保留 `.gitkeep` |

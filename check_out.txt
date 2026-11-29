@@ -1,0 +1,81 @@
+仓库规范检查  D:\CodingRation\18-机器学习与统计方法
+Python 3.12.10 | notebook 21 个 | data 文件 19 个
+
+R002 notebook 命名不合规  [ERROR] 9 项
+  notebooks/10.系统聚类和K均值聚类.ipynb — 序号 10 与 10.IBM密度聚类.ipynb 重复
+  notebooks/第2章 机器学习的数学基础 - 动手学机器学习.ipynb — 不符合 `NN.主题.ipynb`（两位序号 + 半角句点）
+  notebooks/第3章 k近邻算法 - 动手学机器学习.ipynb — 不符合 `NN.主题.ipynb`（两位序号 + 半角句点）
+  notebooks/第4章 线性回归 - 动手学机器学习.ipynb — 不符合 `NN.主题.ipynb`（两位序号 + 半角句点）
+  notebooks/第5章 机器学习的基本思想 - 动手学机器学习.ipynb — 不符合 `NN.主题.ipynb`（两位序号 + 半角句点）
+  notebooks/第6章 逻辑斯谛回归 - 动手学机器学习.ipynb — 不符合 `NN.主题.ipynb`（两位序号 + 半角句点）
+  … 另有 3 个文件同类问题
+
+R009 数据文件引用问题  [ERROR] 3 项
+  notebooks/10.系统聚类和K均值聚类.ipynb — 代码单元 12 引用缺失文件 `../data/textbook/15.D 水库年径流与因子特征.txt`
+  notebooks/贷款违约预测.ipynb — 代码单元 3 引用缺失文件 `../data/loan_train.csv`（同类 2 处）
+
+R014 依赖未在 pyproject 声明  [ERROR] 5 项
+  notebooks/10.系统聚类和K均值聚类.ipynb — 导入 `tensorflow`（发行包 tensorflow）未在 pyproject 依赖中声明，涉及 1 个文件
+  notebooks/16.模糊C均值聚类.ipynb — 导入 `skfuzzy`（发行包 scikit-fuzzy）未在 pyproject 依赖中声明，涉及 1 个文件
+  notebooks/第3章 k近邻算法 - 动手学机器学习.ipynb — 导入 `skimage`（发行包 scikit-image）未在 pyproject 依赖中声明，涉及 1 个文件
+  notebooks/第7章 双线性模型 - 动手学机器学习.ipynb — 导入 `tqdm`（发行包 tqdm）未在 pyproject 依赖中声明，涉及 1 个文件
+  notebooks/第8章 神经网络与多层感知机 - 动手学机器学习.ipynb — 导入 `torch`（发行包 torch）未在 pyproject 依赖中声明，涉及 1 个文件
+
+R016 文档相对链接失效  [ERROR] 1 项
+  README.md — 链接目标不存在：`notebooks/README.md`
+
+R003 nbformat 版本偏低  [WARN] 7 项
+  notebooks/06.支持向量机分类-SVM.ipynb — nbformat_minor=2，建议统一为 4.5
+  notebooks/09.IBM客户分群.ipynb — nbformat_minor=2，建议统一为 4.5
+  notebooks/10.IBM密度聚类.ipynb — nbformat_minor=2，建议统一为 4.5
+  notebooks/10.系统聚类和K均值聚类.ipynb — nbformat_minor=4，建议统一为 4.5
+  notebooks/11.IBM内容推荐.ipynb — nbformat_minor=2，建议统一为 4.5
+  notebooks/12.IBM协同过滤推荐.ipynb — nbformat_minor=2，建议统一为 4.5
+  … 另有 1 个文件同类问题
+
+R004 内核 Python 版本不在支持范围  [WARN] 7 项
+  notebooks/06.支持向量机分类-SVM.ipynb — 内核 Python 3.6.5，仓库只支持 3.10/3.11（见 pyproject requires-python）
+  notebooks/09.IBM客户分群.ipynb — 内核 Python 3.6.5，仓库只支持 3.10/3.11（见 pyproject requires-python）
+  notebooks/10.IBM密度聚类.ipynb — 内核 Python 3.6.5，仓库只支持 3.10/3.11（见 pyproject requires-python）
+  notebooks/10.系统聚类和K均值聚类.ipynb — 内核 Python 3.9.13，仓库只支持 3.10/3.11（见 pyproject requires-python）
+  notebooks/11.IBM内容推荐.ipynb — 内核 Python 3.6.5，仓库只支持 3.10/3.11（见 pyproject requires-python）
+  notebooks/12.IBM协同过滤推荐.ipynb — 内核 Python 3.6.5，仓库只支持 3.10/3.11（见 pyproject requires-python）
+  … 另有 1 个文件同类问题
+
+R005 执行状态异常  [WARN] 4 项
+  notebooks/06.支持向量机分类-SVM.ipynb — 执行计数不连续（2…18，共 17 个）
+  notebooks/09.IBM客户分群.ipynb — 19/19 个代码单元无执行计数；提交前执行 Restart & Run All
+  notebooks/10.IBM密度聚类.ipynb — 1/20 个代码单元无执行计数；提交前执行 Restart & Run All
+  notebooks/第3章 k近邻算法 - 动手学机器学习.ipynb — 1/14 个代码单元无执行计数；提交前执行 Restart & Run All
+
+R012 单文件过大  [WARN] 2 项
+  notebooks/10.IBM密度聚类.ipynb — 1.4 MB，建议把内嵌图片外置到 ../data/images/
+  notebooks/第3章 k近邻算法 - 动手学机器学习.ipynb — 7.5 MB，建议把内嵌图片外置到 ../data/images/
+
+R018 文档中引用的路径不存在  [WARN] 8 项
+  README.md — 正文提及的路径不存在：`data/loan_train.csv`（同类 3 处）
+  docs/02-深度学习入门/README.md — 正文提及的路径不存在：`notebooks/04.K近邻算法.ipynb`（同类 4 处）
+  notebooks/STYLE.md — 正文提及的路径不存在：`notebooks/README.md`
+
+R009 数据文件引用问题  [INFO] 14 项
+  notebooks/06.支持向量机分类-SVM.ipynb — 代码单元 3 以裸文件名 `cell_samples.csv` 读取，依赖变量锚点，未能静态校验
+  notebooks/09.IBM客户分群.ipynb — 代码单元 12 以裸文件名 `Cust_Segmentation.csv` 读取，依赖变量锚点，未能静态校验
+  notebooks/11.IBM内容推荐.ipynb — 代码单元 3 以裸文件名 `movies.csv` 读取，依赖变量锚点，未能静态校验（同类 2 处）
+  notebooks/12.IBM协同过滤推荐.ipynb — 代码单元 3 以裸文件名 `movies.csv` 读取，依赖变量锚点，未能静态校验（同类 2 处）
+  notebooks/第3章 k近邻算法 - 动手学机器学习.ipynb — 代码单元 5 以裸文件名 `gauss.csv` 读取，依赖变量锚点，未能静态校验（同类 3 处）
+  notebooks/第4章 线性回归 - 动手学机器学习.ipynb — 代码单元 1 以裸文件名 `USA_Housing.csv` 读取，依赖变量锚点，未能静态校验
+  … 另有 3 个文件同类问题
+
+R010 配图占位行  [INFO] 1 项
+  notebooks/10.系统聚类和K均值聚类.ipynb — 2 处配图占位行待回补（见 notebooks/FIGURE_TODO.csv）
+
+R015 大文件未纳入 Git LFS  [INFO] 1 项
+  .gitattributes — 8 个文件 >5 MB，合计 114 MB，尚未启用 LFS；最大项 ppts/4-人工神经网络.pptx（39 MB）
+
+R017 运行产物遗留在仓库树  [INFO] 1 项
+  data/output — 1 个运行产物在树内（.gitignore 已忽略 output/，需清理或确认是否保留样例）
+
+------------------------------------------------------------------------------
+汇总：ERROR 18（基线内 0，基线外 18） / WARN 28 / INFO 17
+提示：2 条基线项已不再复现，可从 .check_baseline.json 删除。
+存在基线外 ERROR，检查未通过。
