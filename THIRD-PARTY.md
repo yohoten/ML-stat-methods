@@ -4,19 +4,7 @@
 
 ## IBM ML0101EN
 
-- 位置：[`notebooks/`](notebooks/) 根目录，编号 07—12
-- 内容：6 篇 IBM Cognitive Class「Machine Learning with Python」实验 notebook。为与课程编号统一，文件名已改为 `NN.IBM主题.ipynb`，原文件名对应关系如下。
-- 来源：IBM Cognitive Class / Skills Network。
-- 状态：历史存档。使用旧版 scikit-learn API，并从远程 S3 读取数据，不保证当前可直接运行。
-
-| 现文件名 | 原始文件名 |
-| --- | --- |
-| `07.IBM简单线性回归.ipynb` | `ML0101EN-Reg-Simple-Linear-Regression-Co2-py-v1.ipynb` |
-| `08.IBM支持向量机分类.ipynb` | `ML0101EN-Clas-SVM-cancer-py-v1.ipynb` |
-| `09.IBM客户分群.ipynb` | `ML0101EN-Clus-K-Means-Customer-Seg-py-v1.ipynb` |
-| `10.IBM密度聚类.ipynb` | `ML0101EN-Clus-DBSCN-weather-py-v1.ipynb` |
-| `11.IBM内容推荐.ipynb` | `ML0101EN-RecSys-Content-Based-movies-py-v1.ipynb` |
-| `12.IBM协同过滤推荐.ipynb` | `ML0101EN-RecSys-Collaborative-Filtering-movies-py-v1.ipynb` |
+仓库曾收录 6 篇 IBM Cognitive Class「Machine Learning with Python」实验 notebook，后因课程结构两次调整已全部移除，目前不再随仓库分发。如需使用，请从 IBM Cognitive Class / Skills Network 获取原始文件；这些实验依赖旧版 scikit-learn API 与远程 S3 数据。
 
 ## LIBSVM 3.12
 

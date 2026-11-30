@@ -1,41 +1,49 @@
 # 数据字典
 
-`data/` 保存 notebook 与笔记的原始输入，**只读**；中间产物写入 `data/output/`（已在 `.gitignore` 忽略）。
+`data/` 保存 notebook 的原始输入，**只读**；中间产物写入 `data/output/`（已在 `.gitignore` 忽略）。
 
 ## 路径约定
 
 | 使用方 | 引用写法 |
 | --- | --- |
 | `notebooks/*.ipynb` | `../data/<文件名>` |
-| `docs/01-机器学习基础/*.md` | `../../data/images/<文件名>.png` |
 | 脚本 `scripts/*.py` | `mlstat.paths.DATA_DIR / "<文件名>"` |
 
 内核工作目录必须是对应文件所在目录（JupyterLab / VS Code 默认），否则相对路径不成立。禁止盘符路径（检查器 R007）。
 
 ## 文件清单
 
-| 文件 | 规模 | 使用者 | 来源 | 状态 |
-| --- | --- | --- | --- | --- |
-| `examination_admitted_data.csv` | 3.8 KB | `05.逻辑回归` | 课程数据 | 已入库 |
-| `housing_price.csv` | 0.7 KB | `03.多元线性回归` | 课程数据 | 已入库 |
-| `population_benefit_data.csv` | 1.4 KB | `02.线性回归-Linear Regression` | 课程数据 | 已入库 |
-| `loan_train.csv` | — | `06.贷款违约预测` | IBM ML0101EN（远程 S3） | **缺失**，需本地补入 |
-| `loan_test.csv` | — | `06.贷款违约预测` | IBM ML0101EN（远程 S3） | **缺失**，需本地补入 |
-| `handwritten_digits.csv` | 260.8 KB | `04.K近邻算法` | 课程数据 | 已入库，64 列像素 + `label` |
-| `FuelConsumptionCo2.csv` | 70.9 KB | `02.线性回归-Linear Regression`（对应 IBM 简单线性回归实验的远程 S3 数据） | IBM ML0101EN，原始数据来自加拿大政府开放数据 | 已入库，1067 行 × 13 列 |
-| `movielens_100k.csv` | 956.2 KB | `14.协同过滤` | GroupLens MovieLens 100k（`u.data`，1998） | 已入库，10 万条评分，无表头 |
-| `movielens_100k_movies.csv` | 67.2 KB | `14.协同过滤` | GroupLens MovieLens 100k（`u.item`） | 已入库，1682 部，`movieId/title/year/genres` |
-| `Cust_Segmentation.csv` | 32.6 KB | `15.聚类` | IBM ML0101EN（远程 S3） | 已入库，850 行 × 10 列 |
-| `weather-stations20140101-20141231.csv` | 126.8 KB | `15.聚类` | IBM ML0101EN（远程 S3） | 已入库，1341 行 × 25 列 |
-| `basketball.csv` | 3.5 KB | `15.聚类` | 《数学建模算法与应用》配套数据 | 已入库，256 行 × 3 列，无表头 |
-| `demo.png` | 0.1 KB | `04.K近邻算法` | 课程数据 | 单张预测示例（可选输入） |
-| `images/` | 19 个 PNG | `00`、`01`、`04`、`05` 与 docs 笔记 | 截图 / 课件 | 命名 `<主题>_figNN.png` |
-| `output/` | — | notebook 中间产物 | 运行时生成 | 不提交，仅保留 `.gitkeep` |
+| 文件 | 规模 | 使用者 | 说明 |
+| --- | --- | --- | --- |
+| `FuelConsumptionCo2.csv` | 70.9 KB | `01.线性回归` | 车辆油耗与 CO₂ 排放 |
+| `housing_price.csv` | 0.7 KB | `01.线性回归` | 单变量房价示例 |
+| `population_benefit_data.csv` | 1.4 KB | `01.线性回归` | 人口与收益 |
+| `USA_Housing.csv` | 397.0 KB | `01.线性回归` | 多变量房价回归 |
+| `gauss.csv` | 3.1 KB | `02.K近邻算法` | 高斯分布二维样本 |
+| `mnist_x` | 1.5 MB | `02.K近邻算法` | 手写数字特征矩阵（无扩展名） |
+| `mnist_y` | 2.0 KB | `02.K近邻算法` | 手写数字标签（无扩展名） |
+| `demo.png` | 0.1 KB | `02.K近邻算法` | 单张预测示例（可选输入） |
+| `examination_admitted_data.csv` | 3.8 KB | `04.逻辑斯谛回归` | 考试录取二分类 |
+| `lr_dataset.csv` | 16.6 KB | `04.逻辑斯谛回归` | 逻辑回归练习集 |
+| `Cust_Segmentation.csv` | 32.6 KB | `05.聚类` | 客户分群 |
+| `basketball.csv` | 3.5 KB | `05.聚类` | 球员数据聚类 |
+| `weather-stations20140101-20141231.csv` | 126.8 KB | `05.聚类` | 气象站数据（DBSCAN） |
+| `xor_dataset.csv` | 16.6 KB | `07.神经网络与多层感知机` | 异或样本 |
+| `fm_dataset.csv` | 180.7 KB | `08.双线性模型` | 因子分解机输入 |
+| `movielens_100k.csv` | 956.2 KB | `08.双线性模型` | MovieLens 100K 评分 |
+| `movielens_100k_movies.csv` | 67.2 KB | — | 电影元数据（当前未被引用） |
+| `movies.csv` | 1.7 MB | — | 电影表（当前未被引用） |
+| `handwritten_digits.csv` | 260.8 KB | — | 8×8 手写数字（当前未被引用） |
+| `cell_samples.csv` | — | `06.支持向量机分类` | **缺失**，需补入 |
+| `output/` | — | notebook 中间产物 | 不提交，仅保留 `.gitkeep` |
 
-## 缺失数据补齐方式
+## 缺失数据
 
-- **贷款数据**：从 IBM Cognitive Class `ML0101ENv3` 课程页下载 `loan_train.csv`、`loan_test.csv`，放入本目录；notebook 内已改为 `../data/loan_*.csv`，不再使用 `!wget`。
-- **手写数字**：8×8 像素灰度矩阵，最后一列为标签（0—9），列名 `pixel_0`—`pixel_63`、`label`；补齐后 04 号 notebook 的 `read_csv` 即可直接运行。
+`06.支持向量机分类-SVM.ipynb` 读取 `cell_samples.csv`（细胞样本，含 `Class` 标签列）。补齐后该篇即可完整运行；在补入之前，相关单元会因文件缺失中断。
+
+## 未引用文件
+
+`movielens_100k_movies.csv`、`movies.csv`、`handwritten_digits.csv` 目前没有被任何 notebook 读取，属于历史遗留；确认不再使用后可删除，以减小仓库体积。
 
 ## 约定
 

@@ -865,7 +865,7 @@ RENDER.overview = () => {
     <div class="hero-copy">
       <p class="eyebrow"><span class="eyebrow-dot"></span>机器学习与统计方法 · 课程仓库</p>
       <h1>把算法原理，变成<span class="accent">可复现的代码</span></h1>
-      <p class="lede">${c.notebooks} 篇 notebook 编号 00—12：00—06 为课程主线，07—12 为 IBM 实验存档；配套 21 篇笔记、8 讲 HTML 讲义与 25 份 PDF，数据统一放在仓库根 data/。每个公式都能沿着代码回到可运行的单元。</p>
+      <p class="lede">${c.notebooks} 篇 notebook 覆盖数学基础、线性回归、K 近邻、逻辑斯谛回归、聚类、支持向量机、神经网络与双线性模型；配套 21 篇笔记、8 讲 HTML 讲义与 25 份 PDF，数据统一放在仓库根 data/。</p>
       <div class="hero-actions">
         <button class="btn primary" data-view="notebooks">浏览 ${c.notebooks} 篇 notebook</button>
         <button class="btn" data-view="tools">打开工具集</button>
@@ -889,7 +889,7 @@ RENDER.overview = () => {
     </div>
   </section>
   <div class="kpis">
-    <div class="kpi"><span>Notebooks</span><strong>${c.notebooks}</strong><small>${c.modules} 类主题 · 00—12</small></div>
+    <div class="kpi"><span>Notebooks</span><strong>${c.notebooks}</strong><small>${c.modules} 类主题 · ${pad(M.notebooks[0].num)}—${pad(M.notebooks[M.notebooks.length - 1].num)}</small></div>
     <div class="kpi"><span>数据文件</span><strong>${c.data}</strong><small>另有配图 ${c.textbook} 张</small></div>
     <div class="kpi"><span>笔记 / 讲义</span><strong>${c.docs}</strong><small>Markdown · HTML · PDF</small></div>
     <div class="kpi"><span>小组项目</span><strong>${c.ppts}</strong><small>10 个算法专题</small></div>
@@ -927,7 +927,7 @@ jupyter lab</pre>
   </section>
   <section class="card">
     <h2>仓库结构</h2>
-    <pre class="tree">notebooks/    ${c.notebooks} 篇（00—12），7 篇课程 + 6 篇 IBM 存档
+    <pre class="tree">notebooks/    ${c.notebooks} 篇（${pad(M.notebooks[0].num)}—${pad(M.notebooks[M.notebooks.length - 1].num)}，平铺）
 data/         ${c.data} 个数据文件 + ${c.textbook} 张配图（data/images/）
 docs/         ${c.docs} 份笔记 / 讲义 / PDF（docs/01、docs/02）
 projects/     ${c.ppts} 个小组专题
@@ -1326,7 +1326,7 @@ python scripts/build_index.py --repo-url https://github.com/yohoten/ML-stat-meth
   </section>
   <section class="card">
     <h2>许可与第三方</h2>
-    <p class="small">原创代码与文字采用 <a href="LICENSE">MIT License</a>。docs/ 的讲义与 PDF、projects/ 的报告、third_party/ 的源码版权归原作者 / 出版方，不随 MIT 授权发布。IBM ML0101EN 实验与 LIBSVM 3.12 的来源与许可见 <button class="btn small" data-doc="THIRD-PARTY.md">THIRD-PARTY.md</button>。</p>
+    <p class="small">原创代码与文字采用 <a href="LICENSE">MIT License</a>。docs/ 的讲义与 PDF、projects/ 的报告、third_party/ 的源码版权归原作者 / 出版方，不随 MIT 授权发布。LIBSVM 3.12 与教材 PDF 的来源与许可见 <button class="btn small" data-doc="THIRD-PARTY.md">THIRD-PARTY.md</button>。</p>
   </section>`;
 
 function openLayer(id){
